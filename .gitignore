@@ -1,6 +1,13 @@
+
 # Dependencies
 node_modules/
 */node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.sample
 
 # Production builds
 dist/
@@ -14,10 +21,6 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# Environment files
-# Keep .env in local dev, but don't commit secrets in git:
-# .env
 
 # Temporary / OS
 .DS_Store
