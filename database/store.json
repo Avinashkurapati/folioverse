@@ -1,0 +1,5235 @@
+{
+  "users": [
+    {
+      "id": "user-admin-avinash",
+      "email": "avinashkurapati10@gmail.com",
+      "passwordHash": "$2a$10$4z5dsEdFMik58cIuqTE4kezfyjcaiXciDrTQoYl0/.Vji6DSpDEjm",
+      "name": "Avinash Kurapati",
+      "role": "admin",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "createdAt": "2026-09-04T05:50:30.896Z"
+    },
+    {
+      "id": "user-admin-01",
+      "email": "admin@folioverse.ai",
+      "passwordHash": "$2a$10$9Bu5cluocfEGfGVr3EkHF.jI620ob/LlXo0qlsksCkaWmjRkJbpQ6",
+      "name": "System Admin",
+      "role": "admin",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "createdAt": "2026-09-04T05:50:30.896Z"
+    },
+    {
+      "id": "user-g-1792082613022",
+      "email": "otheruser@example.com",
+      "name": "Other User",
+      "passwordHash": "google-oauth-managed",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=otheruser%40example.com",
+      "createdAt": "2026-10-15T16:43:33.022Z"
+    },
+    {
+      "id": "user-g-1792082623435",
+      "email": "testuser2@example.com",
+      "name": "Test User",
+      "passwordHash": "google-oauth-managed",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=testuser2%40example.com",
+      "createdAt": "2026-10-15T16:43:43.435Z"
+    },
+    {
+      "id": "user-g-1792084822426",
+      "email": "google.demo@folioverse.ai",
+      "name": "Google Verified User",
+      "passwordHash": "google-oauth-managed",
+      "role": "user",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "createdAt": "2026-10-15T17:20:22.426Z"
+    },
+    {
+      "id": "user-1792085070379",
+      "email": "alex.1792085070152@test.com",
+      "name": "Alex Creator",
+      "passwordHash": "$2a$10$uYgRLvacGmFH6gszuPlUdu3g0lyqJ6tDk7sUjvC8hD7IEo6iZ8VYa",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=Alex%20Creator",
+      "createdAt": "2026-10-15T17:24:30.379Z"
+    },
+    {
+      "id": "user-1792085195758",
+      "email": "abhik104@gmail.com",
+      "name": "Ayyapan",
+      "passwordHash": "$2a$10$w0d5yhZM3pATvlzFHx9GRepqkHz.c.iyjjGDYlCTUkE.opS8e6M2u",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=Ayyapan",
+      "createdAt": "2026-10-15T17:26:35.758Z"
+    },
+    {
+      "id": "user-g-1792085799612",
+      "email": "alex@gmail.com",
+      "name": "Alex",
+      "passwordHash": "google-oauth-managed",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=alex%40gmail.com",
+      "createdAt": "2026-10-15T17:36:39.612Z"
+    },
+    {
+      "id": "user-g-1792086097254",
+      "email": "creator@gmail.com",
+      "name": "Creator User",
+      "passwordHash": "google-oauth-managed",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=creator%40gmail.com",
+      "createdAt": "2026-10-15T17:41:37.254Z"
+    },
+    {
+      "id": "user-g-1792130292872",
+      "email": "creator@example.com",
+      "name": "Creator",
+      "passwordHash": "google-oauth-managed",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=creator%40example.com",
+      "createdAt": "2026-10-16T05:58:12.872Z"
+    },
+    {
+      "id": "user-1792130304980",
+      "email": "user.test@folioverse.ai",
+      "name": "Test User",
+      "passwordHash": "$2a$10$RV1zrcbD7lXxX2Y8ObmdO.q/rEbemncHyRPq0p7YottmdApbB2iBu",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=Test%20User",
+      "createdAt": "2026-10-16T05:58:24.980Z"
+    },
+    {
+      "id": "user-1792152595763",
+      "email": "nanik107509@gmail.com",
+      "name": "mani",
+      "passwordHash": "$2a$10$O4RpkB.686ndvpuoCiRB.e.rHDkbGVTroFxev9NTNMedyqS.zcz.y",
+      "role": "user",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=mani",
+      "createdAt": "2026-10-16T12:09:55.763Z"
+    }
+  ],
+  "portfolios": [
+    {
+      "id": "portfolio-1792167325265",
+      "title": "Elamanchili Dhonith Sairam - 3D Portfolio",
+      "fullName": "Elamanchili Dhonith Sairam",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Elamanchili Dhonith Sairam is a dedicated Frontend Engineer with demonstrated expertise in delivering high-performance software systems, scalable architectures, and modern digital products.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "Bdhonithyelamanchili@gmail.com",
+      "contactPhone": "",
+      "location": "",
+      "profession": "Frontend Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": false,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": true,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": true,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": true,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": true,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": true,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {
+        "github": "https://github.com/Dhonithbro",
+        "linkedin": "https://linkedin.com/in/dhonith"
+      },
+      "skills": [
+        {
+          "name": "Python",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Java (DSA – 250+ problems solved)",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Data Structures & Algorithms",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "DBMS",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Software Engineering",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Flask",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "FastAPI",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "REST APIs",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "React (basic)",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "HTML",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "CSS",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "SQL (joins",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "indexing",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "query optimization)",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "DBMS fundamentals",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "basic NoSQL concepts",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "PyTorch",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Transformers",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "NLP",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Graph Neural Networks",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "FAISS",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Generative AI",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Prompt Engineering",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "GitHub Copilot",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "Claude",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Cursor – prompting",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "steering",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "and auditing AI-agent-generated code for",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "correctness and hallucinations",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "PyTest",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Unit Testing",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Git/GitHub",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "CI/CD (GitHub Actions)",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "Docker (basic)",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "AWS (Foundational",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "Credly-verified)",
+          "level": 90,
+          "category": "Frontend"
+        }
+      ],
+      "experiences": [],
+      "projects": [
+        {
+          "id": "proj-1",
+          "title": "VALKYRIE-Decoder",
+          "description": "Hallucination-Mitigating Transformer FrameworkGitHub",
+          "longDescription": "Hallucination-Mitigating Transformer FrameworkGitHub",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-2",
+          "title": "Built a dual-stream transformer framework embedding structured fact verification directly into the decoding process, achieving",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-3",
+          "title": "100% verification accuracy and 0% hallucination rate on a 49,951-fact benchmark.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-4",
+          "title": "Designed a Knowledge Stream and Generation Stream coupled via Bidirectional Cross-Stream Attention (BCSA), with a",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-5",
+          "title": "Dynamic Veracity Threshold Engine (DVTE) for real-time epistemic gating across four query types.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-6",
+          "title": "Achieved a 41% reduction in computational FLOPs via adaptive early-exit routing, with Precision 98.7%, Recall 99.1%, F1 98.9%",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-7",
+          "title": "on the internal evaluation benchmark.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-8",
+          "title": "Engineered with a modular, testable pipeline architecture; wrote unit tests (PyTest) targeting edge-case queries and set up a",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-9",
+          "title": "CI/CD workflow (GitHub Actions) to validate decoding behavior on every push.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-10",
+          "title": "AI Translator",
+          "description": "Neural Machine Translation Web AppGitHub",
+          "longDescription": "Neural Machine Translation Web AppGitHub",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-11",
+          "title": "Leveraged pre-trained transformer models (Helsinki-NLP/MarianMT, mBART) to deliver accurate, context-aware translations",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-12",
+          "title": "across multiple language pairs.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-13",
+          "title": "Built a real-time web interface  allowing text/document input with instant translation and automatic",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "Flask",
+            "FastAPI + React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-14",
+          "title": "language detection.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-15",
+          "title": "Designed a modular, extensible pipeline supporting new languages, domain-specific fine-tuning, and REST API integration, with",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-16",
+          "title": "the FastAPI backend separated cleanly from the React frontend for independent testing and deployment.",
+          "description": "Modern high-performance web architecture application.",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+          "featured": true
+        }
+      ],
+      "educations": [
+        {
+          "id": "edu-1",
+          "institution": "Vellore Institute of Technology, Amaravati",
+          "degree": "B.Tech",
+          "field": "Computer Science and Engineering",
+          "startDate": "2023",
+          "endDate": "Present",
+          "grade": "7.99"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "cert-1",
+          "name": "GenAI using IBM Watsonx↗",
+          "issuer": "IBM Career Education Program, completed with 98%2025",
+          "issueDate": "2025"
+        },
+        {
+          "id": "cert-2",
+          "name": "AWS Cloud Foundations",
+          "issuer": "Amazon Web Services (Credly",
+          "issueDate": "2026"
+        },
+        {
+          "id": "cert-3",
+          "name": "MATLAB Onramp",
+          "issuer": "MathWorks2025",
+          "issueDate": "Verified"
+        },
+        {
+          "id": "cert-4",
+          "name": "Wadhwani Foundation",
+          "issuer": "Certificate of Completion2025",
+          "issueDate": "Verified"
+        }
+      ],
+      "achievements": [
+        {
+          "id": "ach-1",
+          "title": "•Participated in ECS Expo, showcasing problem",
+          "description": "solving and development skills under time constraints."
+        },
+        {
+          "id": "ach-2",
+          "title": "•Active on LeetCode and GeeksforGeeks, regularly practicing Data Structures & Algorithms problems.",
+          "description": "•Active on LeetCode and GeeksforGeeks, regularly practicing Data Structures & Algorithms problems."
+        }
+      ],
+      "services": [],
+      "testimonials": [],
+      "codingStats": {
+        "github": {
+          "username": "Dhonithbro",
+          "totalRepos": 18,
+          "totalStars": 45,
+          "topLanguages": [
+            {
+              "name": "TypeScript",
+              "percentage": 70
+            },
+            {
+              "name": "JavaScript",
+              "percentage": 30
+            }
+          ],
+          "contributions": 420
+        }
+      },
+      "seo": {
+        "metaTitle": "Elamanchili Dhonith Sairam | Frontend Engineer Portfolio",
+        "metaDescription": "Elamanchili Dhonith Sairam is a dedicated Frontend Engineer with demonstrated expertise in delivering high-performance software systems, scalable architectures,",
+        "keywords": [
+          "Frontend Engineer",
+          "Portfolio",
+          "Resume",
+          "Elamanchili Dhonith Sairam"
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-16T16:15:25.265Z",
+      "updatedAt": "2026-10-16T16:15:25.266Z",
+      "version": 1,
+      "userId": "user-1792152595763"
+    },
+    {
+      "id": "portfolio-1792165810073",
+      "title": "AVINASH KURAPATI - 3D Portfolio",
+      "fullName": "AVINASH KURAPATI",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI microservices.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "avinash@folioverse.in",
+      "contactPhone": "+91 98765 43210",
+      "location": "Bengaluru, Karnataka, India",
+      "profession": "Frontend Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": true,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": true,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": true,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": false,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": false,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": true,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {
+        "github": "https://github.com/avinash-kurapati",
+        "linkedin": "https://linkedin.com/in/avinash-kurapati"
+      },
+      "skills": [
+        {
+          "name": "Python",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "TypeScript",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "C++",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "CUDA",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "SQL",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "JavaScript",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "PyTorch",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "TensorFlow",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "LLMs",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Computer Vision",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "NeRFs",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "LangChain",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Three.js",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "WebGL",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "React",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "WebAssembly",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Docker",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "Kubernetes",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "FastAPI",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Redis",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "AWS (SageMaker",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "ECS",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "S3)",
+          "level": 90,
+          "category": "Frontend"
+        }
+      ],
+      "experiences": [
+        {
+          "id": "exp-1",
+          "company": "NeuralFlow Labs",
+          "role": "Senior AI / ML Engineer",
+          "location": "",
+          "startDate": "2023",
+          "endDate": "Present",
+          "current": true,
+          "description": "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+          "highlights": [
+            "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+            "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+            "Pioneered WebGL-accelerated 3D neural visualization engines."
+          ],
+          "technologies": []
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj-1",
+          "title": "NeuroRender 3D",
+          "description": "Real-Time Neural Radiance Field Browser Renderer Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS. Implemented streaming spatial radiance fields over WebSockets with <80ms latency.",
+          "longDescription": "Real-Time Neural Radiance Field Browser Renderer Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS. Implemented streaming spatial radiance fields over WebSockets with <80ms latency.",
+          "technologies": [
+            "Python",
+            "PyTorch",
+            "WebGL",
+            "Three.js",
+            "WebAssembly"
+          ],
+          "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true,
+          "metrics": "60 FPS"
+        },
+        {
+          "id": "proj-2",
+          "title": "VisionPulse Edge",
+          "description": "Ultra-Low Latency Video Analytics Framework Engineered real-time perception pipeline with multi-object tracking at 120 FPS.",
+          "technologies": [
+            "PyTorch",
+            "TensorRT",
+            "CUDA",
+            "C++",
+            "FastAPI"
+          ],
+          "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+          "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+          "featured": true,
+          "metrics": "120 FPS"
+        }
+      ],
+      "educations": [
+        {
+          "id": "edu-1",
+          "institution": "Indian Institute of Technology (IIT)",
+          "degree": "Bachelor of Technology",
+          "field": "Computer Science",
+          "startDate": "2017",
+          "endDate": "2021",
+          "grade": "9.4/10"
+        }
+      ],
+      "certifications": [],
+      "achievements": [],
+      "services": [],
+      "testimonials": [],
+      "codingStats": {
+        "github": {
+          "username": "avinash-kurapati",
+          "totalRepos": 18,
+          "totalStars": 45,
+          "topLanguages": [
+            {
+              "name": "TypeScript",
+              "percentage": 70
+            },
+            {
+              "name": "JavaScript",
+              "percentage": 30
+            }
+          ],
+          "contributions": 420
+        }
+      },
+      "seo": {
+        "metaTitle": "AVINASH KURAPATI | Frontend Engineer Portfolio",
+        "metaDescription": "Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI m",
+        "keywords": [
+          "Frontend Engineer",
+          "Portfolio",
+          "Resume",
+          "AVINASH KURAPATI"
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-16T15:50:10.073Z",
+      "updatedAt": "2026-10-16T15:50:10.073Z",
+      "version": 1,
+      "userId": "user-admin-avinash",
+      "visitsCount": 1
+    },
+    {
+      "id": "portfolio-1792165738191",
+      "title": "AVINASH KURAPATI - 3D Portfolio",
+      "fullName": "AVINASH KURAPATI",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI microservices.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "avinash@folioverse.in",
+      "contactPhone": "+91 98765 43210",
+      "location": "Bengaluru, Karnataka, India",
+      "profession": "Frontend Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": true,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": true,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": true,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": false,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": false,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": true,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {
+        "github": "https://github.com/avinash-kurapati",
+        "linkedin": "https://linkedin.com/in/avinash-kurapati"
+      },
+      "skills": [
+        {
+          "name": "Python",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "TypeScript",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "C++",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "CUDA",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "SQL",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "JavaScript",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "PyTorch",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "TensorFlow",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "LLMs",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Computer Vision",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "NeRFs",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "LangChain",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Three.js",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "WebGL",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "React",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "WebAssembly",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Docker",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "Kubernetes",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "FastAPI",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Redis",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "AWS (SageMaker",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "ECS",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "S3)",
+          "level": 90,
+          "category": "Frontend"
+        }
+      ],
+      "experiences": [
+        {
+          "id": "exp-1",
+          "company": "NeuralFlow Labs",
+          "role": "Senior AI / ML Engineer",
+          "location": "",
+          "startDate": "2023",
+          "endDate": "Present",
+          "current": true,
+          "description": "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+          "highlights": [
+            "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+            "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+            "Pioneered WebGL-accelerated 3D neural visualization engines."
+          ],
+          "technologies": []
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj-1",
+          "title": "NeuroRender 3D",
+          "description": "Real-Time Neural Radiance Field Browser Renderer Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS. Implemented streaming spatial radiance fields over WebSockets with <80ms latency.",
+          "longDescription": "Real-Time Neural Radiance Field Browser Renderer Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS. Implemented streaming spatial radiance fields over WebSockets with <80ms latency.",
+          "technologies": [
+            "Python",
+            "PyTorch",
+            "WebGL",
+            "Three.js",
+            "WebAssembly"
+          ],
+          "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true,
+          "metrics": "60 FPS"
+        },
+        {
+          "id": "proj-2",
+          "title": "VisionPulse Edge",
+          "description": "Ultra-Low Latency Video Analytics Framework Engineered real-time perception pipeline with multi-object tracking at 120 FPS.",
+          "technologies": [
+            "PyTorch",
+            "TensorRT",
+            "CUDA",
+            "C++",
+            "FastAPI"
+          ],
+          "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+          "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+          "featured": true,
+          "metrics": "120 FPS"
+        }
+      ],
+      "educations": [
+        {
+          "id": "edu-1",
+          "institution": "Indian Institute of Technology (IIT)",
+          "degree": "Bachelor of Technology",
+          "field": "Computer Science",
+          "startDate": "2017",
+          "endDate": "2021",
+          "grade": "9.4/10"
+        }
+      ],
+      "certifications": [],
+      "achievements": [],
+      "services": [],
+      "testimonials": [],
+      "codingStats": {
+        "github": {
+          "username": "avinash-kurapati",
+          "totalRepos": 18,
+          "totalStars": 45,
+          "topLanguages": [
+            {
+              "name": "TypeScript",
+              "percentage": 70
+            },
+            {
+              "name": "JavaScript",
+              "percentage": 30
+            }
+          ],
+          "contributions": 420
+        }
+      },
+      "seo": {
+        "metaTitle": "AVINASH KURAPATI | Frontend Engineer Portfolio",
+        "metaDescription": "Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI m",
+        "keywords": [
+          "Frontend Engineer",
+          "Portfolio",
+          "Resume",
+          "AVINASH KURAPATI"
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-16T15:48:58.192Z",
+      "updatedAt": "2026-10-16T15:48:58.192Z",
+      "version": 1,
+      "userId": "user-admin-avinash"
+    },
+    {
+      "id": "portfolio-1792155647758",
+      "title": "AVINASH KURAPATI - 3D Portfolio",
+      "fullName": "AVINASH KURAPATI",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI microservices.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "avinash@folioverse.in",
+      "contactPhone": "+91 98765 43210",
+      "location": "Bengaluru, Karnataka, India",
+      "profession": "Frontend Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": true,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": true,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": true,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": false,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": false,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": true,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {
+        "github": "https://github.com/avinash-kurapati",
+        "linkedin": "https://linkedin.com/in/avinash-kurapati"
+      },
+      "skills": [
+        {
+          "name": "Python",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "TypeScript",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "C++",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "CUDA",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "SQL",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "JavaScript",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "PyTorch",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "TensorFlow",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "LLMs",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Computer Vision",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "NeRFs",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "LangChain",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "Three.js",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "WebGL",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "React",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 90,
+          "category": "AI & Data"
+        },
+        {
+          "name": "WebAssembly",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Docker",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "Kubernetes",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "FastAPI",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Redis",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "AWS (SageMaker",
+          "level": 90,
+          "category": "Cloud & DevOps"
+        },
+        {
+          "name": "ECS",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "S3)",
+          "level": 90,
+          "category": "Frontend"
+        }
+      ],
+      "experiences": [
+        {
+          "id": "exp-1",
+          "company": "NeuralFlow Labs",
+          "role": "Senior AI / ML Engineer",
+          "location": "",
+          "startDate": "2023",
+          "endDate": "Present",
+          "current": true,
+          "description": "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+          "highlights": [
+            "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+            "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+            "Pioneered WebGL-accelerated 3D neural visualization engines."
+          ],
+          "technologies": []
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj-1",
+          "title": "NeuroRender 3D",
+          "description": "Real-Time Neural Radiance Field Browser Renderer Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS. Implemented streaming spatial radiance fields over WebSockets with <80ms latency.",
+          "longDescription": "Real-Time Neural Radiance Field Browser Renderer Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS. Implemented streaming spatial radiance fields over WebSockets with <80ms latency.",
+          "technologies": [
+            "Python",
+            "PyTorch",
+            "WebGL",
+            "Three.js",
+            "WebAssembly"
+          ],
+          "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true,
+          "metrics": "60 FPS"
+        },
+        {
+          "id": "proj-2",
+          "title": "VisionPulse Edge",
+          "description": "Ultra-Low Latency Video Analytics Framework Engineered real-time perception pipeline with multi-object tracking at 120 FPS.",
+          "technologies": [
+            "PyTorch",
+            "TensorRT",
+            "CUDA",
+            "C++",
+            "FastAPI"
+          ],
+          "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+          "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+          "featured": true,
+          "metrics": "120 FPS"
+        }
+      ],
+      "educations": [
+        {
+          "id": "edu-1",
+          "institution": "Indian Institute of Technology (IIT)",
+          "degree": "Bachelor of Technology",
+          "field": "Computer Science",
+          "startDate": "2017",
+          "endDate": "2021",
+          "grade": "9.4/10"
+        }
+      ],
+      "certifications": [],
+      "achievements": [],
+      "services": [],
+      "testimonials": [],
+      "codingStats": {
+        "github": {
+          "username": "avinash-kurapati",
+          "totalRepos": 18,
+          "totalStars": 45,
+          "topLanguages": [
+            {
+              "name": "TypeScript",
+              "percentage": 70
+            },
+            {
+              "name": "JavaScript",
+              "percentage": 30
+            }
+          ],
+          "contributions": 420
+        }
+      },
+      "seo": {
+        "metaTitle": "AVINASH KURAPATI | Frontend Engineer Portfolio",
+        "metaDescription": "Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI m",
+        "keywords": [
+          "Frontend Engineer",
+          "Portfolio",
+          "Resume",
+          "AVINASH KURAPATI"
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-16T13:00:47.774Z",
+      "updatedAt": "2026-10-16T13:00:47.774Z",
+      "version": 1,
+      "userId": "user-admin-avinash"
+    },
+    {
+      "id": "portfolio-1792155172383",
+      "title": "Avinash Kurapati Senior Full Stack Engineer. Skills: React, TypeScript, Node.js, Three.js, Python, PostgreSQL. Experience: Lead Architect at Tech Corp 2022-2026. Built 3D web apps. - 3D Portfolio",
+      "fullName": "Avinash Kurapati Senior Full Stack Engineer. Skills: React, TypeScript, Node.js, Three.js, Python, PostgreSQL. Experience: Lead Architect at Tech Corp 2022-2026. Built 3D web apps.",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Avinash Kurapati Senior Full Stack Engineer. Skills: React, TypeScript, Node.js, Three.js, Python, PostgreSQL. Experience: Lead Architect at Tech Corp 2022-2026. Built 3D web apps. is a dedicated Frontend Engineer with demonstrated expertise in delivering high-performance software systems, scalable architectures, and modern digital products.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "contact@example.com",
+      "contactPhone": "2022-2026",
+      "location": "",
+      "profession": "Frontend Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": false,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": false,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": false,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": false,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": false,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": false,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {},
+      "skills": [
+        {
+          "name": "React",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "TypeScript",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Node.js",
+          "level": 90,
+          "category": "Backend"
+        },
+        {
+          "name": "Three.js",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Python",
+          "level": 90,
+          "category": "Backend"
+        }
+      ],
+      "experiences": [],
+      "projects": [],
+      "educations": [],
+      "certifications": [],
+      "achievements": [],
+      "services": [],
+      "testimonials": [],
+      "seo": {
+        "metaTitle": "Avinash Kurapati Senior Full Stack Engineer. Skills: React, TypeScript, Node.js, Three.js, Python, PostgreSQL. Experience: Lead Architect at Tech Corp 2022-2026. Built 3D web apps. | Frontend Engineer Portfolio",
+        "metaDescription": "Avinash Kurapati Senior Full Stack Engineer. Skills: React, TypeScript, Node.js, Three.js, Python, PostgreSQL. Experience: Lead Architect at Tech Corp 2022-2026",
+        "keywords": [
+          "Frontend Engineer",
+          "Portfolio",
+          "Resume",
+          "Avinash Kurapati Senior Full Stack Engineer. Skills: React, TypeScript, Node.js, Three.js, Python, PostgreSQL. Experience: Lead Architect at Tech Corp 2022-2026. Built 3D web apps."
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-16T12:52:52.384Z",
+      "updatedAt": "2026-10-16T12:52:52.384Z",
+      "version": 1,
+      "userId": "user-admin-avinash"
+    },
+    {
+      "id": "portfolio-1792137497827",
+      "title": "Bhanu Vemula - 3D Portfolio",
+      "fullName": "Bhanu Vemula",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Bhanu Vemula is a dedicated Full-Stack Engineer with demonstrated expertise in delivering high-performance software systems, scalable architectures, and modern digital products.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "vemulabhanu2545@gmail.com",
+      "contactPhone": "+91 9618222004",
+      "location": "",
+      "profession": "Full-Stack Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": true,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": true,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": true,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": false,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": false,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": false,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {},
+      "skills": [
+        {
+          "name": "Tally Prime",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "PGDC",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "MS Office",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Communication Skills",
+          "level": 90,
+          "category": "Soft Skills"
+        },
+        {
+          "name": "Self-Confidence",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Problem Solving",
+          "level": 90,
+          "category": "Soft Skills"
+        },
+        {
+          "name": "Time Management",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "Quick Learner",
+          "level": 90,
+          "category": "Frontend"
+        }
+      ],
+      "experiences": [
+        {
+          "id": "exp-1",
+          "company": "Organization",
+          "role": "Fresher",
+          "location": "",
+          "startDate": "2021",
+          "endDate": "Present",
+          "current": true,
+          "description": "Motivated MBA (Finance) graduate with a strong academic background in finance, accounting, and business analysis.",
+          "highlights": [
+            "Motivated MBA (Finance) graduate with a strong academic background in finance, accounting, and business analysis.",
+            "Eager to apply analytical, problem-solving, communication, and financial management skills in an entry-level role while"
+          ],
+          "technologies": []
+        },
+        {
+          "id": "exp-2",
+          "company": "Organization",
+          "role": "contributing to organizational success.",
+          "location": "",
+          "startDate": "2021",
+          "endDate": "Present",
+          "current": true,
+          "description": "Led engineering workflows and software development.",
+          "highlights": [
+            "Spearheaded engineering deliverables with high reliability."
+          ],
+          "technologies": []
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj-1",
+          "title": "A Study on Growth in the Mutual Fund Industry",
+          "description": "A Comparative Study of India at SBI Mutual Fund",
+          "longDescription": "A Comparative Study of India at SBI Mutual Fund",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-2",
+          "title": "Conducted a comparative study of the growth and performance of the Indian mutual fund industry, with a focus on trends",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-3",
+          "title": "and investment patterns at SBI Mutual Fund.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-4",
+          "title": "Analyzed market data, investor behavior, and fund performance to identify key factors influencing mutual fund growth and",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-5",
+          "title": "investment decisions.",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-6",
+          "title": "Evaluated industry trends, regulatory developments, and competitive positioning to provide insights into the expansion and",
+          "description": "Engineered responsive, modern software application.",
+          "longDescription": "",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+          "featured": true
+        },
+        {
+          "id": "proj-7",
+          "title": "future prospects of the mutual fund sector.",
+          "description": "Modern high-performance web architecture application.",
+          "technologies": [
+            "TypeScript",
+            "React"
+          ],
+          "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+          "featured": true
+        }
+      ],
+      "educations": [
+        {
+          "id": "edu-1",
+          "institution": "Bomma Institute Science and Technology echnologyKhammam, India",
+          "degree": "Master of Business Administration",
+          "field": "communication skills in delivering business value while fostering professional growth and contributing to organizational",
+          "startDate": "2019",
+          "endDate": "2020",
+          "grade": "Result Awaited"
+        }
+      ],
+      "certifications": [],
+      "achievements": [],
+      "services": [],
+      "testimonials": [],
+      "seo": {
+        "metaTitle": "Bhanu Vemula | Full-Stack Engineer Portfolio",
+        "metaDescription": "Bhanu Vemula is a dedicated Full-Stack Engineer with demonstrated expertise in delivering high-performance software systems, scalable architectures, and modern ",
+        "keywords": [
+          "Full-Stack Engineer",
+          "Portfolio",
+          "Resume",
+          "Bhanu Vemula"
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-16T07:58:17.827Z",
+      "updatedAt": "2026-10-16T07:58:17.827Z",
+      "version": 1,
+      "userId": "user-1792085195758"
+    },
+    {
+      "id": "portfolio-1792082623441",
+      "title": "Senior Full Stack Engineer with 5 years experience in React, TypeScript, and Node.js. - 3D Portfolio",
+      "fullName": "Senior Full Stack Engineer with 5 years experience in React, TypeScript, and Node.js.",
+      "tagline": "Crafting high-performance digital experiences & scalable cloud architectures.",
+      "bio": "Senior Full Stack Engineer with 5 years experience in React, TypeScript, and Node.js. is a dedicated Frontend Engineer with demonstrated expertise in delivering high-performance software systems, scalable architectures, and modern digital products.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+      "contactEmail": "contact@example.com",
+      "contactPhone": "",
+      "location": "",
+      "profession": "Frontend Engineer",
+      "theme": "skeomorphism",
+      "layout": "landing",
+      "colors": {
+        "primary": "#1b3b2b",
+        "secondary": "#8b4513",
+        "accent": "#d4af37",
+        "background": "#f4efe6",
+        "surface": "#8b4513",
+        "card": "#1b3b2b",
+        "text": "#2a1b14",
+        "textMuted": "#6d5a4d",
+        "border": "#c4b59d",
+        "glow": "#8b4513",
+        "buttonText": "#ffffff"
+      },
+      "fonts": {
+        "headingFont": "Plus Jakarta Sans",
+        "bodyFont": "Inter",
+        "codeFont": "Fira Code",
+        "sizeScale": 1
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "title": "Home",
+          "visible": true,
+          "order": 1
+        },
+        {
+          "id": "about",
+          "name": "About",
+          "title": "About",
+          "visible": true,
+          "order": 2
+        },
+        {
+          "id": "skills",
+          "name": "Skills",
+          "title": "Skills",
+          "visible": true,
+          "order": 3
+        },
+        {
+          "id": "experience",
+          "name": "Experience",
+          "title": "Experience",
+          "visible": false,
+          "order": 4
+        },
+        {
+          "id": "projects",
+          "name": "Projects",
+          "title": "Projects",
+          "visible": false,
+          "order": 5
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "title": "Education",
+          "visible": false,
+          "order": 6
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "title": "Certifications",
+          "visible": false,
+          "order": 7
+        },
+        {
+          "id": "achievements",
+          "name": "Achievements",
+          "title": "Achievements",
+          "visible": false,
+          "order": 8
+        },
+        {
+          "id": "codingStats",
+          "name": "Coding Profiles",
+          "title": "Coding Profiles",
+          "visible": false,
+          "order": 9
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "title": "Contact",
+          "visible": true,
+          "order": 10
+        }
+      ],
+      "socials": {},
+      "skills": [
+        {
+          "name": "TypeScript",
+          "level": 90,
+          "category": "Frontend"
+        },
+        {
+          "name": "and Node.js.",
+          "level": 90,
+          "category": "Backend"
+        }
+      ],
+      "experiences": [],
+      "projects": [],
+      "educations": [],
+      "certifications": [],
+      "achievements": [],
+      "services": [],
+      "testimonials": [],
+      "seo": {
+        "metaTitle": "Senior Full Stack Engineer with 5 years experience in React, TypeScript, and Node.js. | Frontend Engineer Portfolio",
+        "metaDescription": "Senior Full Stack Engineer with 5 years experience in React, TypeScript, and Node.js. is a dedicated Frontend Engineer with demonstrated expertise in delivering",
+        "keywords": [
+          "Frontend Engineer",
+          "Portfolio",
+          "Resume",
+          "Senior Full Stack Engineer with 5 years experience in React, TypeScript, and Node.js."
+        ]
+      },
+      "threeDConfig": {
+        "heroGeometry": "cubes",
+        "particleCount": 800,
+        "interactiveParticles": true,
+        "bloomIntensity": 1.2,
+        "glassReflectivity": 0.85
+      },
+      "createdAt": "2026-10-15T16:43:43.442Z",
+      "updatedAt": "2026-10-15T16:43:43.442Z",
+      "version": 1,
+      "userId": "user-g-1792082623435"
+    }
+  ],
+  "resumes": [
+    {
+      "id": "res-1792167325268",
+      "userId": "user-1792152595763",
+      "userName": "Elamanchili Dhonith Sairam",
+      "filename": "resume-1792167325185-ksm22y.pdf",
+      "originalName": "Dhonith_Resume_v3.pdf",
+      "fileSize": 102393,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T16:15:25.268Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Elamanchili Dhonith Sairam",
+        "profession": "Frontend Engineer",
+        "skillsCount": 36,
+        "projectsCount": 16
+      }
+    },
+    {
+      "id": "res-1792167247384",
+      "userId": "user-1792152595763",
+      "userName": "Avinash Kurapati",
+      "filename": "resume-1792167247308-5rf7g2.pdf",
+      "originalName": "resume.pdf",
+      "fileSize": 169663,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T16:14:07.384Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Avinash Kurapati",
+        "profession": "AI / ML Engineer",
+        "skillsCount": 20,
+        "projectsCount": 14
+      }
+    },
+    {
+      "id": "res-1792167228978",
+      "userId": "user-1792152595763",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792167228867-abp38o.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T16:13:48.978Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1792167057790",
+      "userId": "user-1792152595763",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792167056377-otiijt.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T16:10:57.790Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1792156484814",
+      "userId": "user-1792152595763",
+      "userName": "(Enrollment ID)",
+      "filename": "resume-1792156484737-33zdpm.pdf",
+      "originalName": "ApplicationForm.pdf",
+      "fileSize": 394741,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T13:14:44.814Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "(Enrollment ID)",
+        "profession": "Software Engineer",
+        "skillsCount": 52,
+        "projectsCount": 0
+      }
+    },
+    {
+      "id": "res-1792156418075",
+      "userId": "user-1792152595763",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792156417940-41e8q1.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T13:13:38.075Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1792152704527",
+      "userId": "user-1792152595763",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792152704443-9ule7g.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T12:11:44.527Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1792137497829",
+      "userId": "user-1792085195758",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792137497747-55udfd.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T07:58:17.829Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1792136636214",
+      "userId": "user-1792085195758",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792136636085-8dw8m0.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T07:43:56.214Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1792133971833",
+      "userId": "user-1792085195758",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1792133970502-8encxc.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-16T06:59:31.833Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1791447358422",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1791447357359-34jz5y.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-10-08T08:15:58.422Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    },
+    {
+      "id": "res-1790788231765",
+      "userName": "Avinash Kurapati",
+      "filename": "resume-1790788230569-7w1e3c.pdf",
+      "originalName": "resume.pdf",
+      "fileSize": 169663,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-09-30T17:10:31.765Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Avinash Kurapati",
+        "profession": "AI / ML Engineer",
+        "skillsCount": 20,
+        "projectsCount": 14
+      }
+    },
+    {
+      "id": "res-1789800751134",
+      "userName": "Bhanu Vemula",
+      "filename": "resume-1789800749975-t31ny8.pdf",
+      "originalName": "BhanuResume.pdf",
+      "fileSize": 164109,
+      "mimeType": "application/pdf",
+      "uploadedAt": "2026-09-19T06:52:31.134Z",
+      "status": "completed",
+      "parsedData": {
+        "fullName": "Bhanu Vemula",
+        "profession": "Full-Stack Engineer",
+        "skillsCount": 8,
+        "projectsCount": 7
+      }
+    }
+  ],
+  "revisions": [
+    {
+      "id": "rev-1791481574594",
+      "portfolioId": "portfolio-avinash-1",
+      "version": 2,
+      "title": "Revision v2 (11:16:14 pm)",
+      "timestamp": "2026-10-08T17:46:14.594Z",
+      "data": {
+        "id": "portfolio-avinash-1",
+        "title": "Avinash Kurapati — 3D Portfolio",
+        "fullName": "Avinash Kurapati",
+        "tagline": "Designing high-performance Neural Architectures & Next-Gen Spatial 3D Web Experiences",
+        "bio": "Accomplished AI/ML Engineer with 4+ years researching computer vision, generative AI pipelines, and interactive 3D WebGL interfaces. Dedicated to building intelligent systems that push the boundary of human-machine interaction.",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=zrpz5g",
+        "contactEmail": "avinashkurapati10@gmail.com",
+        "contactPhone": "+91 98765 43210",
+        "location": "Khammam, India",
+        "profession": "AI / ML Engineer",
+        "theme": "liquid-glass",
+        "layout": "landing",
+        "colors": {
+          "primary": "#0f172a",
+          "secondary": "#475569",
+          "accent": "#6366f1",
+          "background": "#dbe2ea",
+          "surface": "rgba(255, 255, 255, 0.48)",
+          "card": "rgba(255, 255, 255, 0.58)",
+          "text": "#0f172a",
+          "textMuted": "#475569",
+          "border": "rgba(255, 255, 255, 0.85)",
+          "glow": "rgba(99, 102, 241, 0.35)",
+          "buttonText": "#ffffff"
+        },
+        "fonts": {
+          "headingFont": "Plus Jakarta Sans",
+          "bodyFont": "Inter",
+          "codeFont": "JetBrains Mono",
+          "sizeScale": 1.05
+        },
+        "sections": [
+          {
+            "id": "hero",
+            "name": "Hero",
+            "title": "Home",
+            "visible": true,
+            "order": 0
+          },
+          {
+            "id": "about",
+            "name": "About",
+            "title": "About",
+            "visible": true,
+            "order": 1
+          },
+          {
+            "id": "skills",
+            "name": "Skills",
+            "title": "Skills",
+            "visible": true,
+            "order": 2
+          },
+          {
+            "id": "experience",
+            "name": "Experience",
+            "title": "Experience",
+            "visible": true,
+            "order": 3
+          },
+          {
+            "id": "projects",
+            "name": "Projects",
+            "title": "Projects",
+            "visible": true,
+            "order": 4
+          },
+          {
+            "id": "education",
+            "name": "Education",
+            "title": "Education",
+            "visible": true,
+            "order": 5
+          },
+          {
+            "id": "certifications",
+            "name": "Certifications",
+            "title": "Certifications",
+            "visible": true,
+            "order": 6
+          },
+          {
+            "id": "achievements",
+            "name": "Achievements",
+            "title": "Achievements",
+            "visible": true,
+            "order": 7
+          },
+          {
+            "id": "codingStats",
+            "name": "Coding Profiles",
+            "title": "Coding Profiles",
+            "visible": true,
+            "order": 8
+          },
+          {
+            "id": "contact",
+            "name": "Contact",
+            "title": "Contact",
+            "visible": true,
+            "order": 9
+          }
+        ],
+        "socials": {
+          "github": "https://github.com/avinash-kurapati",
+          "linkedin": "http://linkedin.com/in/avinashkurapati",
+          "twitter": "https://x.com/avinash_ai",
+          "portfolio": "https://folioverse.in/avinash",
+          "leetcode": "https://leetcode.com/avinash_k",
+          "email": "avinash@folioverse.in"
+        },
+        "skills": [
+          {
+            "name": "PyTorch & TensorFlow",
+            "level": 95,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Large Language Models (LLMs)",
+            "level": 92,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Computer Vision & NeRFs",
+            "level": 88,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Three.js & WebGL",
+            "level": 90,
+            "category": "Frontend"
+          },
+          {
+            "name": "TypeScript & React",
+            "level": 94,
+            "category": "Frontend"
+          },
+          {
+            "name": "Python & FastAPI",
+            "level": 92,
+            "category": "Backend"
+          },
+          {
+            "name": "CUDA & GPU Computing",
+            "level": 85,
+            "category": "Tools & Other"
+          },
+          {
+            "name": "Docker & Kubernetes",
+            "level": 86,
+            "category": "Cloud & DevOps"
+          }
+        ],
+        "experiences": [
+          {
+            "id": "exp-1",
+            "company": "NeuralFlow Labs",
+            "role": "Senior AI / ML Engineer",
+            "location": "Bengaluru, India",
+            "startDate": "2023",
+            "endDate": "Present",
+            "description": "Architecting next-gen multimodal reasoning engines and interactive 3D computing applications.",
+            "highlights": [
+              "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+              "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+              "Pioneered WebGL-accelerated 3D neural visualization engines for enterprise clients."
+            ],
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "CUDA",
+              "FastAPI",
+              "Docker",
+              "Three.js"
+            ]
+          },
+          {
+            "id": "exp-2",
+            "company": "Cognitive Matrix Inc.",
+            "role": "Machine Learning Engineer",
+            "location": "Hyderabad, India",
+            "startDate": "2021",
+            "endDate": "2023",
+            "description": "Researched real-time perception models and deployed high-throughput inference endpoints.",
+            "highlights": [
+              "Built real-time computer vision perception models for autonomous robotics utilizing YOLOv8 and TensorRT.",
+              "Developed end-to-end MLOps automation workflows using Docker, Kubeflow, and AWS SageMaker."
+            ],
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "OpenCV",
+              "AWS",
+              "Kubernetes"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj-1",
+            "title": "NeuroRender 3D",
+            "description": "Real-time Neural Radiance Field (NeRF) browser renderer supporting photorealistic spatial asset synthesis.",
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "WebGL",
+              "Three.js",
+              "WebAssembly"
+            ],
+            "liveUrl": "https://neurorender.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-2",
+            "title": "VisionPulse Edge",
+            "description": "Ultra-low latency edge video analytics framework with multi-object tracking at 120 FPS.",
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "CUDA",
+              "C++",
+              "FastAPI"
+            ],
+            "liveUrl": "https://visionpulse.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-3",
+            "title": "AuraGen Multi-Agent LLM",
+            "description": "Autonomous multi-agent orchestration framework for automated research synthesis and code generation.",
+            "technologies": [
+              "Python",
+              "LangChain",
+              "FastAPI",
+              "Redis",
+              "Docker"
+            ],
+            "liveUrl": "https://auragen.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/auragen",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80"
+          }
+        ],
+        "educations": [
+          {
+            "id": "edu-1",
+            "institution": "Indian Institute of Technology (IIT)",
+            "degree": "Bachelor of Technology in Computer Science",
+            "field": "Artificial Intelligence & Systems",
+            "startDate": "2017",
+            "endDate": "2021",
+            "grade": "9.4 / 10 CGPA",
+            "location": "India"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "cert-1",
+            "name": "Deep Learning Specialization",
+            "issuer": "DeepLearning.AI",
+            "issueDate": "2022",
+            "credentialUrl": "https://coursera.org/verify/dl-specialization"
+          },
+          {
+            "id": "cert-2",
+            "name": "AWS Certified Machine Learning - Specialty",
+            "issuer": "Amazon Web Services",
+            "issueDate": "2023",
+            "credentialUrl": "https://aws.amazon.com/verification"
+          }
+        ],
+        "achievements": [
+          {
+            "id": "ach-1",
+            "title": "1st Place - Global AI Hackathon 2023",
+            "description": "Engineered an autonomous multi-modal agent for real-time 3D spatial reconstruction.",
+            "date": "2023"
+          }
+        ],
+        "services": [
+          {
+            "id": "srv-1",
+            "title": "Generative AI Architecture",
+            "description": "Custom fine-tuning, RAG system design, and low-latency inference pipelines."
+          },
+          {
+            "id": "srv-2",
+            "title": "Interactive 3D Web Experiences",
+            "description": "WebGL, Three.js, and spatial web graphics engineering with high frame rates."
+          }
+        ],
+        "testimonials": [
+          {
+            "id": "test-1",
+            "name": "Sarah Chen",
+            "role": "VP of Engineering",
+            "company": "Aether Technologies",
+            "content": "Avinash brought an unmatched level of technical depth and design sense. Our 3D visual platform performed beyond expectations."
+          }
+        ],
+        "codingStats": {
+          "github": {
+            "username": "avinash-kurapati",
+            "totalRepos": 34,
+            "totalStars": 280,
+            "contributions": 1420,
+            "topLanguages": [
+              {
+                "name": "Python",
+                "percentage": 48
+              },
+              {
+                "name": "TypeScript",
+                "percentage": 32
+              },
+              {
+                "name": "C++",
+                "percentage": 20
+              }
+            ]
+          },
+          "leetcode": {
+            "username": "avinash_k",
+            "ranking": 12400,
+            "solvedTotal": 620,
+            "easySolved": 190,
+            "mediumSolved": 340,
+            "hardSolved": 90
+          }
+        },
+        "seo": {
+          "metaTitle": "Avinash Kurapati — Senior AI/ML Engineer Portfolio",
+          "metaDescription": "Interactive 3D portfolio of Avinash Kurapati, Senior AI/ML Engineer specializing in LLMs, NeRFs, and WebGL.",
+          "keywords": [
+            "AI Engineer",
+            "Machine Learning",
+            "Three.js",
+            "Portfolio",
+            "Avinash Kurapati"
+          ]
+        },
+        "threeDConfig": {
+          "heroGeometry": "torusKnot",
+          "particleCount": 160,
+          "interactiveParticles": true,
+          "bloomIntensity": 0.85,
+          "glassReflectivity": 0.9,
+          "wireframe": true,
+          "speed": 1
+        },
+        "published": true,
+        "createdAt": "2026-10-08T17:04:00.606Z",
+        "updatedAt": "2026-10-08T17:46:14.594Z",
+        "version": 2,
+        "favicon": "saturn",
+        "visibility": "public"
+      }
+    },
+    {
+      "id": "rev-1791481505347",
+      "portfolioId": "portfolio-avinash-1",
+      "version": 2,
+      "title": "Revision v2 (11:15:05 pm)",
+      "timestamp": "2026-10-08T17:45:05.348Z",
+      "data": {
+        "id": "portfolio-avinash-1",
+        "title": "Avinash Kurapati — 3D Portfolio",
+        "fullName": "Avinash Kurapati",
+        "tagline": "Designing high-performance Neural Architectures & Next-Gen Spatial 3D Web Experiences",
+        "bio": "Accomplished AI/ML Engineer with 4+ years researching computer vision, generative AI pipelines, and interactive 3D WebGL interfaces. Dedicated to building intelligent systems that push the boundary of human-machine interaction.",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=zrpz5g",
+        "contactEmail": "avinashkurapati10@gmail.com",
+        "contactPhone": "+91 98765 43210",
+        "location": "Khammam, India",
+        "profession": "AI / ML Engineer",
+        "theme": "liquid-glass",
+        "layout": "landing",
+        "colors": {
+          "primary": "#0f172a",
+          "secondary": "#475569",
+          "accent": "#6366f1",
+          "background": "#dbe2ea",
+          "surface": "rgba(255, 255, 255, 0.48)",
+          "card": "rgba(255, 255, 255, 0.58)",
+          "text": "#0f172a",
+          "textMuted": "#475569",
+          "border": "rgba(255, 255, 255, 0.85)",
+          "glow": "rgba(99, 102, 241, 0.35)",
+          "buttonText": "#ffffff"
+        },
+        "fonts": {
+          "headingFont": "Plus Jakarta Sans",
+          "bodyFont": "Inter",
+          "codeFont": "JetBrains Mono",
+          "sizeScale": 1.05
+        },
+        "sections": [
+          {
+            "id": "hero",
+            "name": "Hero",
+            "title": "Home",
+            "visible": true,
+            "order": 0
+          },
+          {
+            "id": "about",
+            "name": "About",
+            "title": "About",
+            "visible": true,
+            "order": 1
+          },
+          {
+            "id": "skills",
+            "name": "Skills",
+            "title": "Skills",
+            "visible": true,
+            "order": 2
+          },
+          {
+            "id": "experience",
+            "name": "Experience",
+            "title": "Experience",
+            "visible": true,
+            "order": 3
+          },
+          {
+            "id": "projects",
+            "name": "Projects",
+            "title": "Projects",
+            "visible": true,
+            "order": 4
+          },
+          {
+            "id": "education",
+            "name": "Education",
+            "title": "Education",
+            "visible": true,
+            "order": 5
+          },
+          {
+            "id": "certifications",
+            "name": "Certifications",
+            "title": "Certifications",
+            "visible": true,
+            "order": 6
+          },
+          {
+            "id": "achievements",
+            "name": "Achievements",
+            "title": "Achievements",
+            "visible": true,
+            "order": 7
+          },
+          {
+            "id": "codingStats",
+            "name": "Coding Profiles",
+            "title": "Coding Profiles",
+            "visible": true,
+            "order": 8
+          },
+          {
+            "id": "contact",
+            "name": "Contact",
+            "title": "Contact",
+            "visible": true,
+            "order": 9
+          }
+        ],
+        "socials": {
+          "github": "https://github.com/avinash-kurapati",
+          "linkedin": "http://linkedin.com/in/avinashkurapati",
+          "twitter": "https://x.com/avinash_ai",
+          "portfolio": "https://folioverse.in/avinash",
+          "leetcode": "https://leetcode.com/avinash_k",
+          "email": "avinash@folioverse.in"
+        },
+        "skills": [
+          {
+            "name": "PyTorch & TensorFlow",
+            "level": 95,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Large Language Models (LLMs)",
+            "level": 92,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Computer Vision & NeRFs",
+            "level": 88,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Three.js & WebGL",
+            "level": 90,
+            "category": "Frontend"
+          },
+          {
+            "name": "TypeScript & React",
+            "level": 94,
+            "category": "Frontend"
+          },
+          {
+            "name": "Python & FastAPI",
+            "level": 92,
+            "category": "Backend"
+          },
+          {
+            "name": "CUDA & GPU Computing",
+            "level": 85,
+            "category": "Tools & Other"
+          },
+          {
+            "name": "Docker & Kubernetes",
+            "level": 86,
+            "category": "Cloud & DevOps"
+          }
+        ],
+        "experiences": [
+          {
+            "id": "exp-1",
+            "company": "NeuralFlow Labs",
+            "role": "Senior AI / ML Engineer",
+            "location": "Bengaluru, India",
+            "startDate": "2023",
+            "endDate": "Present",
+            "description": "Architecting next-gen multimodal reasoning engines and interactive 3D computing applications.",
+            "highlights": [
+              "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+              "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+              "Pioneered WebGL-accelerated 3D neural visualization engines for enterprise clients."
+            ],
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "CUDA",
+              "FastAPI",
+              "Docker",
+              "Three.js"
+            ]
+          },
+          {
+            "id": "exp-2",
+            "company": "Cognitive Matrix Inc.",
+            "role": "Machine Learning Engineer",
+            "location": "Hyderabad, India",
+            "startDate": "2021",
+            "endDate": "2023",
+            "description": "Researched real-time perception models and deployed high-throughput inference endpoints.",
+            "highlights": [
+              "Built real-time computer vision perception models for autonomous robotics utilizing YOLOv8 and TensorRT.",
+              "Developed end-to-end MLOps automation workflows using Docker, Kubeflow, and AWS SageMaker."
+            ],
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "OpenCV",
+              "AWS",
+              "Kubernetes"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj-1",
+            "title": "NeuroRender 3D",
+            "description": "Real-time Neural Radiance Field (NeRF) browser renderer supporting photorealistic spatial asset synthesis.",
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "WebGL",
+              "Three.js",
+              "WebAssembly"
+            ],
+            "liveUrl": "https://neurorender.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-2",
+            "title": "VisionPulse Edge",
+            "description": "Ultra-low latency edge video analytics framework with multi-object tracking at 120 FPS.",
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "CUDA",
+              "C++",
+              "FastAPI"
+            ],
+            "liveUrl": "https://visionpulse.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-3",
+            "title": "AuraGen Multi-Agent LLM",
+            "description": "Autonomous multi-agent orchestration framework for automated research synthesis and code generation.",
+            "technologies": [
+              "Python",
+              "LangChain",
+              "FastAPI",
+              "Redis",
+              "Docker"
+            ],
+            "liveUrl": "https://auragen.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/auragen",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80"
+          }
+        ],
+        "educations": [
+          {
+            "id": "edu-1",
+            "institution": "Indian Institute of Technology (IIT)",
+            "degree": "Bachelor of Technology in Computer Science",
+            "field": "Artificial Intelligence & Systems",
+            "startDate": "2017",
+            "endDate": "2021",
+            "grade": "9.4 / 10 CGPA",
+            "location": "India"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "cert-1",
+            "name": "Deep Learning Specialization",
+            "issuer": "DeepLearning.AI",
+            "issueDate": "2022",
+            "credentialUrl": "https://coursera.org/verify/dl-specialization"
+          },
+          {
+            "id": "cert-2",
+            "name": "AWS Certified Machine Learning - Specialty",
+            "issuer": "Amazon Web Services",
+            "issueDate": "2023",
+            "credentialUrl": "https://aws.amazon.com/verification"
+          }
+        ],
+        "achievements": [
+          {
+            "id": "ach-1",
+            "title": "1st Place - Global AI Hackathon 2023",
+            "description": "Engineered an autonomous multi-modal agent for real-time 3D spatial reconstruction.",
+            "date": "2023"
+          }
+        ],
+        "services": [
+          {
+            "id": "srv-1",
+            "title": "Generative AI Architecture",
+            "description": "Custom fine-tuning, RAG system design, and low-latency inference pipelines."
+          },
+          {
+            "id": "srv-2",
+            "title": "Interactive 3D Web Experiences",
+            "description": "WebGL, Three.js, and spatial web graphics engineering with high frame rates."
+          }
+        ],
+        "testimonials": [
+          {
+            "id": "test-1",
+            "name": "Sarah Chen",
+            "role": "VP of Engineering",
+            "company": "Aether Technologies",
+            "content": "Avinash brought an unmatched level of technical depth and design sense. Our 3D visual platform performed beyond expectations."
+          }
+        ],
+        "codingStats": {
+          "github": {
+            "username": "avinash-kurapati",
+            "totalRepos": 34,
+            "totalStars": 280,
+            "contributions": 1420,
+            "topLanguages": [
+              {
+                "name": "Python",
+                "percentage": 48
+              },
+              {
+                "name": "TypeScript",
+                "percentage": 32
+              },
+              {
+                "name": "C++",
+                "percentage": 20
+              }
+            ]
+          },
+          "leetcode": {
+            "username": "avinash_k",
+            "ranking": 12400,
+            "solvedTotal": 620,
+            "easySolved": 190,
+            "mediumSolved": 340,
+            "hardSolved": 90
+          }
+        },
+        "seo": {
+          "metaTitle": "Avinash Kurapati — Senior AI/ML Engineer Portfolio",
+          "metaDescription": "Interactive 3D portfolio of Avinash Kurapati, Senior AI/ML Engineer specializing in LLMs, NeRFs, and WebGL.",
+          "keywords": [
+            "AI Engineer",
+            "Machine Learning",
+            "Three.js",
+            "Portfolio",
+            "Avinash Kurapati"
+          ]
+        },
+        "threeDConfig": {
+          "heroGeometry": "torusKnot",
+          "particleCount": 160,
+          "interactiveParticles": true,
+          "bloomIntensity": 0.85,
+          "glassReflectivity": 0.9,
+          "wireframe": true,
+          "speed": 1
+        },
+        "published": true,
+        "createdAt": "2026-10-08T17:04:00.606Z",
+        "updatedAt": "2026-10-08T17:45:05.347Z",
+        "version": 2
+      }
+    },
+    {
+      "id": "rev-1791481173124",
+      "portfolioId": "portfolio-avinash-1",
+      "version": 2,
+      "title": "Revision v2 (11:09:33 pm)",
+      "timestamp": "2026-10-08T17:39:33.125Z",
+      "data": {
+        "id": "portfolio-avinash-1",
+        "title": "Avinash Kurapati — 3D Portfolio",
+        "fullName": "Avinash Kurapati",
+        "tagline": "Designing high-performance Neural Architectures & Next-Gen Spatial 3D Web Experiences",
+        "bio": "Accomplished AI/ML Engineer with 4+ years researching computer vision, generative AI pipelines, and interactive 3D WebGL interfaces. Dedicated to building intelligent systems that push the boundary of human-machine interaction.",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=zrpz5g",
+        "contactEmail": "avinashkurapati10@gmail.com",
+        "contactPhone": "+91 98765 43210",
+        "location": "Khammam, India",
+        "profession": "AI / ML Engineer",
+        "theme": "liquid-glass",
+        "layout": "split",
+        "colors": {
+          "primary": "#0f172a",
+          "secondary": "#475569",
+          "accent": "#6366f1",
+          "background": "#dbe2ea",
+          "surface": "rgba(255, 255, 255, 0.48)",
+          "card": "rgba(255, 255, 255, 0.58)",
+          "text": "#0f172a",
+          "textMuted": "#475569",
+          "border": "rgba(255, 255, 255, 0.85)",
+          "glow": "rgba(99, 102, 241, 0.35)",
+          "buttonText": "#ffffff"
+        },
+        "fonts": {
+          "headingFont": "Plus Jakarta Sans",
+          "bodyFont": "Inter",
+          "codeFont": "JetBrains Mono",
+          "sizeScale": 1.05
+        },
+        "sections": [
+          {
+            "id": "hero",
+            "name": "Hero",
+            "title": "Home",
+            "visible": true,
+            "order": 0
+          },
+          {
+            "id": "about",
+            "name": "About",
+            "title": "About",
+            "visible": true,
+            "order": 1
+          },
+          {
+            "id": "skills",
+            "name": "Skills",
+            "title": "Skills",
+            "visible": true,
+            "order": 2
+          },
+          {
+            "id": "experience",
+            "name": "Experience",
+            "title": "Experience",
+            "visible": true,
+            "order": 3
+          },
+          {
+            "id": "projects",
+            "name": "Projects",
+            "title": "Projects",
+            "visible": true,
+            "order": 4
+          },
+          {
+            "id": "education",
+            "name": "Education",
+            "title": "Education",
+            "visible": true,
+            "order": 5
+          },
+          {
+            "id": "certifications",
+            "name": "Certifications",
+            "title": "Certifications",
+            "visible": true,
+            "order": 6
+          },
+          {
+            "id": "achievements",
+            "name": "Achievements",
+            "title": "Achievements",
+            "visible": true,
+            "order": 7
+          },
+          {
+            "id": "codingStats",
+            "name": "Coding Profiles",
+            "title": "Coding Profiles",
+            "visible": true,
+            "order": 8
+          },
+          {
+            "id": "contact",
+            "name": "Contact",
+            "title": "Contact",
+            "visible": true,
+            "order": 9
+          }
+        ],
+        "socials": {
+          "github": "https://github.com/avinash-kurapati",
+          "linkedin": "https://linkedin.com/in/avinash-kurapati",
+          "twitter": "https://x.com/avinash_ai",
+          "portfolio": "https://folioverse.in/avinash",
+          "leetcode": "https://leetcode.com/avinash_k",
+          "email": "avinash@folioverse.in"
+        },
+        "skills": [
+          {
+            "name": "PyTorch & TensorFlow",
+            "level": 95,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Large Language Models (LLMs)",
+            "level": 92,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Computer Vision & NeRFs",
+            "level": 88,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Three.js & WebGL",
+            "level": 90,
+            "category": "Frontend"
+          },
+          {
+            "name": "TypeScript & React",
+            "level": 94,
+            "category": "Frontend"
+          },
+          {
+            "name": "Python & FastAPI",
+            "level": 92,
+            "category": "Backend"
+          },
+          {
+            "name": "CUDA & GPU Computing",
+            "level": 85,
+            "category": "Tools & Other"
+          },
+          {
+            "name": "Docker & Kubernetes",
+            "level": 86,
+            "category": "Cloud & DevOps"
+          }
+        ],
+        "experiences": [
+          {
+            "id": "exp-1",
+            "company": "NeuralFlow Labs",
+            "role": "Senior AI / ML Engineer",
+            "location": "Bengaluru, India",
+            "startDate": "2023",
+            "endDate": "Present",
+            "description": "Architecting next-gen multimodal reasoning engines and interactive 3D computing applications.",
+            "highlights": [
+              "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+              "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+              "Pioneered WebGL-accelerated 3D neural visualization engines for enterprise clients."
+            ],
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "CUDA",
+              "FastAPI",
+              "Docker",
+              "Three.js"
+            ]
+          },
+          {
+            "id": "exp-2",
+            "company": "Cognitive Matrix Inc.",
+            "role": "Machine Learning Engineer",
+            "location": "Hyderabad, India",
+            "startDate": "2021",
+            "endDate": "2023",
+            "description": "Researched real-time perception models and deployed high-throughput inference endpoints.",
+            "highlights": [
+              "Built real-time computer vision perception models for autonomous robotics utilizing YOLOv8 and TensorRT.",
+              "Developed end-to-end MLOps automation workflows using Docker, Kubeflow, and AWS SageMaker."
+            ],
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "OpenCV",
+              "AWS",
+              "Kubernetes"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj-1",
+            "title": "NeuroRender 3D",
+            "description": "Real-time Neural Radiance Field (NeRF) browser renderer supporting photorealistic spatial asset synthesis.",
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "WebGL",
+              "Three.js",
+              "WebAssembly"
+            ],
+            "liveUrl": "https://neurorender.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-2",
+            "title": "VisionPulse Edge",
+            "description": "Ultra-low latency edge video analytics framework with multi-object tracking at 120 FPS.",
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "CUDA",
+              "C++",
+              "FastAPI"
+            ],
+            "liveUrl": "https://visionpulse.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-3",
+            "title": "AuraGen Multi-Agent LLM",
+            "description": "Autonomous multi-agent orchestration framework for automated research synthesis and code generation.",
+            "technologies": [
+              "Python",
+              "LangChain",
+              "FastAPI",
+              "Redis",
+              "Docker"
+            ],
+            "liveUrl": "https://auragen.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/auragen",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80"
+          }
+        ],
+        "educations": [
+          {
+            "id": "edu-1",
+            "institution": "Indian Institute of Technology (IIT)",
+            "degree": "Bachelor of Technology in Computer Science",
+            "field": "Artificial Intelligence & Systems",
+            "startDate": "2017",
+            "endDate": "2021",
+            "grade": "9.4 / 10 CGPA",
+            "location": "India"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "cert-1",
+            "name": "Deep Learning Specialization",
+            "issuer": "DeepLearning.AI",
+            "issueDate": "2022",
+            "credentialUrl": "https://coursera.org/verify/dl-specialization"
+          },
+          {
+            "id": "cert-2",
+            "name": "AWS Certified Machine Learning - Specialty",
+            "issuer": "Amazon Web Services",
+            "issueDate": "2023",
+            "credentialUrl": "https://aws.amazon.com/verification"
+          }
+        ],
+        "achievements": [
+          {
+            "id": "ach-1",
+            "title": "1st Place - Global AI Hackathon 2023",
+            "description": "Engineered an autonomous multi-modal agent for real-time 3D spatial reconstruction.",
+            "date": "2023"
+          }
+        ],
+        "services": [
+          {
+            "id": "srv-1",
+            "title": "Generative AI Architecture",
+            "description": "Custom fine-tuning, RAG system design, and low-latency inference pipelines."
+          },
+          {
+            "id": "srv-2",
+            "title": "Interactive 3D Web Experiences",
+            "description": "WebGL, Three.js, and spatial web graphics engineering with high frame rates."
+          }
+        ],
+        "testimonials": [
+          {
+            "id": "test-1",
+            "name": "Sarah Chen",
+            "role": "VP of Engineering",
+            "company": "Aether Technologies",
+            "content": "Avinash brought an unmatched level of technical depth and design sense. Our 3D visual platform performed beyond expectations."
+          }
+        ],
+        "codingStats": {
+          "github": {
+            "username": "avinash-kurapati",
+            "totalRepos": 34,
+            "totalStars": 280,
+            "contributions": 1420,
+            "topLanguages": [
+              {
+                "name": "Python",
+                "percentage": 48
+              },
+              {
+                "name": "TypeScript",
+                "percentage": 32
+              },
+              {
+                "name": "C++",
+                "percentage": 20
+              }
+            ]
+          },
+          "leetcode": {
+            "username": "avinash_k",
+            "ranking": 12400,
+            "solvedTotal": 620,
+            "easySolved": 190,
+            "mediumSolved": 340,
+            "hardSolved": 90
+          }
+        },
+        "seo": {
+          "metaTitle": "Avinash Kurapati — Senior AI/ML Engineer Portfolio",
+          "metaDescription": "Interactive 3D portfolio of Avinash Kurapati, Senior AI/ML Engineer specializing in LLMs, NeRFs, and WebGL.",
+          "keywords": [
+            "AI Engineer",
+            "Machine Learning",
+            "Three.js",
+            "Portfolio",
+            "Avinash Kurapati"
+          ]
+        },
+        "threeDConfig": {
+          "heroGeometry": "torusKnot",
+          "particleCount": 160,
+          "interactiveParticles": true,
+          "bloomIntensity": 0.85,
+          "glassReflectivity": 0.9,
+          "wireframe": false,
+          "speed": 1
+        },
+        "published": true,
+        "createdAt": "2026-10-08T17:04:00.606Z",
+        "updatedAt": "2026-10-08T17:39:33.124Z",
+        "version": 2
+      }
+    },
+    {
+      "id": "rev-1791481150654",
+      "portfolioId": "portfolio-avinash-1",
+      "version": 2,
+      "title": "Revision v2 (11:09:10 pm)",
+      "timestamp": "2026-10-08T17:39:10.699Z",
+      "data": {
+        "id": "portfolio-avinash-1",
+        "title": "Avinash Kurapati — 3D Portfolio",
+        "fullName": "Avinash Kurapati",
+        "tagline": "Designing high-performance Neural Architectures & Next-Gen Spatial 3D Web Experiences",
+        "bio": "Accomplished AI/ML Engineer with 4+ years researching computer vision, generative AI pipelines, and interactive 3D WebGL interfaces. Dedicated to building intelligent systems that push the boundary of human-machine interaction.",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=zrpz5g",
+        "contactEmail": "avinashkurapati10@gmail.com",
+        "contactPhone": "+91 98765 43210",
+        "location": "Khammam, India",
+        "profession": "AI / ML Engineer",
+        "theme": "liquid-glass",
+        "layout": "split",
+        "colors": {
+          "primary": "#0f172a",
+          "secondary": "#475569",
+          "accent": "#6366f1",
+          "background": "#dbe2ea",
+          "surface": "rgba(255, 255, 255, 0.48)",
+          "card": "rgba(255, 255, 255, 0.58)",
+          "text": "#0f172a",
+          "textMuted": "#475569",
+          "border": "rgba(255, 255, 255, 0.85)",
+          "glow": "rgba(99, 102, 241, 0.35)",
+          "buttonText": "#ffffff"
+        },
+        "fonts": {
+          "headingFont": "Plus Jakarta Sans",
+          "bodyFont": "Inter",
+          "codeFont": "JetBrains Mono",
+          "sizeScale": 1.05
+        },
+        "sections": [
+          {
+            "id": "hero",
+            "name": "Hero",
+            "title": "Home",
+            "visible": true,
+            "order": 0
+          },
+          {
+            "id": "about",
+            "name": "About",
+            "title": "About",
+            "visible": true,
+            "order": 1
+          },
+          {
+            "id": "skills",
+            "name": "Skills",
+            "title": "Skills",
+            "visible": true,
+            "order": 2
+          },
+          {
+            "id": "experience",
+            "name": "Experience",
+            "title": "Experience",
+            "visible": true,
+            "order": 3
+          },
+          {
+            "id": "projects",
+            "name": "Projects",
+            "title": "Projects",
+            "visible": true,
+            "order": 4
+          },
+          {
+            "id": "education",
+            "name": "Education",
+            "title": "Education",
+            "visible": true,
+            "order": 5
+          },
+          {
+            "id": "certifications",
+            "name": "Certifications",
+            "title": "Certifications",
+            "visible": true,
+            "order": 6
+          },
+          {
+            "id": "achievements",
+            "name": "Achievements",
+            "title": "Achievements",
+            "visible": true,
+            "order": 7
+          },
+          {
+            "id": "codingStats",
+            "name": "Coding Profiles",
+            "title": "Coding Profiles",
+            "visible": true,
+            "order": 8
+          },
+          {
+            "id": "contact",
+            "name": "Contact",
+            "title": "Contact",
+            "visible": true,
+            "order": 9
+          }
+        ],
+        "socials": {
+          "github": "https://github.com/avinash-kurapati",
+          "linkedin": "https://linkedin.com/in/avinash-kurapati",
+          "twitter": "https://x.com/avinash_ai",
+          "portfolio": "https://folioverse.in/avinash",
+          "leetcode": "https://leetcode.com/avinash_k",
+          "email": "avinash@folioverse.in"
+        },
+        "skills": [
+          {
+            "name": "PyTorch & TensorFlow",
+            "level": 95,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Large Language Models (LLMs)",
+            "level": 92,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Computer Vision & NeRFs",
+            "level": 88,
+            "category": "AI & Data"
+          },
+          {
+            "name": "Three.js & WebGL",
+            "level": 90,
+            "category": "Frontend"
+          },
+          {
+            "name": "TypeScript & React",
+            "level": 94,
+            "category": "Frontend"
+          },
+          {
+            "name": "Python & FastAPI",
+            "level": 92,
+            "category": "Backend"
+          },
+          {
+            "name": "CUDA & GPU Computing",
+            "level": 85,
+            "category": "Tools & Other"
+          },
+          {
+            "name": "Docker & Kubernetes",
+            "level": 86,
+            "category": "Cloud & DevOps"
+          }
+        ],
+        "experiences": [
+          {
+            "id": "exp-1",
+            "company": "NeuralFlow Labs",
+            "role": "Senior AI / ML Engineer",
+            "location": "Bengaluru, India",
+            "startDate": "2023",
+            "endDate": "Present",
+            "description": "Architecting next-gen multimodal reasoning engines and interactive 3D computing applications.",
+            "highlights": [
+              "Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.",
+              "Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.",
+              "Pioneered WebGL-accelerated 3D neural visualization engines for enterprise clients."
+            ],
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "CUDA",
+              "FastAPI",
+              "Docker",
+              "Three.js"
+            ]
+          },
+          {
+            "id": "exp-2",
+            "company": "Cognitive Matrix Inc.",
+            "role": "Machine Learning Engineer",
+            "location": "Hyderabad, India",
+            "startDate": "2021",
+            "endDate": "2023",
+            "description": "Researched real-time perception models and deployed high-throughput inference endpoints.",
+            "highlights": [
+              "Built real-time computer vision perception models for autonomous robotics utilizing YOLOv8 and TensorRT.",
+              "Developed end-to-end MLOps automation workflows using Docker, Kubeflow, and AWS SageMaker."
+            ],
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "OpenCV",
+              "AWS",
+              "Kubernetes"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj-1",
+            "title": "NeuroRender 3D",
+            "description": "Real-time Neural Radiance Field (NeRF) browser renderer supporting photorealistic spatial asset synthesis.",
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "WebGL",
+              "Three.js",
+              "WebAssembly"
+            ],
+            "liveUrl": "https://neurorender.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/neurorender-3d",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-2",
+            "title": "VisionPulse Edge",
+            "description": "Ultra-low latency edge video analytics framework with multi-object tracking at 120 FPS.",
+            "technologies": [
+              "PyTorch",
+              "TensorRT",
+              "CUDA",
+              "C++",
+              "FastAPI"
+            ],
+            "liveUrl": "https://visionpulse.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/visionpulse",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=80"
+          },
+          {
+            "id": "proj-3",
+            "title": "AuraGen Multi-Agent LLM",
+            "description": "Autonomous multi-agent orchestration framework for automated research synthesis and code generation.",
+            "technologies": [
+              "Python",
+              "LangChain",
+              "FastAPI",
+              "Redis",
+              "Docker"
+            ],
+            "liveUrl": "https://auragen.folioverse.ai",
+            "githubUrl": "https://github.com/avinash-kurapati/auragen",
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80"
+          }
+        ],
+        "educations": [
+          {
+            "id": "edu-1",
+            "institution": "Indian Institute of Technology (IIT)",
+            "degree": "Bachelor of Technology in Computer Science",
+            "field": "Artificial Intelligence & Systems",
+            "startDate": "2017",
+            "endDate": "2021",
+            "grade": "9.4 / 10 CGPA",
+            "location": "India"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "cert-1",
+            "name": "Deep Learning Specialization",
+            "issuer": "DeepLearning.AI",
+            "issueDate": "2022",
+            "credentialUrl": "https://coursera.org/verify/dl-specialization"
+          },
+          {
+            "id": "cert-2",
+            "name": "AWS Certified Machine Learning - Specialty",
+            "issuer": "Amazon Web Services",
+            "issueDate": "2023",
+            "credentialUrl": "https://aws.amazon.com/verification"
+          }
+        ],
+        "achievements": [
+          {
+            "id": "ach-1",
+            "title": "1st Place - Global AI Hackathon 2023",
+            "description": "Engineered an autonomous multi-modal agent for real-time 3D spatial reconstruction.",
+            "date": "2023"
+          }
+        ],
+        "services": [
+          {
+            "id": "srv-1",
+            "title": "Generative AI Architecture",
+            "description": "Custom fine-tuning, RAG system design, and low-latency inference pipelines."
+          },
+          {
+            "id": "srv-2",
+            "title": "Interactive 3D Web Experiences",
+            "description": "WebGL, Three.js, and spatial web graphics engineering with high frame rates."
+          }
+        ],
+        "testimonials": [
+          {
+            "id": "test-1",
+            "name": "Sarah Chen",
+            "role": "VP of Engineering",
+            "company": "Aether Technologies",
+            "content": "Avinash brought an unmatched level of technical depth and design sense. Our 3D visual platform performed beyond expectations."
+          }
+        ],
+        "codingStats": {
+          "github": {
+            "username": "avinash-kurapati",
+            "totalRepos": 34,
+            "totalStars": 280,
+            "contributions": 1420,
+            "topLanguages": [
+              {
+                "name": "Python",
+                "percentage": 48
+              },
+              {
+                "name": "TypeScript",
+                "percentage": 32
+              },
+              {
+                "name": "C++",
+                "percentage": 20
+              }
+            ]
+          },
+          "leetcode": {
+            "username": "avinash_k",
+            "ranking": 12400,
+            "solvedTotal": 620,
+            "easySolved": 190,
+            "mediumSolved": 340,
+            "hardSolved": 90
+          }
+        },
+        "seo": {
+          "metaTitle": "Avinash Kurapati — Senior AI/ML Engineer Portfolio",
+          "metaDescription": "Interactive 3D portfolio of Avinash Kurapati, Senior AI/ML Engineer specializing in LLMs, NeRFs, and WebGL.",
+          "keywords": [
+            "AI Engineer",
+            "Machine Learning",
+            "Three.js",
+            "Portfolio",
+            "Avinash Kurapati"
+          ]
+        },
+        "threeDConfig": {
+          "heroGeometry": "torusKnot",
+          "particleCount": 160,
+          "interactiveParticles": true,
+          "bloomIntensity": 0.85,
+          "glassReflectivity": 0.9,
+          "wireframe": false,
+          "speed": 1
+        },
+        "published": true,
+        "createdAt": "2026-10-08T17:04:00.606Z",
+        "updatedAt": "2026-10-08T17:39:10.654Z",
+        "version": 2
+      }
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-1789800958181",
+      "createdAt": "2026-09-19T06:55:58.181Z",
+      "title": "Announcement Title",
+      "message": "Message Content",
+      "type": "info",
+      "targetAudience": "all",
+      "active": true,
+      "createdBy": "admin@folioverse.ai"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "act-1792167325271-00f2v",
+      "timestamp": "2026-10-16T16:15:25.271Z",
+      "actorId": "user-1792152595763",
+      "actorName": "Elamanchili Dhonith Sairam",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"Dhonith_Resume_v3.pdf\" (100 KB) and extracted 16 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792167311213-v2xpq",
+      "timestamp": "2026-10-16T16:15:11.214Z",
+      "actorId": "user-1792152595763",
+      "actorName": "nanik107509@gmail.com",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"(Enrollment ID) - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792167309572-ddr6c",
+      "timestamp": "2026-10-16T16:15:09.572Z",
+      "actorId": "user-1792152595763",
+      "actorName": "nanik107509@gmail.com",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792167308189-byfiy",
+      "timestamp": "2026-10-16T16:15:08.189Z",
+      "actorId": "user-1792152595763",
+      "actorName": "nanik107509@gmail.com",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792167306621-rvvnp",
+      "timestamp": "2026-10-16T16:15:06.621Z",
+      "actorId": "user-1792152595763",
+      "actorName": "nanik107509@gmail.com",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Avinash Kurapati - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792167247390-fha1o",
+      "timestamp": "2026-10-16T16:14:07.391Z",
+      "actorId": "user-1792152595763",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"resume.pdf\" (166 KB) and extracted 14 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792167228983-4lx95",
+      "timestamp": "2026-10-16T16:13:48.983Z",
+      "actorId": "user-1792152595763",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792167216115-dt3zx",
+      "timestamp": "2026-10-16T16:13:36.115Z",
+      "actorId": "user-1792152595763",
+      "actorName": "mani",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"nanik107509@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792167057793-otc6j",
+      "timestamp": "2026-10-16T16:10:57.793Z",
+      "actorId": "user-1792152595763",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792167039280-nj1vh",
+      "timestamp": "2026-10-16T16:10:39.280Z",
+      "actorId": "user-1792152595763",
+      "actorName": "mani",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"nanik107509@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792156589873-j9hac",
+      "timestamp": "2026-10-16T13:16:29.873Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed password authentication attempt for \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792156582466-abzdw",
+      "timestamp": "2026-10-16T13:16:22.466Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed password authentication attempt for \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792156484817-l3xs9",
+      "timestamp": "2026-10-16T13:14:44.817Z",
+      "actorId": "user-1792152595763",
+      "actorName": "(Enrollment ID)",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"ApplicationForm.pdf\" (385 KB) and extracted 0 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792156442951-oqsqi",
+      "timestamp": "2026-10-16T13:14:02.951Z",
+      "actorId": "user-1792152595763",
+      "actorName": "nanik107509@gmail.com",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792156418082-nks5f",
+      "timestamp": "2026-10-16T13:13:38.082Z",
+      "actorId": "user-1792152595763",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792156404538-2y8nn",
+      "timestamp": "2026-10-16T13:13:24.538Z",
+      "actorId": "user-1792152595763",
+      "actorName": "nanik107509@gmail.com",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792156390309-xyi2s",
+      "timestamp": "2026-10-16T13:13:10.309Z",
+      "actorId": "user-1792152595763",
+      "actorName": "mani",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"nanik107509@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792155559270-5h4k0",
+      "timestamp": "2026-10-16T12:59:19.270Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792155172357-yp66h",
+      "timestamp": "2026-10-16T12:52:52.357Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792154472518-lkubl",
+      "timestamp": "2026-10-16T12:41:12.518Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "avinashkurapati10@gmail.com",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_ROLE_UPDATED",
+      "category": "user",
+      "details": "Updated role for user nanik107509@gmail.com to user",
+      "status": "success"
+    },
+    {
+      "id": "act-1792154471310-s0vzj",
+      "timestamp": "2026-10-16T12:41:11.310Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "avinashkurapati10@gmail.com",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_ROLE_UPDATED",
+      "category": "user",
+      "details": "Updated role for user nanik107509@gmail.com to admin",
+      "status": "success"
+    },
+    {
+      "id": "act-1792154420638-173a4",
+      "timestamp": "2026-10-16T12:40:20.638Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792152704529-xb4uo",
+      "timestamp": "2026-10-16T12:11:44.529Z",
+      "actorId": "user-1792152595763",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792152595767-shy8k",
+      "timestamp": "2026-10-16T12:09:55.767Z",
+      "actorId": "user-1792152595763",
+      "actorName": "mani",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "Registered new creator account \"nanik107509@gmail.com\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1792152490515-vsg15",
+      "timestamp": "2026-10-16T12:08:10.515Z",
+      "actorId": "unauthorized",
+      "actorName": "Visitor",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed login attempt for nonexistent user \"nanik107509@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792137497832-my4jo",
+      "timestamp": "2026-10-16T07:58:17.832Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792137384912-1fbck",
+      "timestamp": "2026-10-16T07:56:24.912Z",
+      "actorId": "user-1792085195758",
+      "actorName": "abhik104@gmail.com",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792136636216-xyxk3",
+      "timestamp": "2026-10-16T07:43:56.216Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792136122037-99i45",
+      "timestamp": "2026-10-16T07:35:22.037Z",
+      "actorId": "user-1792085195758",
+      "actorName": "abhik104@gmail.com",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792136103237-wgkxd",
+      "timestamp": "2026-10-16T07:35:03.237Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"abhik104@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792135181362-z8qcv",
+      "timestamp": "2026-10-16T07:19:41.362Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"abhik104@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792135000816-7x2ew",
+      "timestamp": "2026-10-16T07:16:40.816Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"abhik104@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792134044627-dnmpu",
+      "timestamp": "2026-10-16T07:00:44.627Z",
+      "actorId": "user-1792085195758",
+      "actorName": "abhik104@gmail.com",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792133971835-a5ur7",
+      "timestamp": "2026-10-16T06:59:31.835Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1792133905057-c5khy",
+      "timestamp": "2026-10-16T06:58:25.057Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"abhik104@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792130384009-rics1",
+      "timestamp": "2026-10-16T05:59:44.009Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"abhik104@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792130305124-4yvla",
+      "timestamp": "2026-10-16T05:58:25.124Z",
+      "actorId": "user-1792130304980",
+      "actorName": "Test User",
+      "actorEmail": "user.test@folioverse.ai",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"user.test@folioverse.ai\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792130304981-4czry",
+      "timestamp": "2026-10-16T05:58:24.981Z",
+      "actorId": "user-1792130304980",
+      "actorName": "Test User",
+      "actorEmail": "user.test@folioverse.ai",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "Registered new creator account \"user.test@folioverse.ai\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1792130292873-3fp9i",
+      "timestamp": "2026-10-16T05:58:12.873Z",
+      "actorId": "user-g-1792130292872",
+      "actorName": "Creator",
+      "actorEmail": "creator@example.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"creator@example.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792130292865-f9wsc",
+      "timestamp": "2026-10-16T05:58:12.865Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Single Sign-On (\"avinashkurapati10@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792130292857-1cfjl",
+      "timestamp": "2026-10-16T05:58:12.857Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed password authentication attempt for \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792130292654-xueyn",
+      "timestamp": "2026-10-16T05:58:12.654Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792086185520-92tgq",
+      "timestamp": "2026-10-15T17:43:05.520Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Single Sign-On (\"abhik104@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792086145843-09b86",
+      "timestamp": "2026-10-15T17:42:25.843Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Single Sign-On (\"avinashkurapati10@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792086097259-cknda",
+      "timestamp": "2026-10-15T17:41:37.259Z",
+      "actorId": "user-g-1792086097254",
+      "actorName": "Creator User",
+      "actorEmail": "creator@gmail.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"creator@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792086097206-oxdte",
+      "timestamp": "2026-10-15T17:41:37.206Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Single Sign-On (\"avinashkurapati10@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085799614-0ap6t",
+      "timestamp": "2026-10-15T17:36:39.614Z",
+      "actorId": "user-g-1792085799612",
+      "actorName": "Alex",
+      "actorEmail": "alex@gmail.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"alex@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085785640-hyn3c",
+      "timestamp": "2026-10-15T17:36:25.640Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Single Sign-On (\"avinashkurapati10@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085365448-l98j1",
+      "timestamp": "2026-10-15T17:29:25.448Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed password authentication attempt for \"avinashkurapati10@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792085246750-bkru0",
+      "timestamp": "2026-10-15T17:27:26.750Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"abhik104@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085195762-mhprj",
+      "timestamp": "2026-10-15T17:26:35.762Z",
+      "actorId": "user-1792085195758",
+      "actorName": "Ayyapan",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "Registered new creator account \"abhik104@gmail.com\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085169528-rtpai",
+      "timestamp": "2026-10-15T17:26:09.528Z",
+      "actorId": "unauthorized",
+      "actorName": "Visitor",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed login attempt for nonexistent user \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792085168803-vvqpu",
+      "timestamp": "2026-10-15T17:26:08.803Z",
+      "actorId": "unauthorized",
+      "actorName": "Visitor",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed login attempt for nonexistent user \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792085166152-cn8id",
+      "timestamp": "2026-10-15T17:26:06.152Z",
+      "actorId": "unauthorized",
+      "actorName": "Visitor",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed login attempt for nonexistent user \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792085165325-dr93y",
+      "timestamp": "2026-10-15T17:26:05.325Z",
+      "actorId": "unauthorized",
+      "actorName": "Visitor",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed login attempt for nonexistent user \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792085152849-l12nf",
+      "timestamp": "2026-10-15T17:25:52.849Z",
+      "actorId": "unauthorized",
+      "actorName": "Visitor",
+      "actorEmail": "abhik104@gmail.com",
+      "action": "LOGIN_FAILED",
+      "category": "security",
+      "details": "Failed login attempt for nonexistent user \"abhik104@gmail.com\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792085131145-wr67p",
+      "timestamp": "2026-10-15T17:25:31.145Z",
+      "actorId": "user-g-1792084822426",
+      "actorName": "Google Verified User",
+      "actorEmail": "google.demo@folioverse.ai",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Single Sign-On (\"google.demo@folioverse.ai\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085070702-kz0bh",
+      "timestamp": "2026-10-15T17:24:30.702Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085070583-205xc",
+      "timestamp": "2026-10-15T17:24:30.583Z",
+      "actorId": "user-1792085070379",
+      "actorName": "Alex Creator",
+      "actorEmail": "alex.1792085070152@test.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"alex.1792085070152@test.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792085070400-td393",
+      "timestamp": "2026-10-15T17:24:30.400Z",
+      "actorId": "user-1792085070379",
+      "actorName": "Alex Creator",
+      "actorEmail": "alex.1792085070152@test.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "Registered new creator account \"alex.1792085070152@test.com\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1792084822430-c1nzr",
+      "timestamp": "2026-10-15T17:20:22.430Z",
+      "actorId": "user-g-1792084822426",
+      "actorName": "Google Verified User",
+      "actorEmail": "google.demo@folioverse.ai",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"google.demo@folioverse.ai\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792082623436-f6ym4",
+      "timestamp": "2026-10-15T16:43:43.436Z",
+      "actorId": "user-g-1792082623435",
+      "actorName": "Test User",
+      "actorEmail": "testuser2@example.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"testuser2@example.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792082613023-0v7zd",
+      "timestamp": "2026-10-15T16:43:33.023Z",
+      "actorId": "user-g-1792082613022",
+      "actorName": "Other User",
+      "actorEmail": "otheruser@example.com",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"otheruser@example.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1792082612995-e8cmw",
+      "timestamp": "2026-10-15T16:43:32.995Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1792079220370-ej6wy",
+      "timestamp": "2026-10-15T15:47:00.370Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792079218603-saehx",
+      "timestamp": "2026-10-15T15:46:58.603Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Avinash Kurapati — 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792079216901-c0rim",
+      "timestamp": "2026-10-15T15:46:56.901Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792079214882-vwban",
+      "timestamp": "2026-10-15T15:46:54.882Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1792079209920-xzl06",
+      "timestamp": "2026-10-15T15:46:49.920Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1791481574596-qddxh",
+      "timestamp": "2026-10-08T17:46:14.596Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PORTFOLIO_PUBLISHED",
+      "category": "portfolio",
+      "details": "Published live portfolio \"Avinash Kurapati — 3D Portfolio\" with liquid-glass theme",
+      "status": "success"
+    },
+    {
+      "id": "act-1791481505350-ukujc",
+      "timestamp": "2026-10-08T17:45:05.350Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PORTFOLIO_PUBLISHED",
+      "category": "portfolio",
+      "details": "Published live portfolio \"Avinash Kurapati — 3D Portfolio\" with liquid-glass theme",
+      "status": "success"
+    },
+    {
+      "id": "act-1791481173127-udrpm",
+      "timestamp": "2026-10-08T17:39:33.127Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PORTFOLIO_PUBLISHED",
+      "category": "portfolio",
+      "details": "Published live portfolio \"Avinash Kurapati — 3D Portfolio\" with liquid-glass theme",
+      "status": "success"
+    },
+    {
+      "id": "act-1791481150702-3ei4u",
+      "timestamp": "2026-10-08T17:39:10.702Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PORTFOLIO_PUBLISHED",
+      "category": "portfolio",
+      "details": "Published live portfolio \"Avinash Kurapati — 3D Portfolio\" with liquid-glass theme",
+      "status": "success"
+    },
+    {
+      "id": "act-1791480143108-6aho4",
+      "timestamp": "2026-10-08T17:22:23.108Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PASSWORD_UPDATED",
+      "category": "security",
+      "details": "User \"avinashkurapati10@gmail.com\" updated their account password",
+      "status": "success"
+    },
+    {
+      "id": "act-1791480142583-5cgkm",
+      "timestamp": "2026-10-08T17:22:22.583Z",
+      "actorId": "user-admin-avinash",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User \"avinashkurapati10@gmail.com\" logged in successfully",
+      "status": "success"
+    },
+    {
+      "id": "act-1791448889230-ff32q",
+      "timestamp": "2026-10-08T08:41:29.230Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1791448885715-vzz20",
+      "timestamp": "2026-10-08T08:41:25.715Z",
+      "actorId": "guest",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "vemulabhanu2545@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1791447358423-am7sm",
+      "timestamp": "2026-10-08T08:15:58.423Z",
+      "actorId": "guest",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "vemulabhanu2545@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1791446775262-x9srh",
+      "timestamp": "2026-10-08T08:06:15.262Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Avinash Kurapati - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1791446773357-t30wt",
+      "timestamp": "2026-10-08T08:06:13.357Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1791446771198-8xvlf",
+      "timestamp": "2026-10-08T08:06:11.198Z",
+      "actorId": "guest",
+      "actorName": "AVINASH KURAPATI",
+      "actorEmail": "avinash@folioverse.in",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"AVINASH KURAPATI - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1791443406641-rsjzg",
+      "timestamp": "2026-10-08T07:10:06.641Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "USER_DELETED",
+      "category": "user",
+      "details": "Permanently deleted user account google.demo@folioverse.ai",
+      "status": "warning"
+    },
+    {
+      "id": "act-1790789206640-3t4tu",
+      "timestamp": "2026-09-30T17:26:46.640Z",
+      "actorId": "guest",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "vemulabhanu2545@gmail.com",
+      "action": "PORTFOLIO_DELETED",
+      "category": "portfolio",
+      "details": "Deleted portfolio \"Bhanu Vemula - 3D Portfolio\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1790788231767-5f6yd",
+      "timestamp": "2026-09-30T17:10:31.767Z",
+      "actorId": "guest",
+      "actorName": "Avinash Kurapati",
+      "actorEmail": "avinashkurapati10@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"resume.pdf\" (166 KB) and extracted 14 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801249010-j10kq",
+      "timestamp": "2026-09-19T07:00:49.010Z",
+      "actorId": "user-g-1789801249009",
+      "actorName": "Google Verified User",
+      "actorEmail": "google.demo@folioverse.ai",
+      "action": "USER_REGISTERED",
+      "category": "user",
+      "details": "New user registered via Google Single Sign-On (\"google.demo@folioverse.ai\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801194549-1ickw",
+      "timestamp": "2026-09-19T06:59:54.549Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"lux-glass\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801149019-lkfcb",
+      "timestamp": "2026-09-19T06:59:09.019Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"creative-creator\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801148042-oonvb",
+      "timestamp": "2026-09-19T06:59:08.042Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"royal-violet\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801146285-78c8r",
+      "timestamp": "2026-09-19T06:59:06.285Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"pure-clay\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801144923-6o5w0",
+      "timestamp": "2026-09-19T06:59:04.923Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"obsidian-crystal\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801144068-3s3ex",
+      "timestamp": "2026-09-19T06:59:04.068Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"developer\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801142986-xqvmc",
+      "timestamp": "2026-09-19T06:59:02.986Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"midnight-glass\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801142071-zs3wj",
+      "timestamp": "2026-09-19T06:59:02.071Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"corporate\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801141178-j0w0n",
+      "timestamp": "2026-09-19T06:59:01.178Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"glass\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801139373-5hxcy",
+      "timestamp": "2026-09-19T06:58:59.373Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"spatial-ui\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801138319-06mok",
+      "timestamp": "2026-09-19T06:58:58.319Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"neomorphism\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801137255-4btmj",
+      "timestamp": "2026-09-19T06:58:57.255Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"skeomorphism\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801136236-98gau",
+      "timestamp": "2026-09-19T06:58:56.236Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"lux-glass\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801116711-qfgil",
+      "timestamp": "2026-09-19T06:58:36.711Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"corporate\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801110823-ifohr",
+      "timestamp": "2026-09-19T06:58:30.823Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"lux-glass\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801108889-4ig14",
+      "timestamp": "2026-09-19T06:58:28.889Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"minimalism\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801107082-m5oko",
+      "timestamp": "2026-09-19T06:58:27.082Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"minimalism\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801086895-wn3id",
+      "timestamp": "2026-09-19T06:58:06.895Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"lux-glass\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789801083492-375f7",
+      "timestamp": "2026-09-19T06:58:03.492Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "TEMPLATE_AVAILABILITY_TOGGLED",
+      "category": "system",
+      "details": "Toggled availability for 3D template theme \"skeomorphism\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789800958182-j72us",
+      "timestamp": "2026-09-19T06:55:58.182Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "ANNOUNCEMENT_CREATED",
+      "category": "system",
+      "details": "Created announcement: \"Announcement Title\"",
+      "status": "success"
+    },
+    {
+      "id": "act-1789800895136-zjgpn",
+      "timestamp": "2026-09-19T06:54:55.136Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "RESUME_RECORD_DELETED",
+      "category": "resume",
+      "details": "Deleted resume processing job \"resume-1789124026812-vafv9w.pdf\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1789800892525-ew6hp",
+      "timestamp": "2026-09-19T06:54:52.525Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "RESUME_RECORD_DELETED",
+      "category": "resume",
+      "details": "Deleted resume processing job \"resume-1789125698388-zftjbg.pdf\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1789800890069-qrqy1",
+      "timestamp": "2026-09-19T06:54:50.069Z",
+      "actorId": "user-admin-01",
+      "actorName": "admin@folioverse.ai",
+      "actorEmail": "admin@folioverse.ai",
+      "action": "RESUME_RECORD_DELETED",
+      "category": "resume",
+      "details": "Deleted resume processing job \"resume-1789197357430-yiuc5w.pdf\"",
+      "status": "warning"
+    },
+    {
+      "id": "act-1789800751136-0rtsw",
+      "timestamp": "2026-09-19T06:52:31.136Z",
+      "actorId": "guest",
+      "actorName": "Bhanu Vemula",
+      "actorEmail": "vemulabhanu2545@gmail.com",
+      "action": "RESUME_UPLOADED",
+      "category": "resume",
+      "details": "Uploaded \"BhanuResume.pdf\" (160 KB) and extracted 7 projects via FolioVerse Heuristic Engine (Offline)",
+      "status": "success"
+    }
+  ],
+  "moderationReports": [],
+  "settings": {
+    "siteName": "Portfolio Builder AI",
+    "maintenanceMode": false,
+    "allowUserRegistrations": true,
+    "enableAIChatCopilot": true,
+    "enableMobileWebGL": true,
+    "maxResumeUploadSizeMB": 15,
+    "rateLimitPerMinute": 60,
+    "defaultTheme": "skeomorphism",
+    "activeThemes": [
+      "skeomorphism",
+      "lux-glass"
+    ],
+    "aiRoutingMode": "round-robin",
+    "manualProviderId": "gemini",
+    "systemMaintenance": false
+  },
+  "aiLogs": []
+}

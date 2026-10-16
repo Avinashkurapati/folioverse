@@ -1,0 +1,35 @@
+ELENA ROSTOVA
+Principal AI & Cloud Systems Architect
+Seattle, WA • elena.rostova@techinnovate.io • +1 (206) 555-0194
+GitHub: github.com/elena-rostova • LinkedIn: linkedin.com/in/elena-rostova • LeetCode: leetcode.com/elena_ai
+
+EXECUTIVE PROFILE
+Forward-thinking AI systems architect with 8+ years designing fault-tolerant distributed systems, large language model inference pipelines, and immersive 3D WebGL data visualizations. Proven track record scaling architectures to 10M+ daily transactions while sustaining sub-second latencies and 99.99% availability.
+
+WORK EXPERIENCE
+Principal Cloud Architect | Quantum Systems Corp (2022 - Present)
+- Architected a multi-region Kubernetes platform orchestrating real-time AI workloads, achieving a 45% reduction in compute expenses and 99.99% service level objective compliance.
+- Engineered low-latency streaming inference pipelines serving over 15 million daily predictions with p99 latency under 45ms.
+- Spearheaded the design of interactive WebGL telemetry dashboards for real-time cluster monitoring.
+
+Senior Distributed Systems Engineer | Horizon Cloud Labs (2018 - 2022)
+- Built high-throughput microservices using Go and TypeScript with event-driven Kafka architectures.
+- Reduced database read latencies by 60% through tiered Redis and PostgreSQL query optimization.
+- Mentored 15 junior and senior software engineers across cloud infrastructure and modern web standards.
+
+TECHNICAL COMPETENCIES
+- Core Languages: TypeScript, Python, Go, Rust, JavaScript (ESNext), SQL
+- Frontend & 3D: React 19, Next.js, Three.js, WebGL, Tailwind CSS, Framer Motion
+- Cloud & Infrastructure: Kubernetes, Docker, AWS (EKS, RDS, S3), Cloudflare, Kafka, Redis, Terraform
+- AI & Data: PyTorch, Hugging Face, Vector Databases (Pinecone, Qdrant), PostgreSQL
+
+PROJECTS
+- AetherMesh: Decentralized edge-computing mesh network with live 3D visual network graph. Over 2,400 GitHub stars and 50+ enterprise contributors.
+- NovaTrace: Distributed tracing platform with interactive flamegraphs and automated anomaly detection.
+- Liquid3D: Modern component suite featuring liquid glass UI shaders and smooth micro-interactions.
+
+EDUCATION & HONORS
+M.S. in Computer Science & Artificial Intelligence | Stanford University (2016 - 2018)
+B.S. in Electrical & Computer Engineering | University of Washington (2012 - 2016) - Summa Cum Laude
+AWS Certified Solutions Architect - Professional
+1st Place Winner, International Cloud Architecture Challenge 2023 ($30,000 Award)

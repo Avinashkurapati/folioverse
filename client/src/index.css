@@ -1,0 +1,545 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Complete cross-browser scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+.scroll-smooth,
+.overflow-y-auto,
+.overflow-x-auto,
+[data-scroll-container] {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hardware accelerated smooth scrolling container */
+.smooth-scroll-viewport {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  transform: translateZ(0);
+}
+
+/* Custom Glass & Shimmer Effects */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.liquid-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Custom Smooth Scrollbars matching Liquid Glass Theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+
+.dark *,
+[data-theme="dark"] * {
+  scrollbar-color: rgba(71, 85, 105, 0.45) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Light Theme: Refractive liquid glass thumb */
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Dark Theme: Smoked glass thumb */
+.dark ::-webkit-scrollbar-thumb,
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.7);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Smooth motion performance optimization */
+.smooth-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   FOLIOVERSE LIQUID GLASS DESIGN SYSTEM (WARM FROSTED SILK & GOLDEN GLOW)
+   Directly matching media_1791444564392.jpg:
+   - Silky warm liquid-frosted silk canvas with champagne/amber light waves
+   - Frosted glass slabs with pure white specular bevels and diffuse drop shadows
+   - Warm golden amber glowing active navigation pill
+   - Tactile dark obsidian pill buttons and champagne gold action pills
+   - Flawless Light & Dark mode support with high typographic contrast
+   ========================================================================== */
+
+/* 1. Global Liquid Glass Canvas Background */
+.liquid-glass-bg,
+.foliov-bg,
+.neo-bg {
+  background-color: #f1ece4 !important;
+  background-image: 
+    radial-gradient(circle at 14% 18%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 86% 78%, rgba(251, 191, 36, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.5) 0%, transparent 60%),
+    linear-gradient(135deg, #f5efe8 0%, #ece5dc 35%, #f7f1eb 70%, #ede6df 100%) !important;
+  background-attachment: fixed !important;
+}
+
+.dark .liquid-glass-bg,
+.dark.liquid-glass-bg,
+[data-theme="dark"] .liquid-glass-bg,
+.dark .foliov-bg,
+.dark.foliov-bg,
+[data-theme="dark"] .foliov-bg,
+.dark .neo-bg,
+.dark.neo-bg,
+[data-theme="dark"] .neo-bg {
+  background-color: #0b0e14 !important;
+  background-image: 
+    radial-gradient(circle at 14% 18%, rgba(245, 158, 11, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 86% 78%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(30, 41, 59, 0.25) 0%, transparent 60%),
+    linear-gradient(135deg, #090c12 0%, #0f141f 40%, #0b0f17 70%, #121824 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* 2. Frosted Liquid Glass Surface (Headers, Sidebars, Containers) */
+.liquid-glass-surface,
+.foliov-surface,
+.neo-surface {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+}
+
+.dark .liquid-glass-surface,
+[data-theme="dark"] .liquid-glass-surface,
+.dark .foliov-surface,
+[data-theme="dark"] .foliov-surface,
+.dark .neo-surface,
+[data-theme="dark"] .neo-surface {
+  background: rgba(14, 18, 26, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+}
+
+/* 3. Liquid Glass Slabs & Cards */
+.liquid-glass-card,
+.neo-elevated,
+.neo-elevated-lg {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.35) !important;
+  box-shadow: 
+    0 18px 42px -10px rgba(15, 23, 42, 0.12),
+    0 6px 16px -4px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(100, 116, 139, 0.1),
+    inset 1.5px 0 2px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.dark .liquid-glass-card,
+[data-theme="dark"] .liquid-glass-card,
+.dark .neo-elevated,
+[data-theme="dark"] .neo-elevated,
+.dark .neo-elevated-lg,
+[data-theme="dark"] .neo-elevated-lg {
+  background: rgba(15, 23, 42, 0.58) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 
+    0 24px 50px -10px rgba(0, 0, 0, 0.65),
+    0 8px 18px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.5),
+    inset 1px 0 2px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 4. Compact Liquid Glass Slabs */
+.liquid-glass-card-sm,
+.neo-elevated-sm {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.3) !important;
+  box-shadow: 
+    0 10px 24px -6px rgba(15, 23, 42, 0.09),
+    0 4px 8px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1.2px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1.5px 0 rgba(100, 116, 139, 0.08) !important;
+}
+
+.dark .liquid-glass-card-sm,
+[data-theme="dark"] .liquid-glass-card-sm,
+.dark .neo-elevated-sm,
+[data-theme="dark"] .neo-elevated-sm {
+  background: rgba(18, 24, 38, 0.58) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 
+    0 12px 28px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1.2px 1.5px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1.2px 1.5px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 5. Liquid Glass Inset Slots (Recessed tracks for navigation & inputs) */
+.liquid-glass-inset,
+.liquid-glass-inset-sm,
+.neo-inset,
+.neo-inset-sm {
+  background: rgba(148, 163, 184, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 
+    inset 0 2px 5px 0 rgba(15, 23, 42, 0.08),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.dark .liquid-glass-inset,
+.dark .liquid-glass-inset-sm,
+[data-theme="dark"] .liquid-glass-inset,
+[data-theme="dark"] .liquid-glass-inset-sm,
+.dark .neo-inset,
+.dark .neo-inset-sm,
+[data-theme="dark"] .neo-inset,
+[data-theme="dark"] .neo-inset-sm {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 
+    inset 0 2px 6px 0 rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 6. Liquid Glass Buttons & Pill Capsules */
+.liquid-glass-btn,
+.neo-btn {
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.4) !important;
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.35) !important;
+  box-shadow: 
+    0 6px 16px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1.2px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1.5px 0 rgba(100, 116, 139, 0.08) !important;
+  color: #1e293b !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.liquid-glass-btn:hover,
+.neo-btn:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-top-color: #ffffff !important;
+  box-shadow: 
+    0 10px 22px -4px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1) !important;
+  transform: translateY(-1.5px);
+  color: #0f172a !important;
+}
+
+.liquid-glass-btn:active,
+.neo-btn:active,
+.liquid-glass-btn.active,
+.neo-btn.active {
+  transform: translateY(0.5px);
+  background: rgba(255, 255, 255, 0.38) !important;
+  box-shadow: 
+    inset 0 2px 4px 0 rgba(15, 23, 42, 0.1),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+.dark .liquid-glass-btn,
+[data-theme="dark"] .liquid-glass-btn,
+.dark .neo-btn,
+[data-theme="dark"] .neo-btn {
+  background: rgba(24, 32, 47, 0.6) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 
+    0 6px 16px -4px rgba(0, 0, 0, 0.5),
+    inset 0 1.2px 1.5px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1.5px 0 rgba(0, 0, 0, 0.4) !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .liquid-glass-btn:hover,
+[data-theme="dark"] .liquid-glass-btn:hover,
+.dark .neo-btn:hover,
+[data-theme="dark"] .neo-btn:hover {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-top-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 
+    0 10px 22px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+/* 7. Liquid Glass Primary Hero Button */
+.liquid-glass-btn-primary,
+.neo-btn-primary {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 
+    0 12px 28px -4px rgba(15, 23, 42, 0.35),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.4) !important;
+  color: #ffffff !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.liquid-glass-btn-primary:hover,
+.neo-btn-primary:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  background: linear-gradient(135deg, #0f172a 0%, #020617 100%) !important;
+  border-top-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 
+    0 16px 36px -4px rgba(15, 23, 42, 0.45),
+    inset 0 2px 3px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+.dark .liquid-glass-btn-primary,
+[data-theme="dark"] .liquid-glass-btn-primary,
+.dark .neo-btn-primary,
+[data-theme="dark"] .neo-btn-primary {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 
+    0 14px 32px -4px rgba(0, 0, 0, 0.7),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 8. Floating Capsule Navigation Bar (Reference Image 2) */
+.liquid-glass-nav-bar {
+  background: rgba(12, 16, 26, 0.92) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 9999px !important;
+  box-shadow: 
+    0 20px 45px -8px rgba(0, 0, 0, 0.35),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 9. High-Refraction Active Liquid Glass Bubble Lens (Reference Image 2 Magnifier) */
+.liquid-glass-lens {
+  position: relative;
+  background: radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(0, 0, 0, 0.25) 100%), rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(20px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(200%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 9999px !important;
+  box-shadow: 
+    0 14px 32px -4px rgba(0, 0, 0, 0.5),
+    0 4px 12px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2.5px 3.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2.5px 4px 0 rgba(0, 0, 0, 0.4),
+    inset 1.5px 0 2.5px 0 rgba(255, 255, 255, 0.7),
+    inset -1.5px 0 2.5px 0 rgba(255, 255, 255, 0.7) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-lens-light {
+  position: relative;
+  background: radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 55%, rgba(230, 238, 248, 0.9) 100%) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 1) !important;
+  border-radius: 9999px !important;
+  box-shadow: 
+    0 12px 28px -4px rgba(15, 23, 42, 0.16),
+    0 2px 6px 0 rgba(15, 23, 42, 0.06),
+    inset 0 2.5px 3px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 3px 0 rgba(148, 163, 184, 0.25),
+    inset 1.5px 0 2px 0 rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
+}
+
+/* 10. Liquid Glass Form Inputs */
+.liquid-glass-input,
+.neo-input {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-top: 1.5px solid rgba(148, 163, 184, 0.35) !important;
+  border-left: 1.5px solid rgba(148, 163, 184, 0.25) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 
+    inset 0 2px 4px 0 rgba(15, 23, 42, 0.08),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.8) !important;
+  color: #0f172a !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.liquid-glass-input:focus,
+.neo-input:focus {
+  border-top-color: rgba(99, 102, 241, 0.7) !important;
+  border-left-color: rgba(99, 102, 241, 0.7) !important;
+  border-right-color: rgba(99, 102, 241, 0.7) !important;
+  border-bottom-color: rgba(99, 102, 241, 0.7) !important;
+  box-shadow: 
+    0 0 0 3px rgba(99, 102, 241, 0.2),
+    inset 0 2px 4px 0 rgba(15, 23, 42, 0.08) !important;
+}
+
+.liquid-glass-input::placeholder,
+.neo-input::placeholder {
+  color: #64748b !important;
+}
+
+.dark .liquid-glass-input,
+[data-theme="dark"] .liquid-glass-input,
+.dark .neo-input,
+[data-theme="dark"] .neo-input {
+  background: rgba(10, 14, 23, 0.55) !important;
+  border-top: 1.5px solid rgba(0, 0, 0, 0.5) !important;
+  border-left: 1.5px solid rgba(0, 0, 0, 0.4) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 
+    inset 0 2px 5px 0 rgba(0, 0, 0, 0.6),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: #f8fafc !important;
+}
+
+.dark .liquid-glass-input:focus,
+[data-theme="dark"] .liquid-glass-input:focus,
+.dark .neo-input:focus,
+[data-theme="dark"] .neo-input:focus {
+  border-color: rgba(129, 140, 248, 0.7) !important;
+  box-shadow: 
+    0 0 0 3px rgba(129, 140, 248, 0.25),
+    inset 0 2px 5px 0 rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark .liquid-glass-input::placeholder,
+[data-theme="dark"] .liquid-glass-input::placeholder {
+  color: #64748b !important;
+}
+
+/* 11. Liquid Glass Badges & Accents */
+.liquid-glass-accent-bar,
+.neo-accent-bar {
+  background: linear-gradient(90deg, #334155 0%, #0f172a 100%) !important;
+  border-radius: 9999px;
+  height: 3px;
+  width: 48px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+}
+
+.dark .liquid-glass-accent-bar,
+[data-theme="dark"] .liquid-glass-accent-bar,
+.dark .neo-accent-bar,
+[data-theme="dark"] .neo-accent-bar {
+  background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 100%) !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.liquid-glass-gradient-text,
+.neo-gradient-text {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.dark .liquid-glass-gradient-text,
+[data-theme="dark"] .liquid-glass-gradient-text,
+.dark .neo-gradient-text,
+[data-theme="dark"] .neo-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 60%, #94a3b8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
