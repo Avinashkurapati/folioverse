@@ -1,12 +1,15 @@
 import { create } from 'zustand';
 import { UserProfile } from '../types';
 
+const API_BASE = import.meta.env.VITE_API_URL;
+
 export const DEFAULT_ADMIN_USER: UserProfile = {
   id: 'user-admin-avinash',
   name: 'Avinash Kurapati',
   email: 'avinashkurapati10@gmail.com',
   role: 'admin',
-  avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+  avatarUrl:
+    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
   createdAt: '2026-09-04T05:50:30.896Z',
 };
 
@@ -17,8 +20,15 @@ interface AuthState {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
-  googleLogin: (email: string, name: string, avatarUrl?: string) => Promise<void>;
-  resetPassword: (email: string, newPassword: string) => Promise<void>;
+  googleLogin: (
+    email: string,
+    name: string,
+    avatarUrl?: string
+  ) => Promise<void>;
+  resetPassword: (
+    email: string,
+    newPassword: string
+  ) => Promise<void>;
   logout: () => void;
   updateUserAvatar: (avatarUrl: string) => void;
   updateUserProfile: (profile: Partial<UserProfile>) => void;
@@ -33,52 +43,93 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   initAuth: async () => {
     const token = localStorage.getItem('folioverse_token');
+
     if (!token) {
-      set({ user: null, token: null, isAuthenticated: false });
+      set({
+        user: null,
+        token: null,
+        isAuthenticated: false,
+      });
       return;
     }
 
     try {
-      const res = await fetch('/api/auth/me', {
-        headers: { Authorization: `Bearer ${token}` },
+      const res = await fetch(`${API_BASE}/api/auth/me`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
-      if (res.ok) {
-        const user = await res.json();
-        if (user.email?.toLowerCase() === 'avinashkurapati10@gmail.com') {
-          user.role = 'admin';
-        } else {
-          user.role = 'user';
-        }
-        set({ user, token, isAuthenticated: true });
-      } else {
+
+      if (!res.ok) {
         localStorage.removeItem('folioverse_token');
-        set({ token: null, user: null, isAuthenticated: false });
+        set({
+          user: null,
+          token: null,
+          isAuthenticated: false,
+        });
+        return;
       }
-    } catch {
+
+      const user = await res.json();
+
+      user.role =
+        user.email?.toLowerCase() === 'avinashkurapati10@gmail.com'
+          ? 'admin'
+          : 'user';
+
+      set({
+        user,
+        token,
+        isAuthenticated: true,
+      });
+    } catch (err) {
+      console.error(err);
+
       localStorage.removeItem('folioverse_token');
-      set({ token: null, user: null, isAuthenticated: false });
+
+      set({
+        user: null,
+        token: null,
+        isAuthenticated: false,
+      });
     }
   },
 
   login: async (email, password) => {
     set({ isLoading: true });
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Login failed');
 
-      if (data.user.email?.toLowerCase() === 'avinashkurapati10@gmail.com') {
-        data.user.role = 'admin';
-      } else {
-        data.user.role = 'user';
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Login failed');
       }
 
+      data.user.role =
+        data.user.email?.toLowerCase() ===
+        'avinashkurapati10@gmail.com'
+          ? 'admin'
+          : 'user';
+
       localStorage.setItem('folioverse_token', data.token);
-      set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+
+      set({
+        user: data.user,
+        token: data.token,
+        isAuthenticated: true,
+        isLoading: false,
+      });
     } catch (err) {
       set({ isLoading: false });
       throw err;
@@ -87,23 +138,40 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   register: async (name, email, password) => {
     set({ isLoading: true });
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Registration failed');
 
-      if (data.user.email?.toLowerCase() === 'avinashkurapati10@gmail.com') {
-        data.user.role = 'admin';
-      } else {
-        data.user.role = 'user';
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Registration failed');
       }
 
+      data.user.role =
+        data.user.email?.toLowerCase() ===
+        'avinashkurapati10@gmail.com'
+          ? 'admin'
+          : 'user';
+
       localStorage.setItem('folioverse_token', data.token);
-      set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+
+      set({
+        user: data.user,
+        token: data.token,
+        isAuthenticated: true,
+        isLoading: false,
+      });
     } catch (err) {
       set({ isLoading: false });
       throw err;
@@ -112,23 +180,40 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   googleLogin: async (email, name, avatarUrl) => {
     set({ isLoading: true });
-    try {
-      const res = await fetch('/api/auth/google', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name, avatarUrl }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Google login failed');
 
-      if (data.user.email?.toLowerCase() === 'avinashkurapati10@gmail.com') {
-        data.user.role = 'admin';
-      } else {
-        data.user.role = 'user';
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/google`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          name,
+          avatarUrl,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Google login failed');
       }
 
+      data.user.role =
+        data.user.email?.toLowerCase() ===
+        'avinashkurapati10@gmail.com'
+          ? 'admin'
+          : 'user';
+
       localStorage.setItem('folioverse_token', data.token);
-      set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+
+      set({
+        user: data.user,
+        token: data.token,
+        isAuthenticated: true,
+        isLoading: false,
+      });
     } catch (err) {
       set({ isLoading: false });
       throw err;
@@ -137,23 +222,39 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   resetPassword: async (email, newPassword) => {
     set({ isLoading: true });
-    try {
-      const res = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, newPassword }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Password reset failed');
 
-      if (data.user.email?.toLowerCase() === 'avinashkurapati10@gmail.com') {
-        data.user.role = 'admin';
-      } else {
-        data.user.role = 'user';
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          newPassword,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Password reset failed');
       }
 
+      data.user.role =
+        data.user.email?.toLowerCase() ===
+        'avinashkurapati10@gmail.com'
+          ? 'admin'
+          : 'user';
+
       localStorage.setItem('folioverse_token', data.token);
-      set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+
+      set({
+        user: data.user,
+        token: data.token,
+        isAuthenticated: true,
+        isLoading: false,
+      });
     } catch (err) {
       set({ isLoading: false });
       throw err;
@@ -162,6 +263,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   logout: () => {
     localStorage.removeItem('folioverse_token');
+
     set({
       user: null,
       token: null,
@@ -171,26 +273,40 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   updateUserAvatar: (avatarUrl) => {
     const user = get().user;
-    if (user) {
-      set({ user: { ...user, avatarUrl } });
-    }
+
+    if (!user) return;
+
+    set({
+      user: {
+        ...user,
+        avatarUrl,
+      },
+    });
   },
 
   updateUserProfile: (profile) => {
     const user = get().user;
-    if (user) {
-      set({ user: { ...user, ...profile } });
-      const token = localStorage.getItem('folioverse_token');
-      if (token) {
-        fetch('/api/auth/me', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(profile),
-        }).catch(() => {});
-      }
-    }
+
+    if (!user) return;
+
+    set({
+      user: {
+        ...user,
+        ...profile,
+      },
+    });
+
+    const token = localStorage.getItem('folioverse_token');
+
+    if (!token) return;
+
+    fetch(`${API_BASE}/api/auth/me`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(profile),
+    }).catch(console.error);
   },
 }));
