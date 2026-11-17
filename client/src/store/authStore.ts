@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { UserProfile } from '../types';
 import { API_BASE } from '../services/api';
+import { dismissGoogleOneTap } from '../utils/googleAuth';
 
 export const DEFAULT_ADMIN_USER: UserProfile = {
   id: 'user-admin-avinash',
@@ -51,6 +52,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           user.role = 'user';
         }
         set({ user, token, isAuthenticated: true });
+        dismissGoogleOneTap();
       } else {
         localStorage.removeItem('folioverse_token');
         set({ token: null, user: null, isAuthenticated: false });
@@ -80,6 +82,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
       localStorage.setItem('folioverse_token', data.token);
       set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+      dismissGoogleOneTap();
     } catch (err) {
       set({ isLoading: false });
       throw err;
@@ -105,6 +108,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
       localStorage.setItem('folioverse_token', data.token);
       set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+      dismissGoogleOneTap();
     } catch (err) {
       set({ isLoading: false });
       throw err;
@@ -134,6 +138,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
       localStorage.setItem('folioverse_token', data.token);
       set({ user: data.user, token: data.token, isAuthenticated: true, isLoading: false });
+      dismissGoogleOneTap();
     } catch (err) {
       set({ isLoading: false });
       throw err;

@@ -17,6 +17,7 @@ import { AdminDashboard } from './components/admin/AdminDashboard';
 import { UserDashboard } from './components/dashboard/UserDashboard';
 import { ExportModal } from './components/deploy/ExportModal';
 import { AuthModal } from './components/auth/AuthModal';
+import { dismissGoogleOneTap } from './utils/googleAuth';
 import { ThemeName } from './types';
 import {
   Maximize2,
@@ -56,9 +57,21 @@ export const App: React.FC = () => {
   const [resumeNotice, setResumeNotice] = useState<string | null>(null);
 
   const requireAuth = (reason?: string) => {
+    if (useAuthStore.getState().isAuthenticated) return;
     setAuthModalReason(reason);
     setShowAuthModal(true);
   };
+
+  // Ensure Google One Tap prompt is dismissed and never shown when user is authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      document.body.classList.add('user-authenticated');
+      setShowAuthModal(false);
+      dismissGoogleOneTap();
+    } else {
+      document.body.classList.remove('user-authenticated');
+    }
+  }, [isAuthenticated, user]);
 
   // Resizable & Minimizable Customizer Sidebar States (Fluid & Fully Responsive)
   const [editorSidebarWidth, setEditorSidebarWidth] = useState<number>(() => {

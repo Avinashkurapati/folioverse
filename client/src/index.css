@@ -52,6 +52,19 @@ body,
   height: 0 !important;
 }
 
+/* Suppress Google One Tap prompt when user is authenticated or inside dashboard */
+body.user-authenticated #credential_picker_container,
+body.user-authenticated #credential_picker_iframe,
+body.user-authenticated [id^="google-one-tap"],
+body.user-authenticated [id^="credential_picker"],
+body.user-authenticated > iframe[src*="accounts.google.com/gsi"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  clip: rect(0, 0, 0, 0) !important;
+}
+
 .no-scrollbar,
 .scrollbar-none {
   -ms-overflow-style: none !important;

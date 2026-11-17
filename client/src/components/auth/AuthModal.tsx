@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { API_BASE } from '../../services/api';
+import { dismissGoogleOneTap } from '../../utils/googleAuth';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -25,7 +26,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   message,
   onSuccess,
 }) => {
-  const { login, register, googleLogin, resetPassword, isLoading } = useAuthStore();
+  const { login, register, googleLogin, resetPassword, isLoading, isAuthenticated } = useAuthStore();
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -60,6 +61,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   }, [googleClientId]);
 
+  // Immediately dismiss One Tap and close modal if user becomes authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      dismissGoogleOneTap();
+      if (isOpen) {
+        handleModalClose();
+      }
+    }
+  }, [isAuthenticated, isOpen]);
+
   // Handle Google ID Token Credential Response
   const handleGoogleCredentialResponse = useCallback(
     async (response: any) => {
@@ -71,6 +82,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         return;
       }
 
+      // Immediately cancel and dismiss Google One Tap prompt from screen
+      dismissGoogleOneTap();
       isSubmittingRef.current = true;
       setIsGoogleLoading(true);
       setError(null);
@@ -88,6 +101,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         clearTimeout(timeoutId);
         setIsGoogleLoading(false);
         isSubmittingRef.current = false;
+        // Enforce cleanup again after state commit
+        dismissGoogleOneTap();
         onSuccess?.();
         handleModalClose();
       } catch (err: any) {
@@ -102,7 +117,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   // Initialize Google Identity Services (GIS) and render official button
   useEffect(() => {
-    if (!isOpen || !googleClientId) return;
+    if (!isOpen || !googleClientId || isAuthenticated) {
+      dismissGoogleOneTap();
+      return;
+    }
 
     let checkInterval: any = null;
 
@@ -130,6 +148,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       const google = (window as any).google;
       if (!google?.accounts?.id) return false;
 
+      // Never initialize One Tap prompt if user is already authenticated
+      if (useAuthStore.getState().isAuthenticated) {
+        dismissGoogleOneTap();
+        return true;
+      }
+
       try {
         google.accounts.id.initialize({
           client_id: googleClientId,
@@ -140,12 +164,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         isGisInitializedRef.current = true;
         renderGisBtn();
 
-        // Display One Tap prompt if supported
-        google.accounts.id.prompt((notification: any) => {
-          if (notification?.isNotDisplayed?.()) {
-            // One Tap not displayed, button remains available
-          }
-        });
+        // Never display the floating One Tap banner if already authenticated
+        if (!useAuthStore.getState().isAuthenticated) {
+          google.accounts.id.prompt((notification: any) => {
+            if (useAuthStore.getState().isAuthenticated) {
+              dismissGoogleOneTap();
+            }
+          });
+        }
 
         return true;
       } catch (err) {
@@ -172,12 +198,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     return () => {
       if (checkInterval) clearInterval(checkInterval);
       window.removeEventListener('resize', handleResize);
+      dismissGoogleOneTap();
     };
-  }, [isOpen, googleClientId, mode, handleGoogleCredentialResponse]);
+  }, [isOpen, googleClientId, mode, isAuthenticated, handleGoogleCredentialResponse]);
 
   if (!isOpen) return null;
 
   const handleModalClose = () => {
+    dismissGoogleOneTap();
     setError(null);
     setSuccessMsg(null);
     setPassword('');
@@ -345,6 +373,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <div className="relative w-full min-h-[44px] flex items-center justify-center overflow-hidden">
               <div
                 ref={googleBtnContainerRef}
+                data-gis-button="true"
                 className={`w-full max-w-full flex items-center justify-center transition-opacity duration-200 overflow-hidden [&>div]:max-w-full [&_iframe]:!max-w-full [&_iframe]:!rounded-full ${
                   isGoogleLoading ? 'opacity-0 pointer-events-none' : 'opacity-100'
                 }`}
