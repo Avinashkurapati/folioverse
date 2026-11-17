@@ -6041,29 +6041,6 @@
   ],
   "activityLogs": [
     {
-      "id": "act-1794922393516-p0buz",
-      "timestamp": "2026-11-17T13:33:13.516Z",
-      "actorId": "user-1792152595763",
-      "actorName": "mani",
-      "actorEmail": "nanik107509@gmail.com",
-      "action": "USER_LOGGED_IN",
-      "category": "user",
-      "details": "User authenticated via Google Identity Services (\"nanik107509@gmail.com\")",
-      "status": "success"
-    },
-    {
-      "id": "act-1794922371073-6jj13",
-      "timestamp": "2026-11-17T13:32:51.073Z",
-      "actorId": "user-1792152595763",
-      "actorName": "mani",
-      "actorEmail": "nanik107509@gmail.com",
-      "action": "USER_LOGGED_IN",
-      "category": "user",
-      "details": "User authenticated via Google Identity Services (\"nanik107509@gmail.com\")",
-      "status": "success"
-    },
-    {
-      "_id": "6afbef3def5c053bd22e9a3a",
       "id": "act-1794895677860-6wd6v",
       "timestamp": "2026-11-17T06:07:57.860Z",
       "actorId": "user-1792152595763",
@@ -6072,13 +6049,9 @@
       "action": "USER_LOGGED_IN",
       "category": "user",
       "details": "User authenticated via Google Identity Services (\"nanik107509@gmail.com\")",
-      "status": "success",
-      "createdAt": "2026-11-17T06:07:57.925Z",
-      "updatedAt": "2026-11-17T06:07:57.925Z",
-      "__v": 0
+      "status": "success"
     },
     {
-      "_id": "6afbeea5ef5c053bd22e9a39",
       "id": "act-1794895525492-vw9ed",
       "timestamp": "2026-11-17T06:05:25.492Z",
       "actorId": "user-1792152595763",
@@ -6087,10 +6060,7 @@
       "action": "USER_LOGGED_IN",
       "category": "user",
       "details": "User authenticated via Google Identity Services (\"nanik107509@gmail.com\")",
-      "status": "success",
-      "createdAt": "2026-11-17T06:05:25.539Z",
-      "updatedAt": "2026-11-17T06:05:25.539Z",
-      "__v": 0
+      "status": "success"
     },
     {
       "_id": "6af802be7d1af3df1f09e8d7",
