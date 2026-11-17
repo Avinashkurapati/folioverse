@@ -76,7 +76,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 p-2.5 sm:p-4 bg-black/60 backdrop-blur-md animate-in fade-in">
-      <div className="w-full max-w-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl rounded-3xl border border-white/80 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col">
+      <div className="w-full max-w-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-3xl rounded-3xl border border-white/80 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
         {/* Search Input Bar */}
         <div className="p-4 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center gap-3">
           <Search className="w-4 h-4 text-slate-400 flex-shrink-0" />

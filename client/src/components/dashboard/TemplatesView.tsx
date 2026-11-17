@@ -22,6 +22,9 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
   const { portfolio, updateTheme } = usePortfolioStore();
   const { isAuthenticated } = useAuthStore();
   const currentTheme = portfolio?.theme || 'skeomorphism';
+  const [selectedCategory, setSelectedCategory] = React.useState<string>('All');
+
+  const categories = ['All', 'Tactile', 'Glass', 'Minimal', 'Modern', 'Cosmic', 'Developer'];
 
   const templateCards: {
     id: ThemeName;
@@ -135,8 +138,13 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
     onOpenEditor();
   };
 
+  const filteredCards = templateCards.filter((tpl) => {
+    if (selectedCategory === 'All') return true;
+    return tpl.category.toLowerCase().includes(selectedCategory.toLowerCase());
+  });
+
   return (
-    <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 select-none scrollbar-none">
+    <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 md:p-8 space-y-4 sm:space-y-6 select-none scrollbar-none min-w-0">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
@@ -155,21 +163,38 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
             }
             onOpenEditor();
           }}
-          className="px-5 py-2.5 rounded-full bg-[#1c1f24] hover:bg-black text-white text-xs font-bold shadow-md transition-all hover:scale-105 inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto"
+          className="px-5 py-2.5 min-h-[42px] rounded-full bg-[#1c1f24] hover:bg-black text-white text-xs font-bold shadow-md transition-all hover:scale-105 inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           <span>Open Visual Editor</span>
         </button>
       </div>
 
+      {/* Responsive Category Filter Pills with smooth horizontal scrolling */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setSelectedCategory(cat)}
+            className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex-shrink-0 ${
+              selectedCategory === cat
+                ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-md font-black'
+                : 'bg-white/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 border border-white/60 dark:border-white/10'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
       {/* Grid of Templates */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {templateCards.map((tpl) => {
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        {filteredCards.map((tpl) => {
           const isSelected = currentTheme === tpl.id;
           return (
             <div
               key={tpl.id}
-              className={`group bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl rounded-3xl p-4 border-[1.5px] transition-all duration-300 flex flex-col justify-between hover:scale-[1.02] shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] ${
+              className={`group bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl rounded-3xl p-3.5 sm:p-4 border-[1.5px] transition-all duration-300 flex flex-col justify-between hover:scale-[1.01] sm:hover:scale-[1.02] shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] ${
                 isSelected
                   ? 'border-amber-400 ring-2 ring-amber-400/30'
                   : 'border-white/80 dark:border-white/10 hover:border-amber-300/60'
@@ -177,16 +202,17 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
             >
               <div className="space-y-3">
                 {/* Visual Preview Image */}
-                <div className="relative h-40 rounded-2xl overflow-hidden bg-slate-950 border border-white/20 shadow-inner">
+                <div className="relative h-36 sm:h-40 rounded-2xl overflow-hidden bg-slate-950 border border-white/20 shadow-inner">
                   <img
                     src={tpl.previewImg}
                     alt={tpl.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
                   {/* Top Badges */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
                     <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-mono font-bold border border-white/20">
                       {tpl.category}
                     </span>
@@ -199,7 +225,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
 
                   {/* Active Indicator */}
                   {isSelected && (
-                    <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-emerald-500/90 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                    <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-emerald-500/90 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm">
                       <Check className="w-3 h-3 stroke-[3]" />
                       <span>Active Theme</span>
                     </div>
@@ -218,10 +244,10 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 flex items-center gap-2">
+              <div className="pt-3 sm:pt-4 flex items-center gap-2">
                 <button
                   onClick={() => handleApplyTheme(tpl.id)}
-                  className={`flex-1 py-2 px-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`flex-1 py-2.5 min-h-[42px] px-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     isSelected
                       ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300'
                       : 'bg-white/90 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-amber-400 dark:hover:text-slate-950 border border-white/80 dark:border-white/10 shadow-xs'

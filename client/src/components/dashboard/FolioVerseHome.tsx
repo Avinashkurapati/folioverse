@@ -135,8 +135,8 @@ export const FolioVerseHome: React.FC<FolioVerseHomeProps> = ({
         </div>
 
         {/* Bottom Stepper Flow inside Hero Card (Reference Image bottom of hero) */}
-        <div className="relative z-10 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/70">
-          <div className="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+        <div className="relative z-10 mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-200/70 dark:border-slate-800/70">
+          <div className="flex items-center gap-1.5 sm:gap-1 overflow-x-auto no-scrollbar pb-1 -mx-2 px-2">
             {/* Step 1: Upload Resume */}
             <div
               onClick={() => {

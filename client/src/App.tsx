@@ -286,7 +286,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`flex h-screen w-screen overflow-hidden font-sans foliov-bg p-1.5 sm:p-2.5 lg:p-4 gap-1.5 sm:gap-2.5 lg:gap-4 selection:bg-amber-500 selection:text-white transition-colors duration-300 ${
+      className={`flex h-[100dvh] min-h-[100dvh] w-full max-w-[100vw] overflow-hidden font-sans foliov-bg p-1 sm:p-2.5 lg:p-4 gap-1 sm:gap-2.5 lg:gap-4 selection:bg-amber-500 selection:text-white transition-colors duration-300 ${
         isDark ? 'dark text-slate-100' : 'text-slate-800'
       }`}
     >

@@ -84,7 +84,7 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({
   return (
     <div
       ref={containerRef}
-      className="sticky top-0 left-0 w-full h-screen pointer-events-none z-0 -mb-[100vh] overflow-hidden"
+      className="sticky top-0 left-0 w-full h-[100dvh] pointer-events-none z-0 -mb-[100dvh] overflow-hidden"
       style={{
         transform: 'translateZ(0)',
         willChange: 'transform',

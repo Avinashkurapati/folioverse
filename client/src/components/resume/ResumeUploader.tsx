@@ -251,7 +251,7 @@ export const ResumeUploader: React.FC<{
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-2 w-full max-w-md">
               <label
                 onClick={(e) => {
                   if (!isAuthenticated) {
@@ -259,7 +259,7 @@ export const ResumeUploader: React.FC<{
                     onRequireAuth?.('Please sign in to upload your resume and generate your 3D portfolio.');
                   }
                 }}
-                className="px-7 py-3 rounded-full bg-[#1c1f24] hover:bg-black text-white font-bold text-xs shadow-md transition transform hover:-translate-y-0.5 cursor-pointer"
+                className="w-full sm:w-auto px-6 sm:px-7 py-3 min-h-[44px] rounded-full bg-[#1c1f24] hover:bg-black text-white font-bold text-xs shadow-md transition transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center text-center"
               >
                 <span>Browse From Computer</span>
                 <input
@@ -275,7 +275,7 @@ export const ResumeUploader: React.FC<{
               <button
                 type="button"
                 onClick={processSampleResume}
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fcd34d] text-amber-950 font-bold text-xs shadow-sm transition hover:scale-105 cursor-pointer flex items-center gap-1.5"
+                className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-full bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fcd34d] text-amber-950 font-bold text-xs shadow-sm transition hover:scale-105 cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Zap className="w-3.5 h-3.5 text-amber-700" />
                 <span>Try Sample Resume</span>

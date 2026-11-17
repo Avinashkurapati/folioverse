@@ -17,7 +17,7 @@ export const HeroTabletVisual: React.FC = () => {
     : 'PyTorch • Three.js • WebGL';
 
   return (
-    <div className="relative w-full max-w-[420px] aspect-[4/3] flex items-center justify-center select-none overflow-hidden sm:overflow-visible">
+    <div className="relative w-full max-w-[320px] sm:max-w-[420px] aspect-[4/3] flex items-center justify-center select-none overflow-hidden sm:overflow-visible my-1 sm:my-0">
       {/* 1. Golden Liquid Glass Orbital Vortex Rings (Image 3D elements) */}
       <div
         className="absolute inset-0 pointer-events-none flex items-center justify-center animate-pulse"
@@ -25,22 +25,22 @@ export const HeroTabletVisual: React.FC = () => {
       >
         {/* Outer Golden Liquid Ring */}
         <div
-          className="w-[290px] sm:w-[380px] h-[170px] sm:h-[220px] rounded-[100%] border-[3px] border-amber-400/60 shadow-[0_0_35px_rgba(245,158,11,0.35)] -rotate-[18deg] scale-105"
+          className="w-[230px] sm:w-[380px] h-[130px] sm:h-[220px] rounded-[100%] border-[2.5px] sm:border-[3px] border-amber-400/60 shadow-[0_0_25px_rgba(245,158,11,0.3)] -rotate-[18deg] scale-105"
           style={{
             background: 'radial-gradient(ellipse at center, rgba(251,191,36,0.12) 0%, transparent 70%)',
           }}
         />
         {/* Inner Counter-Tilted Specular Glass Ring */}
         <div
-          className="absolute w-[260px] sm:w-[340px] h-[150px] sm:h-[190px] rounded-[100%] border-[2px] border-white/80 shadow-[0_0_20px_rgba(255,255,255,0.6)] rotate-[24deg]"
+          className="absolute w-[210px] sm:w-[340px] h-[115px] sm:h-[190px] rounded-[100%] border-[1.5px] sm:border-[2px] border-white/80 shadow-[0_0_16px_rgba(255,255,255,0.5)] rotate-[24deg]"
         />
       </div>
 
       {/* 2. Floating 3D Frosted Glass Tablet Frame */}
       <div
-        className="relative z-10 w-full max-w-[310px] sm:max-w-[370px] bg-white/70 dark:bg-slate-900/80 backdrop-blur-2xl rounded-3xl p-3 border-[2px] border-white/90 dark:border-white/20 shadow-[0_24px_60px_-12px_rgba(120,80,30,0.22)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8)] transition-all duration-300 hover:scale-[1.02]"
+        className="relative z-10 w-full max-w-[270px] sm:max-w-[370px] bg-white/70 dark:bg-slate-900/80 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border-[1.5px] sm:border-[2px] border-white/90 dark:border-white/20 shadow-[0_20px_50px_-12px_rgba(120,80,30,0.22)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8)] transition-all duration-300 hover:scale-[1.02]"
         style={{
-          transform: 'perspective(1000px) rotateY(-8deg) rotateX(4deg)',
+          transform: 'perspective(1000px) rotateY(-6deg) rotateX(3deg)',
         }}
       >
         {/* Top Tablet Header with AI Powered Badge */}

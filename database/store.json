@@ -6041,6 +6041,28 @@
   ],
   "activityLogs": [
     {
+      "id": "act-1794895677860-6wd6v",
+      "timestamp": "2026-11-17T06:07:57.860Z",
+      "actorId": "user-1792152595763",
+      "actorName": "mani",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Identity Services (\"nanik107509@gmail.com\")",
+      "status": "success"
+    },
+    {
+      "id": "act-1794895525492-vw9ed",
+      "timestamp": "2026-11-17T06:05:25.492Z",
+      "actorId": "user-1792152595763",
+      "actorName": "mani",
+      "actorEmail": "nanik107509@gmail.com",
+      "action": "USER_LOGGED_IN",
+      "category": "user",
+      "details": "User authenticated via Google Identity Services (\"nanik107509@gmail.com\")",
+      "status": "success"
+    },
+    {
       "_id": "6af802be7d1af3df1f09e8d7",
       "id": "act-1794638526843-j6yjt",
       "timestamp": "2026-11-14T06:42:06.843Z",

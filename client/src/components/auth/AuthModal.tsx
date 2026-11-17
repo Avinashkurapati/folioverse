@@ -128,7 +128,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             text: mode === 'register' ? 'signup_with' : 'continue_with',
             shape: 'pill',
             logo_alignment: 'left',
-            width: 380,
+            width: Math.min(380, typeof window !== 'undefined' ? Math.max(260, window.innerWidth - 64) : 340),
           });
         }
 
@@ -252,7 +252,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/25 dark:bg-black/60 backdrop-blur-md animate-in fade-in">
       {/* Modal Container */}
-      <div className="w-full max-w-[460px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-3xl rounded-3xl sm:rounded-[32px] p-4 sm:p-6 sm:p-7 border border-white/90 dark:border-white/10 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18),0_12px_28px_-8px_rgba(120,90,50,0.08)] space-y-3.5 sm:space-y-4 text-slate-800 dark:text-slate-100 transition-all select-none">
+      <div className="w-full max-w-[460px] max-h-[92dvh] overflow-y-auto no-scrollbar scrollbar-none bg-white/95 dark:bg-slate-900/95 backdrop-blur-3xl rounded-3xl sm:rounded-[32px] p-4 sm:p-6 sm:p-7 border border-white/90 dark:border-white/10 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18),0_12px_28px_-8px_rgba(120,90,50,0.08)] space-y-3.5 sm:space-y-4 text-slate-800 dark:text-slate-100 transition-all select-none">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">

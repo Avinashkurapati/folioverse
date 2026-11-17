@@ -1310,17 +1310,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   {sessions.map((sess) => (
                     <div
                       key={sess.id}
-                      className="p-3.5 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between"
+                      className="p-3 sm:p-3.5 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         {sess.device.includes('iPhone') ? (
-                          <Smartphone className="w-4 h-4 text-slate-500" />
+                          <Smartphone className="w-4 h-4 text-slate-500 shrink-0" />
                         ) : (
-                          <Laptop className={`w-4 h-4 ${sess.isCurrent ? 'text-emerald-500' : 'text-slate-500'}`} />
+                          <Laptop className={`w-4 h-4 shrink-0 ${sess.isCurrent ? 'text-emerald-500' : 'text-slate-500'}`} />
                         )}
-                        <div>
-                          <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>
+                        <div className="min-w-0">
+                          <div className="font-bold text-xs text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
+                            <span className="truncate">
                               {sess.device} ({sess.browser})
                             </span>
                             {sess.isCurrent && (
@@ -1329,19 +1329,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-slate-500 font-mono">
+                          <span className="text-[10px] text-slate-500 font-mono block truncate">
                             {sess.location} • IP {sess.ip}
                           </span>
                         </div>
                       </div>
 
                       {sess.isCurrent ? (
-                        <span className="text-[10px] text-emerald-600 font-bold">Active Now</span>
+                        <span className="text-[10px] text-emerald-600 font-bold self-start sm:self-auto shrink-0">Active Now</span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => handleRevokeSession(sess.id)}
-                          className="text-[11px] font-bold text-rose-500 hover:underline cursor-pointer"
+                          className="text-[11px] font-bold text-rose-500 hover:underline cursor-pointer self-start sm:self-auto shrink-0"
                         >
                           Revoke
                         </button>

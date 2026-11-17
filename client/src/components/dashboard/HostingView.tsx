@@ -109,17 +109,17 @@ export const HostingView: React.FC<HostingViewProps> = ({ onOpenExportModal }) =
             </div>
 
             <form onSubmit={handleSaveDomain} className="space-y-3">
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={customDomain}
                   onChange={(e) => setCustomDomain(e.target.value)}
                   placeholder="e.g. yourdomain.dev or www.yourdomain.com"
-                  className="flex-1 px-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                  className="flex-1 px-4 py-2.5 min-h-[42px] rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-full bg-[#1c1f24] hover:bg-black text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5"
+                  className="px-5 py-2.5 min-h-[42px] rounded-full bg-[#1c1f24] hover:bg-black text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
                 >
                   <span>Connect</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -1463,55 +1463,57 @@ export const AdminDashboard: React.FC<{ onLogout?: () => void }> = ({ onLogout }
                 </div>
 
                 <div className="rounded-3xl bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] overflow-hidden">
-                  <table className="w-full text-left text-xs border-collapse">
-                    <thead>
-                      <tr className="bg-white/60 dark:bg-slate-800/60 border-b border-slate-200/60 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 font-bold">
-                        <th className="py-4 px-5">Timestamp</th>
-                        <th className="py-4 px-5">Action</th>
-                        <th className="py-4 px-5">Actor</th>
-                        <th className="py-4 px-5">Details</th>
-                        <th className="py-4 px-5">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/60 dark:divide-white/5">
-                      {filteredActivityLogs.length === 0 ? (
-                        <tr>
-                          <td colSpan={5} className="py-12 text-center text-slate-500">
-                            No activity logs found.
-                          </td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="bg-white/60 dark:bg-slate-800/60 border-b border-slate-200/60 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 font-bold">
+                          <th className="py-4 px-5">Timestamp</th>
+                          <th className="py-4 px-5">Action</th>
+                          <th className="py-4 px-5">Actor</th>
+                          <th className="py-4 px-5">Details</th>
+                          <th className="py-4 px-5">Status</th>
                         </tr>
-                      ) : (
-                        filteredActivityLogs.map((log) => (
-                          <tr key={log.id} className="hover:bg-white/60 dark:hover:bg-slate-800/40 transition">
-                            <td className="py-4 px-5 font-mono text-[11px] text-slate-500 whitespace-nowrap">
-                              {new Date(log.timestamp).toLocaleString()}
-                            </td>
-                            <td className="py-4 px-5">
-                              <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 uppercase">
-                                {log.action}
-                              </span>
-                            </td>
-                            <td className="py-4 px-5">
-                              <div className="font-bold text-slate-900 dark:text-white">{log.actorName}</div>
-                              <div className="text-[10px] text-slate-500 font-mono">{log.actorEmail}</div>
-                            </td>
-                            <td className="py-4 px-5 text-slate-600 dark:text-slate-300 max-w-md truncate">
-                              {log.details}
-                            </td>
-                            <td className="py-4 px-5">
-                              <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                                  log.status === 'success' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
-                                }`}
-                              >
-                                {log.status}
-                              </span>
+                      </thead>
+                      <tbody className="divide-y divide-white/60 dark:divide-white/5">
+                        {filteredActivityLogs.length === 0 ? (
+                          <tr>
+                            <td colSpan={5} className="py-12 text-center text-slate-500">
+                              No activity logs found.
                             </td>
                           </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
+                        ) : (
+                          filteredActivityLogs.map((log) => (
+                            <tr key={log.id} className="hover:bg-white/60 dark:hover:bg-slate-800/40 transition">
+                              <td className="py-4 px-5 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+                                {new Date(log.timestamp).toLocaleString()}
+                              </td>
+                              <td className="py-4 px-5">
+                                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 uppercase">
+                                  {log.action}
+                                </span>
+                              </td>
+                              <td className="py-4 px-5">
+                                <div className="font-bold text-slate-900 dark:text-white">{log.actorName}</div>
+                                <div className="text-[10px] text-slate-500 font-mono">{log.actorEmail}</div>
+                              </td>
+                              <td className="py-4 px-5 text-slate-600 dark:text-slate-300 max-w-md truncate">
+                                {log.details}
+                              </td>
+                              <td className="py-4 px-5">
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                    log.status === 'success' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                                  }`}
+                                >
+                                  {log.status}
+                                </span>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             )}

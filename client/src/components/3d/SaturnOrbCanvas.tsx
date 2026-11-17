@@ -65,7 +65,8 @@ export const SaturnOrbCanvas: React.FC<{ className?: string }> = ({ className = 
     <div className={`relative flex items-center justify-center pointer-events-none ${className}`}>
       <Canvas
         camera={{ position: [0, 0, 3.2], fov: 45 }}
-        gl={{ alpha: true, antialias: true }}
+        dpr={[1, 1.5]}
+        gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       >
         <ambientLight intensity={1.2} />
         <directionalLight position={[5, 8, 5]} intensity={2.2} color="#ffffff" />

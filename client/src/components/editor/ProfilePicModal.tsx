@@ -89,7 +89,7 @@ export const ProfilePicModal: React.FC<ProfilePicModalProps> = ({ isOpen, onClos
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 dark:bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       {/* Modal Container */}
       <div
-        className={`w-full max-w-xl backdrop-blur-3xl rounded-[32px] border shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18),0_12px_28px_-8px_rgba(120,90,50,0.08)] overflow-hidden flex flex-col max-h-[90vh] transition-all font-sans select-none ${
+        className={`w-full max-w-xl backdrop-blur-3xl rounded-3xl sm:rounded-[32px] border shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18),0_12px_28px_-8px_rgba(120,90,50,0.08)] overflow-hidden flex flex-col max-h-[90dvh] transition-all font-sans select-none ${
           isLight
             ? 'bg-white/95 border-white/90 text-slate-800'
             : 'bg-slate-900/95 border-white/10 text-slate-100'
@@ -281,13 +281,13 @@ export const ProfilePicModal: React.FC<ProfilePicModalProps> = ({ isOpen, onClos
               <label className={`text-xs font-bold block ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
                 Direct Image Link
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   placeholder="https://example.com/your-photo.jpg"
                   value={customUrlInput}
                   onChange={(e) => setCustomUrlInput(e.target.value)}
-                  className={`flex-1 px-4 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`flex-1 px-4 py-2.5 min-h-[42px] rounded-xl border text-sm outline-none transition ${
                     isLight
                       ? 'bg-slate-50/80 border-slate-300 text-slate-800 focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20'
                       : 'bg-slate-950 border-slate-700 text-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20'
@@ -298,7 +298,7 @@ export const ProfilePicModal: React.FC<ProfilePicModalProps> = ({ isOpen, onClos
                   onClick={() => {
                     if (customUrlInput.trim()) setSelectedUrl(customUrlInput.trim());
                   }}
-                  className="px-5 py-2.5 bg-stone-900 hover:bg-stone-800 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-stone-950 rounded-xl text-sm font-bold transition shadow-xs cursor-pointer"
+                  className="px-5 py-2.5 min-h-[42px] bg-stone-900 hover:bg-stone-800 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-stone-950 rounded-xl text-sm font-bold transition shadow-xs cursor-pointer shrink-0"
                 >
                   Preview
                 </button>
@@ -312,14 +312,14 @@ export const ProfilePicModal: React.FC<ProfilePicModalProps> = ({ isOpen, onClos
 
         {/* Footer */}
         <div
-          className={`p-4 sm:p-5 border-t flex items-center justify-end gap-3 ${
+          className={`p-3.5 sm:p-5 border-t flex flex-wrap items-center justify-end gap-2 sm:gap-3 ${
             isLight ? 'bg-slate-50/70 border-slate-100' : 'bg-slate-950/70 border-slate-800'
           }`}
         >
           <button
             type="button"
             onClick={onClose}
-            className={`px-5 py-2 text-sm font-medium rounded-full transition cursor-pointer ${
+            className={`px-4 sm:px-5 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-full transition cursor-pointer ${
               isLight
                 ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
@@ -330,7 +330,7 @@ export const ProfilePicModal: React.FC<ProfilePicModalProps> = ({ isOpen, onClos
           <button
             type="button"
             onClick={handleApply}
-            className="px-6 py-2.5 text-sm font-bold rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-stone-950 shadow-md shadow-amber-500/25 transition cursor-pointer flex items-center gap-2"
+            className="px-5 sm:px-6 py-2.5 min-h-[40px] text-xs sm:text-sm font-bold rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-stone-950 shadow-md shadow-amber-500/25 transition cursor-pointer flex items-center gap-2"
           >
             <Check className="w-4 h-4 stroke-[3]" />
             <span>Apply Profile Picture</span>

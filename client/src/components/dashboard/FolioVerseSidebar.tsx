@@ -96,15 +96,15 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
 
   return (
     <aside
-      className={`h-full flex flex-col justify-between flex-shrink-0 select-none bg-white/80 dark:bg-slate-900/90 backdrop-blur-2xl rounded-3xl border border-white/80 dark:border-white/10 shadow-[0_16px_36px_-10px_rgba(120,90,50,0.12)] transition-all duration-300 ease-in-out overflow-hidden ${
+      className={`h-full flex flex-col justify-between flex-shrink-0 select-none bg-white/85 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl border border-white/80 dark:border-white/10 shadow-[0_16px_36px_-10px_rgba(120,90,50,0.12)] transition-all duration-300 ease-in-out overflow-hidden ${
         /* Responsive: overlay on mobile (< lg), standard side column on desktop (lg+) */
         isOpen
-          ? 'fixed inset-y-2.5 left-2.5 z-50 w-64 max-w-[calc(100vw-20px)] p-3.5 opacity-100 translate-x-0 lg:relative lg:inset-auto lg:z-auto lg:w-56 xl:w-64'
+          ? 'fixed inset-y-2 left-2 z-50 w-64 max-w-[calc(100vw-16px)] p-3 sm:p-3.5 opacity-100 translate-x-0 lg:relative lg:inset-auto lg:z-auto lg:w-56 xl:w-64'
           : 'fixed -translate-x-full opacity-0 pointer-events-none lg:relative lg:w-0 lg:p-0 lg:border-0 lg:-translate-x-6 lg:pointer-events-none lg:-mr-2.5 sm:lg:-mr-3 lg:-mr-4'
       }`}
     >
-      <div className="w-full flex flex-col justify-between h-full">
-        <div className="space-y-4">
+      <div className="w-full flex flex-col justify-between h-full overflow-y-auto no-scrollbar scrollbar-none gap-3">
+        <div className="space-y-3 sm:space-y-4">
           {/* Brand Header */}
           <div className="flex items-center justify-between px-2 pt-1">
             <div
@@ -135,7 +135,7 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
               <button
                 type="button"
                 onClick={onToggleSidebar}
-                className="lg:hidden p-1.5 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800/80 text-slate-500 dark:text-slate-400 transition cursor-pointer"
+                className="lg:hidden p-2 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800/80 text-slate-500 dark:text-slate-400 transition cursor-pointer min-w-[36px] min-h-[36px] flex items-center justify-center"
                 title="Close Sidebar"
                 aria-label="Close Sidebar"
               >
@@ -152,7 +152,7 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => handleItemClick(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 sm:py-1.5 min-h-[40px] rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-r from-white/95 via-amber-50/90 to-amber-100/90 dark:from-slate-800 dark:via-slate-800/90 dark:to-amber-950/40 text-slate-900 dark:text-white shadow-[0_4px_16px_-2px_rgba(245,158,11,0.25)] border border-white/90 dark:border-white/10 font-bold translate-x-1'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/40 dark:hover:bg-white/5'
