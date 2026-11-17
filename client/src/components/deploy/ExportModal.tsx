@@ -61,31 +61,31 @@ export default function App() {
 `;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/60 backdrop-blur-md animate-in fade-in">
       <div
-        className="liquid-glass-card rounded-3xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] text-slate-800 dark:text-slate-100 transition-colors duration-200 shadow-2xl"
+        className="liquid-glass-card rounded-3xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh] text-slate-800 dark:text-slate-100 transition-colors duration-200 shadow-2xl"
       >
         {/* Header */}
-        <div className="p-6 border-b border-white/60 dark:border-white/10 flex items-center justify-between liquid-glass-surface">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl liquid-glass-card-sm text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-              <FolderOpen className="w-5 h-5" />
+        <div className="p-4 sm:p-6 border-b border-white/60 dark:border-white/10 flex items-center justify-between liquid-glass-surface">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl liquid-glass-card-sm text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <FolderOpen className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-lg text-slate-900 dark:text-white">Export & Local Machine Sync</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Save editable source code directly to your local computer</p>
+              <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Export & Local Machine Sync</h3>
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Save editable source code directly to your local computer</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full liquid-glass-btn flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full liquid-glass-btn flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab Buttons in Liquid Glass Inset Bar */}
-        <div className="p-1.5 m-4 mb-0 liquid-glass-inset flex rounded-full gap-2 overflow-x-auto">
+        <div className="p-1 sm:p-1.5 m-2.5 sm:m-4 mb-0 liquid-glass-inset flex rounded-full gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('local')}
             className={`py-2 px-3.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${

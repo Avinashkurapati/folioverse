@@ -10,6 +10,7 @@ import {
   Settings,
   ShieldAlert,
   ArrowRight,
+  X,
 } from 'lucide-react';
 import { SaturnOrbCanvas } from '../3d/SaturnOrbCanvas';
 import { useAuthStore } from '../../store/authStore';
@@ -49,6 +50,27 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
   const { user, isAuthenticated } = useAuthStore();
   const isAdmin = !!(isAuthenticated && user?.email?.toLowerCase() === 'avinashkurapati10@gmail.com');
 
+  const handleItemClick = (id: SidebarTab) => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024 && onToggleSidebar) {
+      onToggleSidebar();
+    }
+    if (id === 'editor') {
+      if (!isAuthenticated) {
+        onRequireAuth?.('Please sign in to access the live 3D editor and customize your portfolio.');
+        return;
+      }
+      if (!hasUploadedResume) {
+        onRequireResume?.('Please upload your resume first to open and customize your live 3D portfolio.');
+        return;
+      }
+    }
+    if (id === 'ai-builder' && !isAuthenticated) {
+      onRequireAuth?.('Please sign in to upload your resume and generate your 3D portfolio.');
+      return;
+    }
+    onTabChange(id);
+  };
+
   const baseNavItems: { id: SidebarTab; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'home', label: 'Home', icon: <Home className="w-3.5 h-3.5" /> },
     { id: 'portfolios', label: 'My Portfolios', icon: <FolderKanban className="w-3.5 h-3.5" /> },
@@ -74,18 +96,24 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
 
   return (
     <aside
-      className={`h-full flex flex-col justify-between flex-shrink-0 select-none bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/80 dark:border-white/10 shadow-[0_16px_36px_-10px_rgba(120,90,50,0.08)] transition-all duration-300 ease-in-out overflow-hidden ${
+      className={`h-full flex flex-col justify-between flex-shrink-0 select-none bg-white/80 dark:bg-slate-900/90 backdrop-blur-2xl rounded-3xl border border-white/80 dark:border-white/10 shadow-[0_16px_36px_-10px_rgba(120,90,50,0.12)] transition-all duration-300 ease-in-out overflow-hidden ${
+        /* Responsive: overlay on mobile (< lg), standard side column on desktop (lg+) */
         isOpen
-          ? 'w-56 lg:w-64 p-3.5 opacity-100 translate-x-0'
-          : 'w-0 p-0 border-0 opacity-0 -translate-x-6 pointer-events-none -mr-2.5 sm:-mr-3 lg:-mr-4'
+          ? 'fixed inset-y-2.5 left-2.5 z-50 w-64 max-w-[calc(100vw-20px)] p-3.5 opacity-100 translate-x-0 lg:relative lg:inset-auto lg:z-auto lg:w-56 xl:w-64'
+          : 'fixed -translate-x-full opacity-0 pointer-events-none lg:relative lg:w-0 lg:p-0 lg:border-0 lg:-translate-x-6 lg:pointer-events-none lg:-mr-2.5 sm:lg:-mr-3 lg:-mr-4'
       }`}
     >
-      <div className="w-48 lg:w-56 flex flex-col justify-between h-full">
+      <div className="w-full flex flex-col justify-between h-full">
         <div className="space-y-4">
-          {/* Brand Header matching Reference Image exactly */}
-          <div className="flex items-center px-2 pt-1">
+          {/* Brand Header */}
+          <div className="flex items-center justify-between px-2 pt-1">
             <div
-              onClick={() => onTabChange('home')}
+              onClick={() => {
+                if (typeof window !== 'undefined' && window.innerWidth < 1024 && onToggleSidebar) {
+                  onToggleSidebar();
+                }
+                onTabChange('home');
+              }}
               className="flex items-center gap-2.5 cursor-pointer group"
             >
               {/* 4-point Golden Star Logo Emblem */}
@@ -101,6 +129,19 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
                 </p>
               </div>
             </div>
+
+            {/* Mobile close button visible only on mobile/tablet */}
+            {onToggleSidebar && (
+              <button
+                type="button"
+                onClick={onToggleSidebar}
+                className="lg:hidden p-1.5 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800/80 text-slate-500 dark:text-slate-400 transition cursor-pointer"
+                title="Close Sidebar"
+                aria-label="Close Sidebar"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
         {/* Navigation Menu */}
@@ -110,23 +151,7 @@ export const FolioVerseSidebar: React.FC<FolioVerseSidebarProps> = ({
             return (
               <button
                 key={item.id}
-                onClick={() => {
-                  if (item.id === 'editor') {
-                    if (!isAuthenticated) {
-                      onRequireAuth?.('Please sign in to access the live 3D editor and customize your portfolio.');
-                      return;
-                    }
-                    if (!hasUploadedResume) {
-                      onRequireResume?.('Please upload your resume first to open and customize your live 3D portfolio.');
-                      return;
-                    }
-                  }
-                  if (item.id === 'ai-builder' && !isAuthenticated) {
-                    onRequireAuth?.('Please sign in to upload your resume and generate your 3D portfolio.');
-                    return;
-                  }
-                  onTabChange(item.id);
-                }}
+                onClick={() => handleItemClick(item.id)}
                 className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-r from-white/95 via-amber-50/90 to-amber-100/90 dark:from-slate-800 dark:via-slate-800/90 dark:to-amber-950/40 text-slate-900 dark:text-white shadow-[0_4px_16px_-2px_rgba(245,158,11,0.25)] border border-white/90 dark:border-white/10 font-bold translate-x-1'

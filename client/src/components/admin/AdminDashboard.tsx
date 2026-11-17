@@ -37,7 +37,7 @@ import {
   Database,
   Radio,
 } from 'lucide-react';
-import { api } from '../../services/api';
+import { api, BASE_URL } from '../../services/api';
 import { useAIGatewayStore } from '../../store/aiGatewayStore';
 import {
   AdminOverviewResponse,
@@ -608,9 +608,16 @@ export const AdminDashboard: React.FC<{ onLogout?: () => void }> = ({ onLogout }
                     </span>
                   </div>
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                    <span className="text-slate-500 dark:text-slate-400">Database Storage</span>
+                    <span className="text-slate-500 dark:text-slate-400">Database Engine</span>
+                    <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <span className={`w-2 h-2 rounded-full ${health?.database?.connected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+                      <span className="truncate max-w-[150px]">{health?.database?.storageType || 'MongoDB'}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                    <span className="text-slate-500 dark:text-slate-400">Database Records</span>
                     <span className="font-bold text-slate-900 dark:text-white font-mono">
-                      {health?.database?.recordCount || '1,420'} records
+                      {health?.database?.recordCount?.toLocaleString() || '0'} records
                     </span>
                   </div>
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
@@ -1634,7 +1641,7 @@ export const AdminDashboard: React.FC<{ onLogout?: () => void }> = ({ onLogout }
                     {inspectPortfolio.published !== false ? 'Unpublish' : 'Publish'}
                   </button>
                   <a
-                    href={`/api/export/preview/${inspectPortfolio.id}`}
+                    href={`${BASE_URL}/api/export/preview/${inspectPortfolio.id}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-4 py-2 rounded-full font-bold bg-[#1c1f24] hover:bg-black text-white transition flex items-center gap-1.5 cursor-pointer shadow-md"

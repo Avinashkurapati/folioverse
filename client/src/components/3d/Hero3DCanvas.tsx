@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { FloatingShapes } from './FloatingShapes';
 import { ParticleField } from './ParticleField';
@@ -31,12 +31,59 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({
   particleColor,
   theme,
 }) => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1200
+  );
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const update = () => {
+      if (el) setContainerWidth(el.offsetWidth);
+    };
+    update();
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0) {
+          setContainerWidth(entry.contentRect.width);
+        }
+      }
+    });
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const isNarrow = containerWidth < 680;
+  const isMobile = containerWidth < 480;
+  const isTablet = containerWidth >= 480 && containerWidth < 1024;
+
   const activeBloom = bloomIntensity ?? 0.8;
   const activeGeomColor = geometryColor || colors.primary;
   const activeParticleColor = particleColor || colors.secondary || colors.glow || '#10b981';
 
+  // Responsive camera and particle density optimizations
+  const cameraPosition: [number, number, number] = isNarrow
+    ? [0, 0.2, 8.5]
+    : isTablet
+    ? [0, 0.15, 6.2]
+    : [0, 0, 5.5];
+
+  const optimizedParticleCount = isNarrow
+    ? Math.min(particleCount, 25)
+    : isTablet
+    ? Math.min(particleCount, 60)
+    : particleCount;
+
+  const isCenteredTheme = theme === 'glassmorphism';
+  const targetX = isNarrow ? (isCenteredTheme ? 0 : -1.45) : 0;
+
   return (
     <div
+      ref={containerRef}
       className="sticky top-0 left-0 w-full h-screen pointer-events-none z-0 -mb-[100vh] overflow-hidden"
       style={{
         transform: 'translateZ(0)',
@@ -44,13 +91,13 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({
       }}
     >
       <Canvas
-        camera={{ position: [0, 0, 5.5], fov: 50 }}
-        dpr={[1, 1.25]}
+        camera={{ position: cameraPosition, fov: isNarrow ? 48 : 50 }}
+        dpr={isMobile ? [1, 1.1] : [1, 1.25]}
         performance={{ min: 0.5 }}
         gl={{
           alpha: true,
-          antialias: true,
-          powerPreference: 'high-performance',
+          antialias: !isMobile,
+          powerPreference: isMobile ? 'default' : 'high-performance',
           depth: true,
           stencil: false,
         }}
@@ -61,22 +108,29 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({
         <pointLight position={[5, 5, 5]} color={activeGeomColor} intensity={2.0 * activeBloom} />
 
         <Suspense fallback={null}>
-          <FloatingShapes
-            geometryType={geometryType}
-            color={activeGeomColor}
-            reflectivity={glassReflectivity}
-            bloomIntensity={activeBloom}
-            wireframe={wireframe}
-            speed={speed}
-            interactive={interactiveParticles}
-            theme={theme}
-          />
-          {particleCount > 0 && (
+          {/* On narrow containers, center the 3D scene smoothly in the background so it never clips or overlaps side content */}
+          <group
+            position={[targetX, isNarrow ? 0.2 : 0, isNarrow ? -1.0 : 0]}
+            scale={isNarrow ? 0.55 : 1}
+          >
+            <FloatingShapes
+              geometryType={geometryType}
+              color={activeGeomColor}
+              reflectivity={glassReflectivity}
+              bloomIntensity={activeBloom}
+              wireframe={wireframe}
+              speed={speed}
+              interactive={interactiveParticles && !isMobile}
+              theme={theme}
+            />
+          </group>
+
+          {optimizedParticleCount > 0 && (
             <ParticleField
-              count={particleCount}
+              count={optimizedParticleCount}
               color={activeParticleColor}
               speed={speed}
-              interactive={interactiveParticles}
+              interactive={interactiveParticles && !isMobile}
             />
           )}
         </Suspense>

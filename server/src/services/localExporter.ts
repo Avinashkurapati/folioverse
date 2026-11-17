@@ -11,6 +11,7 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
     fullName,
     tagline,
     bio,
+    aboutMe,
     profession,
     theme,
     colors = {
@@ -44,6 +45,7 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
     contactEmail,
     contactPhone,
     location,
+    resumePdfUrl,
     threeDConfig = {
       heroGeometry: 'icosahedron',
       particleCount: 700,
@@ -60,25 +62,40 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
     new Set(skills.map((s) => s.category || 'General').filter(Boolean))
   );
 
-  // Helper to format project descriptions with bullet points if multi-line
+  // Helper to format project descriptions strictly with bullet points
   const formatProjectDescription = (desc?: string): string => {
     if (!desc) return '';
-    if (desc.includes('\n') || /[•\-\*]\s/.test(desc)) {
-      const lines = desc
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean);
-      if (lines.length > 1) {
-        return (
-          '<ul class="project-bullets">\n' +
-          lines
-            .map((line) => `              <li>${line.replace(/^[•\-\*]\s*/, '')}</li>`)
-            .join('\n') +
-          '\n            </ul>'
-        );
+    const bullets: string[] = [];
+    const rawLines = desc.split('\n').map((l) => l.trim()).filter(Boolean);
+
+    for (const line of rawLines) {
+      if (/(?:^|\s)[•·\u2022\u25cf\u25cb\u25aa\u25ab]\s+/.test(line)) {
+        const sub = line.split(/(?:^|\s+)[•·\u2022\u25cf\u25cb\u25aa\u25ab]\s+/).map((s) => s.trim()).filter(Boolean);
+        bullets.push(...sub);
+      } else {
+        const cleaned = line.replace(/^(?:[•\-*·\u2022\u25cf\u25cb\u25aa\u25ab\u2192>]|\d+[\.\)])\s*/, '').trim();
+        if (cleaned) bullets.push(cleaned);
       }
     }
-    return `<p class="project-desc">${desc}</p>`;
+
+    if (bullets.length === 1 && bullets[0].length > 70 && bullets[0].includes('. ')) {
+      const sentences = bullets[0].split(/(?<=[.!?])\s+(?=[A-Z])/).map((s) => s.trim()).filter(Boolean);
+      if (sentences.length > 1) {
+        bullets.length = 0;
+        bullets.push(...sentences);
+      }
+    }
+
+    if (bullets.length > 0) {
+      return (
+        '<ul class="project-bullets">\n' +
+        bullets
+          .map((b) => `              <li>${b.replace(/^[•\-*·\u2022]\s*/, '')}</li>`)
+          .join('\n') +
+        '\n            </ul>'
+      );
+    }
+    return `<ul class="project-bullets"><li>${desc}</li></ul>`;
   };
 
   // Dynamic Theme Colors: Emerald / Teal / Amber
@@ -178,7 +195,7 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
               Hello, I'm <br><span class="gradient-text">${fullName}</span>
             </h1>
             <h2 class="hero-subtitle">${profession}</h2>
-            <p class="hero-tagline">${tagline}</p>
+            ${bio ? `<p class="hero-tagline">${bio}</p>` : ''}
 
             <div class="hero-cta-group">
               ${projects.length > 0 ? `
@@ -245,8 +262,9 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
           </div>
           <div class="about-content glass-card">
             <h3 class="about-heading">${profession}</h3>
-            <p class="about-bio">${bio}</p>
+            <p class="about-bio">${aboutMe || bio}</p>
             <div class="social-bar">
+              ${resumePdfUrl ? `<a href="${resumePdfUrl.startsWith('http') ? resumePdfUrl : `https://${resumePdfUrl}`}" target="_blank" rel="noopener noreferrer" class="social-pill" style="background:var(--color-primary);color:#fff;border-color:var(--color-primary);font-weight:700;">📄 Download Resume (PDF)</a>` : ''}
               ${socials.linkedin ? `<a href="${socials.linkedin.startsWith('http') ? socials.linkedin : `https://${socials.linkedin}`}" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>` : ''}
               ${socials.twitter ? `<a href="${socials.twitter.startsWith('http') ? socials.twitter : `https://${socials.twitter}`}" target="_blank" rel="noopener noreferrer" class="social-pill">Twitter/X</a>` : ''}
               ${socials.instagram ? `<a href="${socials.instagram.startsWith('http') ? socials.instagram : `https://${socials.instagram}`}" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>` : ''}
@@ -349,6 +367,7 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
             </div>
             <div class="project-info">
               <h3 class="project-title">${proj.title}</h3>
+              ${proj.subtitle ? `<div class="project-subtitle" style="font-size: 0.875rem; font-weight: 600; color: var(--primary); margin-top: 0.25rem; margin-bottom: 0.5rem;">${proj.subtitle}</div>` : ''}
               ${formatProjectDescription(proj.description)}
               ${proj.metrics ? `<div class="project-metric">✨ ${proj.metrics}</div>` : ''}
               ${proj.technologies && proj.technologies.length ? `
@@ -588,6 +607,11 @@ export function generateStandaloneProjectFiles(portfolio: PortfolioData): Genera
               <div class="contact-item">
                 <span class="ci-label">Location:</span>
                 <span class="ci-val">${location}</span>
+              </div>` : ''}
+              ${resumePdfUrl ? `
+              <div class="contact-item">
+                <span class="ci-label">Resume:</span>
+                <a href="${resumePdfUrl.startsWith('http') ? resumePdfUrl : `https://${resumePdfUrl}`}" target="_blank" rel="noopener noreferrer" class="ci-val" style="color:var(--color-primary);font-weight:600;">Download / View PDF ↗</a>
               </div>` : ''}
             </div>
           </div>
@@ -1561,28 +1585,30 @@ body {
 .project-bullets {
   list-style: none;
   padding: 0;
-  margin: 10px 0 14px;
+  margin: 10px 0 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .project-bullets li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 20px;
   font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.55;
+  text-align: left;
 }
 
 .project-bullets li::before {
-  content: '•';
+  content: '\\2022';
   position: absolute;
-  left: 0;
-  top: 0;
+  left: 2px;
+  top: -1px;
   color: var(--primary);
-  font-size: 1.2rem;
-  line-height: 1.2;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .project-metric {
@@ -2121,6 +2147,39 @@ body {
 .theme-skeomorphism .project-bullets li {
   color: #f1f5f9 !important;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4) !important;
+}
+.theme-skeomorphism .project-bullets li::before {
+  color: #ffd700 !important;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+.theme-neomorphism .project-bullets li::before {
+  color: #df8c66 !important;
+}
+.theme-pure-clay .project-bullets li::before {
+  color: #2563eb !important;
+}
+.theme-liquid-glass .project-bullets li::before,
+.theme-midnight-glass .project-bullets li::before,
+.theme-spatial-ui .project-bullets li::before {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.8) !important;
+}
+.theme-cyberpunk .project-bullets li::before {
+  color: #facc15 !important;
+  text-shadow: 0 0 8px #facc15 !important;
+}
+.theme-developer .project-bullets li::before,
+.theme-terminal .project-bullets li::before {
+  color: #10b981 !important;
+  text-shadow: 0 0 6px #10b981 !important;
+}
+.theme-obsidian-crystal .project-bullets li::before {
+  color: #a855f7 !important;
+  text-shadow: 0 0 8px #a855f7 !important;
+}
+.theme-royal-violet .project-bullets li::before {
+  color: #c084fc !important;
+  text-shadow: 0 0 8px #c084fc !important;
 }
 .theme-skeomorphism .glass-card span,
 .theme-skeomorphism .stat-label,

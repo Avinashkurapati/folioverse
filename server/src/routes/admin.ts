@@ -3,6 +3,7 @@ import { store } from '../services/store.js';
 import { aiGateway } from '../services/aiGateway.js';
 import { adminOnlyMiddleware, AuthenticatedRequest } from '../middleware/auth.js';
 import { THEME_PRESETS } from '../themePresets.js';
+import { getMongoStatus, connectMongoDB } from '../config/database.js';
 
 const router = Router();
 const serverStartTime = Date.now();
@@ -754,15 +755,18 @@ router.get('/system/health', adminOnlyMiddleware, async (_req: AuthenticatedRequ
   const uptimeSec = Math.floor((Date.now() - serverStartTime) / 1000);
   const mem = process.memoryUsage();
   const aiStatus = aiGateway.getStatus();
+  const dbInfo = store.getDatabaseInfo();
 
   res.json({
     status: 'healthy',
     uptimeSeconds: uptimeSec,
     uptimeFormatted: `${Math.floor(uptimeSec / 3600)}h ${Math.floor((uptimeSec % 3600) / 60)}m ${uptimeSec % 60}s`,
     database: {
-      connected: true,
-      storageType: 'JSON File Store',
-      recordCount: store.getAllPortfolios().length + store.getAllUsers().length + store.getAllResumes().length,
+      connected: dbInfo.connected,
+      storageType: dbInfo.storageType,
+      recordCount: dbInfo.recordCount,
+      host: dbInfo.mongoStatus.host,
+      dbName: dbInfo.mongoStatus.dbName,
     },
     memory: {
       rssMB: Math.round(mem.rss / 1024 / 1024),
@@ -778,15 +782,18 @@ router.get('/health', adminOnlyMiddleware, async (req: AuthenticatedRequest, res
   const uptimeSec = Math.floor((Date.now() - serverStartTime) / 1000);
   const mem = process.memoryUsage();
   const aiStatus = aiGateway.getStatus();
+  const dbInfo = store.getDatabaseInfo();
 
   res.json({
     status: 'healthy',
     uptimeSeconds: uptimeSec,
     uptimeFormatted: `${Math.floor(uptimeSec / 3600)}h ${Math.floor((uptimeSec % 3600) / 60)}m ${uptimeSec % 60}s`,
     database: {
-      connected: true,
-      storageType: 'JSON File Store',
-      recordCount: store.getAllPortfolios().length + store.getAllUsers().length + store.getAllResumes().length,
+      connected: dbInfo.connected,
+      storageType: dbInfo.storageType,
+      recordCount: dbInfo.recordCount,
+      host: dbInfo.mongoStatus.host,
+      dbName: dbInfo.mongoStatus.dbName,
     },
     memory: {
       rssMB: Math.round(mem.rss / 1024 / 1024),
@@ -796,6 +803,32 @@ router.get('/health', adminOnlyMiddleware, async (req: AuthenticatedRequest, res
     aiGatewayStatus: aiStatus.routingMode,
     activeProviders: Object.values(aiStatus.providers).filter((p) => p.status === 'online').length,
   });
+});
+
+// Database status & management endpoints
+router.get('/database/status', adminOnlyMiddleware, async (_req: AuthenticatedRequest, res: Response) => {
+  res.json(store.getDatabaseInfo());
+});
+
+router.post('/database/sync', adminOnlyMiddleware, async (_req: AuthenticatedRequest, res: Response) => {
+  try {
+    await store.syncWithMongoDB();
+    res.json({ success: true, database: store.getDatabaseInfo() });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'Failed to sync database' });
+  }
+});
+
+router.post('/database/connect', adminOnlyMiddleware, async (_req: AuthenticatedRequest, res: Response) => {
+  try {
+    const ok = await connectMongoDB();
+    if (ok) {
+      await store.syncWithMongoDB();
+    }
+    res.json({ success: ok, database: store.getDatabaseInfo() });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'Failed to connect to database' });
+  }
 });
 
 export default router;

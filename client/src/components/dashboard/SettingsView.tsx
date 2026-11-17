@@ -6,7 +6,6 @@ import {
   Lock,
   HardDrive,
   Plug,
-  CreditCard,
   Save,
   CheckCircle,
   Copy,
@@ -35,7 +34,7 @@ import {
 } from 'lucide-react';
 import { usePortfolioStore } from '../../store/portfolioStore';
 import { useAuthStore } from '../../store/authStore';
-import { api } from '../../services/api';
+import { api, API_BASE } from '../../services/api';
 
 export type SettingsTab =
   | 'profile'
@@ -43,8 +42,7 @@ export type SettingsTab =
   | 'portfolio'
   | 'security'
   | 'storage'
-  | 'integrations'
-  | 'billing';
+  | 'integrations';
 
 interface SettingsViewProps {
   onOpenExportModal?: () => void;
@@ -237,17 +235,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [netlifyWebhook, setNetlifyWebhook] = useState('');
   const [triggeringWebhook, setTriggeringWebhook] = useState(false);
 
-  // ============================================================================
-  // TAB 7: 💳 Billing State
-  // ============================================================================
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
-  const [showCardModal, setShowCardModal] = useState(false);
-  const [cardHolder, setCardHolder] = useState(user?.name || '');
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvc, setCardCvc] = useState('');
-  const [savedCardLast4, setSavedCardLast4] = useState('');
-
   // Trigger feedback toast
   const triggerSaveToast = (msg: string) => {
     setSaveSuccess(msg);
@@ -388,7 +375,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     setIsUpdatingPassword(true);
     try {
       const token = localStorage.getItem('folioverse_token');
-      const res = await fetch('/api/auth/change-password', {
+      const res = await fetch(`${API_BASE}/auth/change-password`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -497,7 +484,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const handleDownloadZipArchive = async () => {
     setIsExportingZip(true);
     try {
-      const res = await fetch('/api/export/download-zip', {
+      const res = await fetch(`${API_BASE}/export/download-zip`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(portfolio),
@@ -569,68 +556,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     triggerSaveToast('Developer integrations & analytics tags saved!');
   };
 
-  // ============================================================================
-  // Handlers for Tab 7: 💳 Billing
-  // ============================================================================
-  const handleSaveCard = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanNum = cardNumber.replace(/\s+/g, '');
-    const last4 = cleanNum.slice(-4) || '4242';
-    setSavedCardLast4(last4);
-    setShowCardModal(false);
-    triggerSaveToast(`Payment card updated (Visa ending in ${last4})!`);
-  };
-
-  const handleDownloadReceipt = (inv: { id: string; date: string; amount: string; status: string }) => {
-    const invoiceHtml = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Receipt ${inv.id}</title>
-        <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #1e293b; max-width: 600px; margin: 0 auto; }
-          .header { display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; }
-          .logo { font-size: 24px; font-weight: 900; color: #d97706; }
-          .badge { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 999px; font-weight: bold; font-size: 12px; }
-          .table { width: 100%; margin: 30px 0; border-collapse: collapse; }
-          .table th, .table td { text-align: left; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
-          .total { font-size: 18px; font-weight: bold; text-align: right; margin-top: 15px; }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <div>
-            <div class="logo">✦ FolioVerse AI</div>
-            <p style="color:#64748b; font-size:12px; margin: 4px 0 0 0;">Unified 3D Spatial Platform</p>
-          </div>
-          <div style="text-align: right;">
-            <h3 style="margin:0;">RECEIPT</h3>
-            <p style="color:#64748b; font-size:12px; margin: 4px 0 0 0;">${inv.id} • ${inv.date}</p>
-            <span class="badge">PAID</span>
-          </div>
-        </div>
-        <table class="table">
-          <tr><th>Description</th><th>Qty</th><th style="text-align:right;">Amount</th></tr>
-          <tr><td>FolioVerse Pro Creator (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Subscription)</td><td>1</td><td style="text-align:right;">${inv.amount}</td></tr>
-        </table>
-        <div class="total">Total Paid: ${inv.amount}</div>
-        <p style="margin-top: 40px; color: #94a3b8; font-size: 11px; text-align: center;">
-          Billed to: ${name} (${email}) • Thank you for creating with FolioVerse!
-        </p>
-      </body>
-      </html>
-    `;
-    const blob = new Blob([invoiceHtml], { type: 'text/html' });
-    const url = URL.createObjectURL(blob);
-    const win = window.open(url, '_blank');
-    if (win) {
-      win.focus();
-      setTimeout(() => {
-        win.print();
-      }, 500);
-    }
-  };
-
   const tabs: { id: SettingsTab; label: string; icon: React.ReactNode }[] = [
     { id: 'profile', label: 'Profile', icon: <User className="w-4 h-4" /> },
     { id: 'editor', label: 'Editor', icon: <Monitor className="w-4 h-4" /> },
@@ -638,13 +563,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     { id: 'security', label: 'Security', icon: <Lock className="w-4 h-4" /> },
     { id: 'storage', label: 'Storage & Sync', icon: <HardDrive className="w-4 h-4" /> },
     { id: 'integrations', label: 'Integrations', icon: <Plug className="w-4 h-4" /> },
-    { id: 'billing', label: 'Billing', icon: <CreditCard className="w-4 h-4" /> },
   ];
 
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden foliov-bg text-slate-800 dark:text-slate-100 select-none">
       {/* 1. Header with Tab Bar */}
-      <div className="px-6 py-5 border-b border-white/60 dark:border-white/10 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl flex flex-col gap-4 flex-shrink-0">
+      <div className="px-3.5 sm:px-6 py-3.5 sm:py-5 border-b border-white/60 dark:border-white/10 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl flex flex-col gap-3 sm:gap-4 flex-shrink-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -656,7 +580,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-              Customize your profile, 3D workspace, domains, security, offline backups, and billing
+              Customize your profile, 3D workspace, domains, security, and offline backups
             </p>
           </div>
 
@@ -707,7 +631,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* 2. Main Scrollable Container */}
-      <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 no-scrollbar scrollbar-none">
+      <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 no-scrollbar scrollbar-none">
         <div className="max-w-4xl mx-auto space-y-6">
           {/* ================================================================ */}
           {/* TAB 1: 👤 PROFILE                                                 */}
@@ -1741,126 +1665,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
           )}
-
-          {/* ================================================================ */}
-          {/* TAB 7: 💳 BILLING                                                 */}
-          {/* ================================================================ */}
-          {activeTab === 'billing' && (
-            <div className="bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl rounded-3xl p-6 md:p-8 border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] space-y-7">
-              <div>
-                <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Subscription & Billing</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Manage your subscription tier, payment card on file, and download invoices.
-                </p>
-              </div>
-
-              {/* Current Active Plan Card */}
-              <div className="p-6 rounded-3xl bg-gradient-to-tr from-amber-500 via-amber-600 to-orange-500 text-white shadow-xl shadow-amber-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-black uppercase tracking-wider backdrop-blur-md">
-                      Current Plan
-                    </span>
-                    <span className="text-xs font-bold text-amber-100">● Renews on Nov 8, 2026</span>
-                  </div>
-                  <h4 className="text-2xl font-black tracking-tight">FolioVerse Pro Creator</h4>
-                  <p className="text-xs text-amber-100 max-w-md">
-                    Unlimited 3D portfolios, custom domains, 4K WebGL shaders, and high-priority AI gateway routing.
-                  </p>
-                </div>
-
-                <div className="text-right self-start sm:self-auto">
-                  <div className="text-3xl font-black tracking-tight">
-                    {billingCycle === 'monthly' ? (
-                      <>
-                        $19<span className="text-sm font-medium">/mo</span>
-                      </>
-                    ) : (
-                      <>
-                        $190<span className="text-sm font-medium">/yr</span>
-                      </>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const next = billingCycle === 'monthly' ? 'yearly' : 'monthly';
-                      setBillingCycle(next);
-                      triggerSaveToast(
-                        next === 'yearly'
-                          ? 'Switched to Annual Billing (Saved 20% / $38/yr)!'
-                          : 'Switched to Monthly Billing ($19/mo)!'
-                      );
-                    }}
-                    className="mt-2 px-4 py-1.5 rounded-full bg-white text-slate-900 font-bold text-xs shadow-md hover:bg-amber-50 transition cursor-pointer"
-                  >
-                    {billingCycle === 'monthly' ? 'Switch to Annual (Save 20%)' : 'Switch to Monthly'}
-                  </button>
-                </div>
-              </div>
-
-              {/* Payment Method */}
-              <div className="space-y-3 pt-2">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400">Payment Method on File</h4>
-                <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-7 rounded bg-indigo-600 text-white font-bold text-[10px] flex items-center justify-center">
-                      VISA
-                    </div>
-                    <div>
-                      <div className="font-bold text-xs text-slate-900 dark:text-white">
-                        Visa ending in {savedCardLast4}
-                      </div>
-                      <span className="text-[10px] text-slate-400 font-mono">Expires 08/2028</span>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowCardModal(true)}
-                    className="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer hover:bg-slate-200"
-                  >
-                    Update Card
-                  </button>
-                </div>
-              </div>
-
-              {/* Invoices */}
-              <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400">Invoices & Receipts</h4>
-                <div className="space-y-2">
-                  {[
-                    { id: 'INV-2026-010', date: 'Oct 1, 2026', amount: '$19.00', status: 'Paid' },
-                    { id: 'INV-2026-009', date: 'Sep 1, 2026', amount: '$19.00', status: 'Paid' },
-                    { id: 'INV-2026-008', date: 'Aug 1, 2026', amount: '$19.00', status: 'Paid' },
-                  ].map((inv) => (
-                    <div
-                      key={inv.id}
-                      className="p-3.5 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono font-bold text-slate-900 dark:text-white">{inv.id}</span>
-                        <span className="text-slate-400 font-mono text-[11px]">{inv.date}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono font-bold text-slate-900 dark:text-white">{inv.amount}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                          {inv.status}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleDownloadReceipt(inv)}
-                          className="text-amber-600 dark:text-amber-400 font-bold hover:underline cursor-pointer"
-                        >
-                          Download PDF / Print
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
@@ -1992,97 +1796,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       )}
 
-      {/* Card Updater Modal */}
-      {showCardModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
-          <form
-            onSubmit={handleSaveCard}
-            className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl p-6 max-w-md w-full border border-white/80 dark:border-white/10 shadow-2xl space-y-4"
-          >
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-indigo-500" />
-                <h4 className="font-bold text-base text-slate-900 dark:text-white">Update Payment Card</h4>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowCardModal(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div className="space-y-1">
-                <label className="font-bold text-slate-800 dark:text-slate-200">Name on Card</label>
-                <input
-                  type="text"
-                  value={cardHolder}
-                  onChange={(e) => setCardHolder(e.target.value)}
-                  className="w-full px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white outline-none"
-                  required
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="font-bold text-slate-800 dark:text-slate-200">Card Number</label>
-                <input
-                  type="text"
-                  placeholder="4242 •••• •••• 4242"
-                  value={cardNumber}
-                  onChange={(e) => setCardNumber(e.target.value)}
-                  className="w-full px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white font-mono outline-none"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="font-bold text-slate-800 dark:text-slate-200">Expiration</label>
-                  <input
-                    type="text"
-                    placeholder="MM/YY"
-                    value={cardExpiry}
-                    onChange={(e) => setCardExpiry(e.target.value)}
-                    className="w-full px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white font-mono outline-none"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="font-bold text-slate-800 dark:text-slate-200">CVC</label>
-                  <input
-                    type="password"
-                    maxLength={4}
-                    placeholder="123"
-                    value={cardCvc}
-                    onChange={(e) => setCardCvc(e.target.value)}
-                    className="w-full px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white font-mono outline-none"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowCardModal(false)}
-                  className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-full bg-[#1c1f24] hover:bg-black text-white text-xs font-bold cursor-pointer"
-                >
-                  Save Card Details
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-      )}
     </div>
   );
 };

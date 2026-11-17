@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Github,
   Linkedin,
@@ -20,6 +20,10 @@ import {
   Instagram,
   Youtube,
   MessageSquare,
+  Menu,
+  X,
+  FileText,
+  Download,
 } from 'lucide-react';
 import { PortfolioData } from '../../types';
 import { THEME_PRESETS } from '../../themePresets';
@@ -38,14 +42,47 @@ const formatExternalUrl = (url?: string) => {
 interface PortfolioRendererProps {
   portfolio: PortfolioData;
   isEditable?: boolean;
+  forcedDeviceMode?: 'desktop' | 'laptop' | 'tablet' | 'mobile';
 }
 
 export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
   portfolio,
   isEditable = false,
+  forcedDeviceMode,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState<number>(() => {
+    if (forcedDeviceMode === 'mobile') return 375;
+    if (forcedDeviceMode === 'tablet') return 768;
+    if (forcedDeviceMode === 'laptop') return 1024;
+    if (typeof window !== 'undefined') return window.innerWidth;
+    return 1200;
+  });
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0) {
+          setContainerWidth(entry.contentRect.width);
+        }
+      }
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const isMobile = forcedDeviceMode === 'mobile' || containerWidth < 680;
+  const isTablet = (forcedDeviceMode === 'tablet' || (containerWidth >= 680 && containerWidth < 1024)) && !isMobile;
+  const isDesktop = !isMobile && !isTablet;
+  const isNarrowContainer = containerWidth < 460;
+  // Navigation options (Image 1) remain visible across desktop and tablet widths down to 600px
+  const isMobileNav = forcedDeviceMode === 'mobile' || containerWidth < 600;
+
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [selectedSkillCategory, setSelectedSkillCategory] = useState<string>('All');
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [activeNavId, setActiveNavId] = useState<string>('hero');
 
   // Dynamic Google Font Loader for real-time live preview of ANY font
   useEffect(() => {
@@ -73,6 +110,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
   const scrollToSection = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
+    setActiveNavId(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -96,13 +134,14 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
   const {
     fullName,
-    tagline,
     bio,
+    aboutMe,
     profession,
     avatarUrl,
     contactEmail,
     contactPhone,
     location,
+    resumePdfUrl,
     colors,
     fonts,
     socials,
@@ -135,7 +174,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
     .map((sec) => {
       switch (sec.id) {
         case 'about':
-          return { id: 'about', label: 'About', show: isSectionVisible('about') && (!!bio || !!tagline) };
+          return { id: 'about', label: 'About', show: isSectionVisible('about') && !!bio };
         case 'skills':
           return { id: 'skills', label: 'Skills', show: isSectionVisible('skills') };
         case 'experience':
@@ -158,11 +197,31 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
     })
     .filter((item): item is { id: string; label: string; show: boolean } => item !== null && item.show);
 
+  // Update activeNavId when user scrolls through sections
+  useEffect(() => {
+    const handleScroll = () => {
+      const ids = ['hero', ...navItems.map((n) => n.id)];
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.offsetTop - 140 <= scrollY) {
+          setActiveNavId(ids[i]);
+          return;
+        }
+      }
+      setActiveNavId('hero');
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [navItems]);
+
   const currentPreset = THEME_PRESETS[portfolio.theme] || THEME_PRESETS['lux-glass'];
   const layout = portfolio.layout || 'landing';
 
   return (
     <div
+      ref={containerRef}
       className={`min-h-screen relative selection:bg-emerald-500 selection:text-white transition-colors duration-500 theme-${portfolio.theme || 'lux-glass'} layout-${layout} portfolio-canvas-root`}
       style={{
         backgroundColor: colors.background,
@@ -309,13 +368,29 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         /* SKEOMORPHISM - TACTILE CRAFTSMANSHIP & HIGH-CONTRAST READABLE TEXT */
         .theme-skeomorphism .rounded-3xl,
         .theme-skeomorphism .rounded-2xl,
-        .theme-skeomorphism .rounded-xl {
+        .theme-skeomorphism div.rounded-xl:not(.category-filter-btn):not([role="button"]) {
           background: linear-gradient(135deg, #1b3b2b 0%, #142a1f 100%) !important;
           border: 2px dashed #c4b59d !important;
           outline: 1px solid rgba(0, 0, 0, 0.4);
           outline-offset: -4px;
           box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2), inset 0 -4px 8px rgba(0, 0, 0, 0.5), 0 16px 36px -8px rgba(44, 24, 16, 0.35) !important;
           color: #f8fafc !important;
+        }
+
+        /* Category Filter Tabs in Skeomorphism */
+        .theme-skeomorphism .category-filter-btn {
+          background: #2a1b14 !important;
+          border: 1.5px solid #8b4513 !important;
+          color: #ffffff !important;
+          font-weight: 600 !important;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+        }
+        .theme-skeomorphism .category-filter-btn.active-tab {
+          background: #8b4513 !important;
+          border: 1.5px dashed #ffd700 !important;
+          color: #ffffff !important;
+          box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
         }
 
         /* All card headings in Skeomorphism: crisp white with subtle shadow */
@@ -333,6 +408,23 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         .theme-skeomorphism .rounded-xl h4 {
           color: #ffffff !important;
           text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+        }
+
+        /* Skill names, roles, subtitles, metrics, and numbers inside cards: crisp white & gold */
+        .theme-skeomorphism .rounded-3xl .font-semibold,
+        .theme-skeomorphism .rounded-2xl .font-semibold,
+        .theme-skeomorphism .rounded-3xl .font-bold,
+        .theme-skeomorphism .rounded-2xl .font-bold {
+          color: #ffffff !important;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+        }
+
+        /* Dot indicator on skill cards in Skeomorphism: radiant gold glow */
+        .theme-skeomorphism .rounded-3xl span.rounded-full.w-2\.5,
+        .theme-skeomorphism .rounded-2xl span.rounded-full.w-2\.5,
+        .theme-skeomorphism span.w-2\.5.h-2\.5 {
+          background-color: #ffd700 !important;
+          box-shadow: 0 0 10px #ffd700, 0 0 4px #ffd700 !important;
         }
 
         /* Company names, roles, subtitles, metrics, and numbers inside cards: vibrant warm gold for high visibility */
@@ -353,7 +445,9 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         .theme-skeomorphism .rounded-xl p,
         .theme-skeomorphism .rounded-3xl li,
         .theme-skeomorphism .rounded-2xl li,
-        .theme-skeomorphism .rounded-xl li {
+        .theme-skeomorphism .rounded-xl li,
+        .theme-skeomorphism .rounded-3xl .text-sm,
+        .theme-skeomorphism .rounded-2xl .text-sm {
           color: #f1f5f9 !important;
           text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4) !important;
         }
@@ -361,26 +455,83 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         /* Card spans and label text */
         .theme-skeomorphism .rounded-3xl span,
         .theme-skeomorphism .rounded-2xl span {
-          color: #e2e8f0;
+          color: #ffffff !important;
         }
 
-        /* Muted labels (like "Projects Completed", dates, categories) */
-        .theme-skeomorphism .rounded-3xl .text-xs,
-        .theme-skeomorphism .rounded-2xl .text-xs,
-        .theme-skeomorphism .rounded-3xl .text-\[10px\],
-        .theme-skeomorphism .rounded-2xl .text-\[10px\] {
-          color: #cbd5e1 !important;
-        }
-
-        /* Badges, chips, tags inside cards: tactile stitched saddle leather with white text */
-        .theme-skeomorphism .rounded-3xl .rounded-lg,
-        .theme-skeomorphism .rounded-3xl .rounded-full,
-        .theme-skeomorphism .rounded-2xl .rounded-lg,
-        .theme-skeomorphism .rounded-2xl .rounded-full {
+        /* Badges, chips, tags, categories inside cards: tactile stitched saddle leather with crisp white text */
+        .theme-skeomorphism span.rounded-lg,
+        .theme-skeomorphism span.rounded-full:not(.w-2\.5):not(.project-bullet-dot),
+        .theme-skeomorphism .rounded-3xl span.rounded-lg,
+        .theme-skeomorphism .rounded-3xl span.rounded-full:not(.w-2\.5):not(.project-bullet-dot),
+        .theme-skeomorphism .rounded-2xl span.rounded-lg,
+        .theme-skeomorphism .rounded-2xl span.rounded-full:not(.w-2\.5):not(.project-bullet-dot),
+        .theme-skeomorphism .rounded-3xl a.rounded-full,
+        .theme-skeomorphism .rounded-2xl a.rounded-full,
+        .theme-skeomorphism .rounded-3xl button.rounded-full,
+        .theme-skeomorphism .rounded-2xl button.rounded-full {
           background: #8b4513 !important;
           border: 1px dashed #c4b59d !important;
           color: #ffffff !important;
-          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+          font-weight: 600 !important;
+        }
+
+        /* Project bullet indicators across all themes - crisp, radiant and contrasting */
+        .project-bullet-dot {
+          width: 8px !important;
+          height: 8px !important;
+          min-width: 8px !important;
+          min-height: 8px !important;
+          border-radius: 9999px !important;
+          margin-top: 6px !important;
+          flex-shrink: 0 !important;
+          display: inline-block !important;
+          border: none !important;
+        }
+
+        .theme-skeomorphism .project-bullet-dot {
+          background-color: #ffd700 !important;
+          background: #ffd700 !important;
+          border: none !important;
+          box-shadow: 0 0 10px #ffd700, 0 0 4px #ffd700, 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+        }
+
+        .theme-neomorphism .project-bullet-dot {
+          background-color: #df8c66 !important;
+          box-shadow: inset 1px 1px 2px #d8cec0, 0 1px 3px rgba(223, 140, 102, 0.5) !important;
+        }
+
+        .theme-pure-clay .project-bullet-dot {
+          background-color: #2563eb !important;
+          box-shadow: 0 2px 5px rgba(37, 99, 235, 0.4) !important;
+        }
+
+        .theme-liquid-glass .project-bullet-dot,
+        .theme-midnight-glass .project-bullet-dot,
+        .theme-spatial-ui .project-bullet-dot {
+          background-color: #38bdf8 !important;
+          box-shadow: 0 0 8px rgba(56, 189, 248, 0.9) !important;
+        }
+
+        .theme-cyberpunk .project-bullet-dot {
+          background-color: #facc15 !important;
+          box-shadow: 0 0 8px #facc15, 0 0 3px #facc15 !important;
+        }
+
+        .theme-developer .project-bullet-dot,
+        .theme-terminal .project-bullet-dot {
+          background-color: #10b981 !important;
+          box-shadow: 0 0 8px rgba(16, 185, 129, 0.8) !important;
+        }
+
+        .theme-obsidian-crystal .project-bullet-dot {
+          background-color: #a855f7 !important;
+          box-shadow: 0 0 8px #a855f7 !important;
+        }
+
+        .theme-royal-violet .project-bullet-dot {
+          background-color: #c084fc !important;
+          box-shadow: 0 0 8px #c084fc !important;
         }
 
         /* Header navbar, Sidebar & Split Screen Identity Panel: Saddle leather with crisp white text & gold accents */
@@ -480,6 +631,14 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
           box-shadow: inset 0 2px 3px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.25) !important;
           text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
           font-weight: 700 !important;
+        }
+        .theme-skeomorphism a.rounded-full span,
+        .theme-skeomorphism button.rounded-full span {
+          color: #ffffff !important;
+        }
+        .theme-skeomorphism a.rounded-full svg,
+        .theme-skeomorphism button.rounded-full svg {
+          color: #ffd700 !important;
         }
 
         /* Outer page titles on parchment background */
@@ -1529,7 +1688,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         .portfolio-canvas-root a.rounded-full.border,
         .portfolio-canvas-root button.rounded-full.border {
           background-color: ${colors.surface} !important;
-          color: ${colors.text} !important;
+          color: ${portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.text} !important;
           border-color: ${colors.border} !important;
         }
 
@@ -1550,9 +1709,9 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         theme={portfolio.theme}
       />
 
-      <div className={layout === 'split' ? 'lg:flex min-h-screen' : ''}>
+      <div className={layout === 'split' ? (!isMobile && !isTablet ? 'lg:flex min-h-screen' : 'min-h-screen') : ''}>
         {/* Persistent Left Sidebar for 'sidebar' layout preset */}
-        {layout === 'sidebar' && (
+        {layout === 'sidebar' && !isMobile && !isTablet && (
           <aside
             className="sidebar-nav-panel hidden md:flex w-72 fixed left-0 top-0 bottom-0 z-40 border-r backdrop-blur-2xl flex-col justify-between p-8 overflow-y-auto transition-colors"
             style={{
@@ -1627,7 +1786,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         )}
 
         {/* Sticky Left Identity Panel for 'split' layout preset */}
-        {layout === 'split' && (
+        {layout === 'split' && !isMobile && !isTablet && (
           <div
             className="split-identity-panel hidden lg:flex w-5/12 h-screen sticky top-0 flex-col justify-between p-12 border-r backdrop-blur-2xl z-20 overflow-y-auto"
             style={{
@@ -1687,7 +1846,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   {profession}
                 </div>
                 <p className="text-sm leading-relaxed max-w-sm" style={{ color: colors.textMuted }}>
-                  {tagline || bio}
+                  {bio}
                 </p>
               </div>
 
@@ -1729,77 +1888,156 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         )}
 
         {/* Content Wrapper */}
-        <div className={layout === 'split' ? 'flex-1 min-w-0' : layout === 'sidebar' ? 'flex-1 min-w-0 md:ml-72' : 'flex-1 min-w-0'}>
+        <div className={layout === 'split' ? 'flex-1 min-w-0' : (layout === 'sidebar' && !isMobile && !isTablet) ? 'flex-1 min-w-0 md:ml-72' : 'flex-1 min-w-0'}>
           {/* Navigation Bar (hidden on desktop if sidebar or split layout is active) */}
           <header
             className={`sticky top-0 z-40 backdrop-blur-xl border-b transition-colors ${
-              layout === 'split' ? 'lg:hidden' : layout === 'sidebar' ? 'md:hidden' : ''
+              (layout === 'split' || layout === 'sidebar') && !isMobile && !isTablet ? 'hidden' : ''
             }`}
             style={{
               backgroundColor: colors.surface,
               borderColor: colors.border,
             }}
           >
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between">
+            <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
               <a
                 href="#hero"
-                onClick={(e) => scrollToSection(e, 'hero')}
-                className="flex items-center gap-2 font-bold text-lg sm:text-xl tracking-tight"
+                onClick={(e) => {
+                  scrollToSection(e, 'hero');
+                  setIsMobileNavOpen(false);
+                }}
+                className="flex items-center gap-1.5 sm:gap-2 font-bold text-sm sm:text-base md:text-lg tracking-tight shrink-0 group"
                 style={{ fontFamily: fonts.headingFont }}
               >
                 <span
-                  className="w-2.5 h-2.5 rounded-full shadow-lg"
+                  className="w-2.5 h-2.5 rounded-full shadow-lg shrink-0 transition-transform group-hover:scale-125"
                   style={{ backgroundColor: colors.primary, boxShadow: `0 0 10px ${colors.glow}` }}
                 />
-                <span>{fullName.split(' ')[0]}<span style={{ color: colors.primary }}>.</span></span>
+                <span className="truncate max-w-[110px] sm:max-w-[160px] md:max-w-[220px]">
+                  {fullName.split(' ')[0]}
+                  <span style={{ color: colors.primary }}>.</span>
+                </span>
               </a>
 
-              <nav className="hidden md:flex items-center gap-3 lg:gap-5 text-xs lg:text-sm font-medium">
-                {navItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => scrollToSection(e, item.id)}
-                    className="hover:opacity-80 transition capitalize cursor-pointer"
-                    style={{ color: colors.textMuted }}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
+              {/* Horizontal Navigation Options Bar - Fluid, Responsive & Active Indicator */}
+              {!isMobileNav && (
+                <nav
+                  className="flex items-center gap-1.5 sm:gap-2 md:gap-3 lg:gap-4 xl:gap-5 text-xs lg:text-sm font-medium overflow-x-auto no-scrollbar shrink min-w-0 py-1"
+                  style={{
+                    WebkitMaskImage: 'linear-gradient(to right, black calc(100% - 16px), transparent)',
+                  }}
+                >
+                  {navItems.map((item) => {
+                    const isActive = activeNavId === item.id;
+                    return (
+                      <a
+                        key={item.id}
+                        href={`#${item.id}`}
+                        onClick={(e) => scrollToSection(e, item.id)}
+                        className={`hover:opacity-100 transition capitalize cursor-pointer font-medium whitespace-nowrap shrink-0 py-1 px-1.5 sm:px-2 rounded-lg ${
+                          isActive ? 'font-bold' : 'opacity-80 hover:opacity-100'
+                        }`}
+                        style={{
+                          color: isActive ? colors.primary : colors.textMuted,
+                          backgroundColor: isActive ? `${colors.primary}18` : 'transparent',
+                        }}
+                      >
+                        {item.label}
+                      </a>
+                    );
+                  })}
+                </nav>
+              )}
 
-              <a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, 'contact')}
-                className="px-4 py-2 rounded-full text-xs font-semibold shadow-md transition transform hover:-translate-y-0.5 cursor-pointer"
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    scrollToSection(e, 'contact');
+                    setIsMobileNavOpen(false);
+                  }}
+                  className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold shadow-md transition transform hover:-translate-y-0.5 cursor-pointer shrink-0 whitespace-nowrap"
+                  style={{
+                    backgroundColor: colors.primary,
+                    color: colors.buttonText,
+                    boxShadow: `0 8px 20px -4px ${colors.glow}`,
+                  }}
+                >
+                  <span>{containerWidth < 740 ? 'Contact' : 'Get In Touch'}</span>
+                </a>
+
+                {/* Mobile Menu Hamburger Toggle (Only on narrow mobile < 600px) */}
+                {isMobileNav && (
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
+                    className="p-2 rounded-full border transition flex items-center justify-center cursor-pointer shrink-0 hover:opacity-80 active:scale-95"
+                    style={{
+                      backgroundColor: colors.surface,
+                      borderColor: colors.border,
+                      color: colors.text,
+                    }}
+                    title={isMobileNavOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+                    aria-label="Toggle navigation menu"
+                  >
+                    {isMobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Mobile Navigation Drawer with frosted backdrop and smooth animation */}
+            {isMobileNav && isMobileNavOpen && (
+              <div
+                className="border-t px-4 py-3 space-y-1 backdrop-blur-2xl transition-all shadow-xl animate-in slide-in-from-top-2 duration-200"
                 style={{
-                  backgroundColor: colors.primary,
-                  color: colors.buttonText,
-                  boxShadow: `0 8px 20px -4px ${colors.glow}`,
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
                 }}
               >
-                Get In Touch
-              </a>
-            </div>
+                {navItems.map((item) => {
+                  const isActive = activeNavId === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        scrollToSection(e, item.id);
+                        setIsMobileNavOpen(false);
+                      }}
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+                      style={{
+                        color: isActive ? colors.primary : colors.text,
+                        backgroundColor: isActive ? `${colors.primary}18` : 'transparent',
+                        fontWeight: isActive ? '700' : '500',
+                      }}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-xs opacity-40">→</span>
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </header>
 
-          <main className={`relative z-10 mx-auto px-6 flex flex-col gap-24 md:gap-32 py-16 ${
-            layout === 'minimal' ? 'max-w-3xl py-12' : layout === 'sidebar' ? 'max-w-5xl' : layout === 'split' ? 'max-w-5xl py-10' : 'max-w-6xl'
+          <main className={`relative z-10 mx-auto ${isNarrowContainer ? 'px-3 py-4' : 'px-4 sm:px-6 py-8 sm:py-16'} flex flex-col gap-10 sm:gap-20 md:gap-32 w-full max-w-full overflow-x-hidden ${
+            layout === 'minimal' ? 'max-w-3xl py-6 sm:py-12' : layout === 'sidebar' ? 'max-w-5xl' : layout === 'split' ? 'max-w-5xl py-6 sm:py-10' : 'max-w-6xl'
           }`}>
             {/* HERO SECTION */}
             {isSectionVisible('hero') && (
               layout === 'creative' ? (
-                <section id="hero" style={{ order: getSectionOrder('hero') }} className="min-h-[85vh] flex flex-col justify-center items-center text-center pt-10 max-w-4xl mx-auto space-y-8">
+                <section id="hero" style={{ order: getSectionOrder('hero') }} className={`${isMobile ? 'min-h-0 pt-4 pb-8' : 'min-h-[85vh] pt-10'} flex flex-col justify-start items-center text-center max-w-4xl mx-auto space-y-5 sm:space-y-8 w-full overflow-hidden`}>
                   <div className="relative group cursor-pointer" onClick={() => setShowAvatarModal(true)}>
                     {portfolio.theme === 'lux-glass' && (
-                      <div className="absolute -inset-5 rounded-full lux-crescent-ring pointer-events-none z-10" />
+                      <div className={`absolute ${isMobile ? '-inset-3' : '-inset-5'} rounded-full lux-crescent-ring pointer-events-none z-10`} />
                     )}
                     <div
-                      className="absolute -inset-4 rounded-full opacity-80 blur-2xl transition duration-500 group-hover:opacity-100 animate-pulse"
+                      className={`absolute ${isMobile ? '-inset-2' : '-inset-4'} rounded-full opacity-80 blur-2xl transition duration-500 group-hover:opacity-100 animate-pulse`}
                       style={{ background: `radial-gradient(circle, ${colors.primary} 0%, ${colors.secondary} 100%)` }}
                     />
                     <div
-                      className="relative w-48 h-48 md:w-56 md:h-56 rounded-full p-2 shadow-2xl backdrop-blur-2xl border-2 transition transform group-hover:scale-105"
+                      className={`relative ${isMobile ? 'w-32 h-32' : 'w-48 h-48 md:w-56 md:h-56'} rounded-full p-1.5 sm:p-2 shadow-2xl backdrop-blur-2xl border-2 transition transform group-hover:scale-105`}
                       style={{
                         background: `linear-gradient(135deg, ${colors.primary}33 0%, ${colors.secondary}33 100%)`,
                         borderColor: colors.border,
@@ -1812,17 +2050,17 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                       />
                       {isEditable && (
                         <div className="absolute inset-0 rounded-full bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition text-xs font-semibold gap-1">
-                          <Camera className="w-5 h-5" />
+                          <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
                           <span>Change Photo</span>
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="space-y-4 max-w-3xl">
+                  <div className="space-y-3 sm:space-y-4 max-w-3xl">
                     <h1
-                      className="text-5xl md:text-8xl font-black tracking-tight leading-[1.05]"
-                      style={{ fontFamily: fonts.headingFont }}
+                      className={`${isMobile ? 'text-3xl sm:text-4xl' : 'text-5xl md:text-8xl'} font-black tracking-tight leading-[1.08]`}
+                      style={{ fontFamily: fonts.headingFont, wordBreak: 'keep-all', overflowWrap: 'break-word' }}
                     >
                       Hello, I'm <br />
                       <span
@@ -1836,25 +2074,25 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                     </h1>
 
                     <h2
-                      className="text-2xl md:text-3xl font-semibold opacity-90"
+                      className={`${isMobile ? 'text-lg' : 'text-2xl md:text-3xl'} font-semibold opacity-90`}
                       style={{ color: colors.textMuted, fontFamily: fonts.headingFont }}
                     >
                       {profession}
                     </h2>
 
                     <p
-                      className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
+                      className={`${isMobile ? 'text-sm' : 'text-lg md:text-xl'} max-w-2xl mx-auto leading-relaxed`}
                       style={{ color: colors.textMuted }}
                     >
-                      {tagline}
+                      {bio}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap justify-center gap-4 pt-2">
+                  <div className={`flex ${isMobile ? 'flex-col w-full px-4' : 'flex-wrap justify-center'} gap-3 sm:gap-4 pt-2`}>
                     <a
                       href="#projects"
                       onClick={(e) => scrollToSection(e, 'projects')}
-                      className="px-8 py-4 rounded-full text-sm font-bold shadow-xl transition transform hover:-translate-y-1 flex items-center gap-2 cursor-pointer"
+                      className={`${isMobile ? 'w-full py-3 justify-center' : 'px-8 py-4'} rounded-full text-sm font-bold shadow-xl transition transform hover:-translate-y-1 flex items-center gap-2 cursor-pointer`}
                       style={{
                         backgroundColor: colors.primary,
                         color: colors.buttonText,
@@ -1868,7 +2106,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                     <a
                       href="#contact"
                       onClick={(e) => scrollToSection(e, 'contact')}
-                      className="px-8 py-4 rounded-full text-sm font-bold border backdrop-blur-md transition hover:bg-white/10 flex items-center gap-2 cursor-pointer"
+                      className={`${isMobile ? 'w-full py-3 justify-center' : 'px-8 py-4'} rounded-full text-sm font-bold border backdrop-blur-md transition hover:bg-white/10 flex items-center gap-2 cursor-pointer`}
                       style={{
                         backgroundColor: colors.surface,
                         borderColor: colors.border,
@@ -1880,18 +2118,18 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   </div>
 
                   {/* Stats Bar */}
-                  <div className="grid grid-cols-3 gap-4 md:gap-8 mt-10 w-full max-w-xl mx-auto">
-                    <div className="p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                      <div className="text-3xl font-extrabold" style={{ color: colors.primary }}>{projects.length}+</div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>Projects Completed</div>
+                  <div className={`grid grid-cols-3 ${isNarrowContainer ? 'gap-1.5' : 'gap-2 sm:gap-4 md:gap-8'} mt-6 sm:mt-10 w-full max-w-xl mx-auto`}>
+                    <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-2.5 sm:p-4'} rounded-2xl border backdrop-blur-md text-center min-w-0 overflow-hidden`} style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                      <div className={`${isNarrowContainer ? 'text-base' : isMobile ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl'} font-extrabold`} style={{ color: colors.primary }}>{projects.length}+</div>
+                      <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[10px] sm:text-xs'} font-medium truncate`} style={{ color: colors.textMuted }}>Projects</div>
                     </div>
-                    <div className="p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                      <div className="text-3xl font-extrabold" style={{ color: colors.secondary }}>{skills.length}+</div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>Core Competencies</div>
+                    <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-2.5 sm:p-4'} rounded-2xl border backdrop-blur-md text-center min-w-0 overflow-hidden`} style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                      <div className={`${isNarrowContainer ? 'text-base' : isMobile ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl'} font-extrabold`} style={{ color: colors.secondary }}>{skills.length}+</div>
+                      <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[10px] sm:text-xs'} font-medium truncate`} style={{ color: colors.textMuted }}>Skills</div>
                     </div>
-                    <div className="p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                      <div className="text-3xl font-extrabold" style={{ color: colors.accent }}>{experiences.length}+</div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>Organizations</div>
+                    <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-2.5 sm:p-4'} rounded-2xl border backdrop-blur-md text-center min-w-0 overflow-hidden`} style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                      <div className={`${isNarrowContainer ? 'text-base' : isMobile ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl'} font-extrabold`} style={{ color: colors.accent }}>{experiences.length}+</div>
+                      <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[10px] sm:text-xs'} font-medium truncate`} style={{ color: colors.textMuted }}>Experience</div>
                     </div>
                   </div>
                 </section>
@@ -1912,21 +2150,21 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   </div>
 
                   <h1
-                    className="text-4xl md:text-6xl font-bold tracking-tight leading-tight"
-                    style={{ fontFamily: fonts.headingFont }}
+                    className={`${isMobile ? 'text-3xl sm:text-4xl' : 'text-4xl md:text-6xl'} font-bold tracking-tight leading-tight`}
+                    style={{ fontFamily: fonts.headingFont, wordBreak: 'keep-all', overflowWrap: 'break-word' }}
                   >
-                    {tagline || 'Crafting scalable, elegant systems and next-generation applications.'}
+                    Crafting scalable, elegant systems and next-generation applications.
                   </h1>
 
-                  <p className="text-base leading-relaxed max-w-2xl" style={{ color: colors.textMuted }}>
+                  <p className="text-sm sm:text-base leading-relaxed max-w-2xl" style={{ color: colors.textMuted }}>
                     {bio}
                   </p>
 
-                  <div className="flex flex-wrap gap-3 pt-2">
+                  <div className={`flex ${isMobile ? 'flex-col w-full' : 'flex-wrap'} gap-3 pt-2`}>
                     <a
                       href="#projects"
                       onClick={(e) => scrollToSection(e, 'projects')}
-                      className="px-6 py-2.5 rounded-full text-xs font-semibold shadow transition transform hover:-translate-y-0.5 cursor-pointer"
+                      className={`${isMobile ? 'w-full py-2.5 justify-center' : 'px-6 py-2.5'} rounded-full text-xs font-semibold shadow transition transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center`}
                       style={{ backgroundColor: colors.primary, color: colors.buttonText }}
                     >
                       View Projects
@@ -1934,7 +2172,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                     <a
                       href="#contact"
                       onClick={(e) => scrollToSection(e, 'contact')}
-                      className="px-6 py-2.5 rounded-full text-xs font-semibold border transition cursor-pointer"
+                      className={`${isMobile ? 'w-full py-2.5 justify-center' : 'px-6 py-2.5'} rounded-full text-xs font-semibold border transition cursor-pointer flex items-center justify-center`}
                       style={{ borderColor: colors.border, color: colors.text }}
                     >
                       Get In Touch
@@ -1944,29 +2182,29 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
               ) : layout === 'split' ? (
                 <section id="hero" style={{ order: getSectionOrder('hero') }} className="pt-4 space-y-8">
                   {/* Stats Bar overview on right column for split screen */}
-                  <div className="grid grid-cols-3 gap-4 w-full">
-                    <div className="p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                      <div className="text-3xl font-extrabold" style={{ color: colors.primary }}>{projects.length}+</div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>Projects</div>
+                  <div className="grid grid-cols-3 gap-2 sm:gap-4 w-full">
+                    <div className="p-3 sm:p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                      <div className={`${isMobile ? 'text-lg sm:text-2xl' : 'text-3xl'} font-extrabold`} style={{ color: colors.primary }}>{projects.length}+</div>
+                      <div className="text-[10px] sm:text-xs font-medium" style={{ color: colors.textMuted }}>Projects</div>
                     </div>
-                    <div className="p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                      <div className="text-3xl font-extrabold" style={{ color: colors.secondary }}>{skills.length}+</div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>Skills</div>
+                    <div className="p-3 sm:p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                      <div className={`${isMobile ? 'text-lg sm:text-2xl' : 'text-3xl'} font-extrabold`} style={{ color: colors.secondary }}>{skills.length}+</div>
+                      <div className="text-[10px] sm:text-xs font-medium" style={{ color: colors.textMuted }}>Skills</div>
                     </div>
-                    <div className="p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                      <div className="text-3xl font-extrabold" style={{ color: colors.accent }}>{experiences.length}+</div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>Experience</div>
+                    <div className="p-3 sm:p-4 rounded-2xl border backdrop-blur-md text-center" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                      <div className={`${isMobile ? 'text-lg sm:text-2xl' : 'text-3xl'} font-extrabold`} style={{ color: colors.accent }}>{experiences.length}+</div>
+                      <div className="text-[10px] sm:text-xs font-medium" style={{ color: colors.textMuted }}>Experience</div>
                     </div>
                   </div>
                 </section>
               ) : (
                 /* Default 2-column Landing / Sidebar Hero */
-                <section id="hero" style={{ order: getSectionOrder('hero') }} className="min-h-[80vh] flex flex-col justify-center items-start pt-10">
-                  <div className="grid md:grid-cols-12 gap-8 items-center w-full">
-                    <div className="md:col-span-8 space-y-6">
+                <section id="hero" style={{ order: getSectionOrder('hero') }} className={`${isMobile ? 'min-h-0 pt-4 pb-8' : 'min-h-[80vh] pt-10'} flex flex-col justify-start items-start w-full overflow-hidden`}>
+                  <div className={isMobile ? 'flex flex-col-reverse items-center text-center gap-5 w-full' : 'grid md:grid-cols-12 gap-8 items-center w-full'}>
+                    <div className={isMobile ? 'space-y-4 w-full flex flex-col items-center' : 'md:col-span-8 space-y-6'}>
                       {portfolio.theme === 'creative-creator' ? (
                         <div className="space-y-4">
-                          <div className="flex items-center gap-3 text-sm font-semibold text-slate-500 mb-2">
+                          <div className={`flex items-center gap-3 text-sm font-semibold text-slate-500 mb-2 ${isMobile ? 'justify-center' : ''}`}>
                             <span className="text-xs uppercase tracking-wider text-slate-400">CONNECT:</span>
                             <span className="text-slate-700 hover:text-rose-500 transition cursor-pointer">Instagram</span>
                             <span>•</span>
@@ -1975,8 +2213,8 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                             <span className="text-slate-700 hover:text-rose-500 transition cursor-pointer">Twitter/X</span>
                           </div>
                           <h1
-                            className="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-slate-900"
-                            style={{ fontFamily: fonts.headingFont }}
+                            className={`${isMobile ? 'text-3xl leading-tight' : 'text-5xl md:text-7xl leading-[1.08]'} font-extrabold tracking-tight text-slate-900`}
+                            style={{ fontFamily: fonts.headingFont, wordBreak: 'keep-all', overflowWrap: 'break-word' }}
                           >
                             <span className="inline-block mr-2">👋</span> Hey there,<br />
                             It's <span className="bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-orange-500">{fullName}</span><span className="text-rose-500">.</span>
@@ -1984,14 +2222,16 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                         </div>
                       ) : (
                         <h1
-                          className="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.08]"
-                          style={{ fontFamily: fonts.headingFont }}
+                          className={`${isMobile ? 'text-2xl sm:text-4xl leading-snug' : 'text-3xl sm:text-5xl md:text-7xl leading-[1.08]'} font-extrabold tracking-tight`}
+                          style={{ fontFamily: fonts.headingFont, wordBreak: 'keep-all', overflowWrap: 'break-word' }}
                         >
                           Hello, I'm <br />
                           <span
-                            className="bg-clip-text text-transparent bg-gradient-to-r"
+                            className="bg-clip-text text-transparent bg-gradient-to-r inline-block"
                             style={{
                               backgroundImage: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.secondary} 50%, ${colors.accent} 100%)`,
+                              wordBreak: 'keep-all',
+                              overflowWrap: 'break-word',
                             }}
                           >
                             {fullName}
@@ -2000,28 +2240,28 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                       )}
 
                       <h2
-                        className="text-xl md:text-2xl font-semibold opacity-90"
+                        className={`${isMobile ? 'text-base sm:text-lg' : 'text-xl md:text-2xl'} font-semibold opacity-90`}
                         style={{ color: colors.textMuted, fontFamily: fonts.headingFont }}
                       >
                         {profession}
                       </h2>
 
                       <p
-                        className="text-lg max-w-2xl leading-relaxed"
+                        className={`${isMobile ? 'text-sm' : 'text-lg'} max-w-2xl leading-relaxed`}
                         style={{ color: colors.textMuted }}
                       >
                         {portfolio.theme === 'creative-creator'
                           ? (bio || `Welcome to my creative corner! I'm ${fullName}, a passionate ${profession} crafting digital experiences that are visually stunning and user-friendly.`)
-                          : (bio || tagline)}
+                          : (bio || 'Crafting high-performance digital experiences and scalable applications.')}
                       </p>
 
-                      <div className="flex flex-wrap gap-4 pt-2">
+                      <div className={`flex ${isMobile ? 'flex-col w-full' : 'flex-wrap'} gap-3 sm:gap-4 pt-2`}>
                         {portfolio.theme === 'creative-creator' ? (
                           <>
                             <a
                               href="#contact"
                               onClick={(e) => scrollToSection(e, 'contact')}
-                              className="px-8 py-4 rounded-full text-sm font-bold text-white shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
+                              className={`${isMobile ? 'w-full py-3 justify-center' : 'px-8 py-4'} rounded-full text-sm font-bold text-white shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer`}
                               style={{
                                 background: 'linear-gradient(135deg, #f43f5e 0%, #f97316 100%)',
                                 boxShadow: '0 12px 28px -4px rgba(244, 63, 94, 0.4)',
@@ -2033,7 +2273,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                             <a
                               href="#projects"
                               onClick={(e) => scrollToSection(e, 'projects')}
-                              className="px-8 py-4 rounded-full text-sm font-bold bg-white text-slate-800 border border-slate-200 shadow-sm transition hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                              className={`${isMobile ? 'w-full py-3 justify-center' : 'px-8 py-4'} rounded-full text-sm font-bold bg-white text-slate-800 border border-slate-200 shadow-sm transition hover:bg-slate-50 flex items-center gap-2 cursor-pointer`}
                             >
                               <span>My Portfolio</span>
                             </a>
@@ -2042,7 +2282,8 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                           <>
                             <a
                               href="#projects"
-                              className="px-7 py-3.5 rounded-full text-sm font-semibold shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2"
+                              onClick={(e) => scrollToSection(e, 'projects')}
+                              className={`${isMobile ? 'w-full py-3 justify-center' : 'px-7 py-3.5'} rounded-full text-sm font-semibold shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer`}
                               style={{
                                 backgroundColor: colors.primary,
                                 color: colors.buttonText,
@@ -2055,7 +2296,8 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
                             <a
                               href="#contact"
-                              className="px-7 py-3.5 rounded-full text-sm font-semibold border backdrop-blur-md transition hover:bg-white/10 flex items-center gap-2"
+                              onClick={(e) => scrollToSection(e, 'contact')}
+                              className={`${isMobile ? 'w-full py-3 justify-center' : 'px-7 py-3.5'} rounded-full text-sm font-semibold border backdrop-blur-md transition hover:bg-white/10 flex items-center gap-2 cursor-pointer`}
                               style={{
                                 backgroundColor: colors.surface,
                                 borderColor: colors.border,
@@ -2064,23 +2306,42 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                             >
                               <span>Connect With Me</span>
                             </a>
+
+                            {resumePdfUrl && (
+                              <a
+                                href={formatExternalUrl(resumePdfUrl)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${isMobile ? 'w-full py-3 justify-center' : 'px-6 py-3.5'} rounded-full text-sm font-semibold border backdrop-blur-md transition hover:opacity-90 flex items-center gap-2 cursor-pointer group`}
+                                style={{
+                                  backgroundColor: colors.surface,
+                                  borderColor: colors.primary,
+                                  color: colors.primary,
+                                }}
+                                title="Download or View Resume PDF"
+                              >
+                                <Download className="w-4 h-4 shrink-0 group-hover:translate-y-0.5 transition-transform" />
+                                <span>Resume</span>
+                                <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                              </a>
+                            )}
                           </>
                         )}
                       </div>
                     </div>
 
                     {/* Profile Picture Spotlight with Liquid Glass Ring */}
-                    <div className="md:col-span-4 flex justify-center">
+                    <div className={isMobile ? 'flex justify-center w-full mb-2' : 'md:col-span-4 flex justify-center'}>
                       <div className="relative group cursor-pointer" onClick={() => setShowAvatarModal(true)}>
                         {portfolio.theme === 'lux-glass' && (
-                          <div className="absolute -inset-5 rounded-full lux-crescent-ring pointer-events-none z-10" />
+                          <div className={`absolute ${isMobile ? '-inset-3' : '-inset-5'} rounded-full lux-crescent-ring pointer-events-none z-10`} />
                         )}
                         <div
-                          className="absolute -inset-3 rounded-full opacity-70 blur-xl transition duration-500 group-hover:opacity-100 animate-pulse"
+                          className={`absolute ${isMobile ? '-inset-2' : '-inset-3'} rounded-full opacity-70 blur-xl transition duration-500 group-hover:opacity-100 animate-pulse`}
                           style={{ background: `radial-gradient(circle, ${colors.primary} 0%, ${colors.secondary} 100%)` }}
                         />
                         <div
-                          className="relative w-52 h-52 md:w-60 md:h-60 rounded-full p-1.5 shadow-2xl backdrop-blur-2xl border-2 transition transform group-hover:scale-105"
+                          className={`relative ${isNarrowContainer ? 'w-28 h-28' : isMobile ? 'w-36 h-36' : 'w-52 h-52 md:w-60 md:h-60'} rounded-full p-1.5 shadow-2xl backdrop-blur-2xl border-2 transition transform group-hover:scale-105`}
                           style={{
                             background: `linear-gradient(135deg, ${colors.primary}33 0%, ${colors.secondary}33 100%)`,
                             borderColor: colors.border,
@@ -2093,7 +2354,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                           />
                           {isEditable && (
                             <div className="absolute inset-0 rounded-full bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition text-xs font-semibold gap-1">
-                              <Camera className="w-5 h-5" />
+                              <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
                               <span>Change Photo</span>
                             </div>
                           )}
@@ -2103,40 +2364,40 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   </div>
 
                   {/* Stats bar */}
-                  <div className="grid grid-cols-3 gap-4 md:gap-8 mt-14 w-full max-w-xl">
+                  <div className={`grid grid-cols-3 ${isNarrowContainer ? 'gap-1.5' : 'gap-2 sm:gap-4 md:gap-8'} ${isMobile ? 'mt-5 w-full' : 'mt-8 sm:mt-14 w-full max-w-xl'}`}>
                     <div
-                      className="p-4 rounded-2xl border backdrop-blur-md text-center"
+                      className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-2.5 sm:p-4'} rounded-2xl border backdrop-blur-md text-center min-w-0 overflow-hidden`}
                       style={{ backgroundColor: colors.card, borderColor: colors.border }}
                     >
-                      <div className="text-3xl font-extrabold" style={{ color: colors.primary }}>
+                      <div className={`${isNarrowContainer ? 'text-base' : isMobile ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl'} font-extrabold`} style={{ color: colors.primary }}>
                         {projects.length}+
                       </div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>
-                        Projects Completed
+                      <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[10px] sm:text-xs'} font-medium truncate`} style={{ color: colors.textMuted }}>
+                        Projects
                       </div>
                     </div>
 
                     <div
-                      className="p-4 rounded-2xl border backdrop-blur-md text-center"
+                      className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-2.5 sm:p-4'} rounded-2xl border backdrop-blur-md text-center min-w-0 overflow-hidden`}
                       style={{ backgroundColor: colors.card, borderColor: colors.border }}
                     >
-                      <div className="text-3xl font-extrabold" style={{ color: colors.secondary }}>
+                      <div className={`${isNarrowContainer ? 'text-base' : isMobile ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl'} font-extrabold`} style={{ color: colors.secondary }}>
                         {skills.length}+
                       </div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>
-                        Core Competencies
+                      <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[10px] sm:text-xs'} font-medium truncate`} style={{ color: colors.textMuted }}>
+                        Skills
                       </div>
                     </div>
 
                     <div
-                      className="p-4 rounded-2xl border backdrop-blur-md text-center"
+                      className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-2.5 sm:p-4'} rounded-2xl border backdrop-blur-md text-center min-w-0 overflow-hidden`}
                       style={{ backgroundColor: colors.card, borderColor: colors.border }}
                     >
-                      <div className="text-3xl font-extrabold" style={{ color: colors.accent }}>
+                      <div className={`${isNarrowContainer ? 'text-base' : isMobile ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl'} font-extrabold`} style={{ color: colors.accent }}>
                         {experiences.length}+
                       </div>
-                      <div className="text-xs font-medium" style={{ color: colors.textMuted }}>
-                        Organizations
+                      <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[10px] sm:text-xs'} font-medium truncate`} style={{ color: colors.textMuted }}>
+                        Experience
                       </div>
                     </div>
                   </div>
@@ -2147,59 +2408,93 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* ABOUT ME SECTION */}
         {isSectionVisible('about') && (
           <section id="about" style={{ order: getSectionOrder('about') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                   Overview
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  About Me
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('about')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.primary }}
+                    title="Edit About Me in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit About Me</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('hero')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
-                  title="Edit Bio & Identity in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Bio</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                About Me
+              </h2>
             </div>
 
             <div
-              className="p-8 md:p-10 rounded-3xl border backdrop-blur-xl shadow-xl space-y-6"
+              className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-3.5' : isMobile ? 'p-5 rounded-2xl space-y-4' : 'p-8 md:p-10 rounded-3xl space-y-6'} border backdrop-blur-xl shadow-xl`}
               style={{ backgroundColor: colors.card, borderColor: colors.border }}
             >
-              <p className="text-lg md:text-xl leading-relaxed opacity-90" style={{ color: colors.text }}>
-                {bio}
+              <p className={`${isMobile ? 'text-sm sm:text-base' : 'text-lg md:text-xl'} leading-relaxed opacity-90`} style={{ color: colors.text }}>
+                {aboutMe || bio}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-4 border-t" style={{ borderColor: colors.border }}>
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-4 border-t" style={{ borderColor: colors.border }}>
                 {location && (
                   <div className="flex items-center gap-2 text-sm font-medium" style={{ color: colors.textMuted }}>
-                    <MapPin className="w-4 h-4" style={{ color: colors.primary }} />
+                    <MapPin className="w-4 h-4 shrink-0" style={{ color: colors.primary }} />
                     <span>{location}</span>
                   </div>
                 )}
                 {contactEmail && (
                   <div className="flex items-center gap-2 text-sm font-medium" style={{ color: colors.textMuted }}>
-                    <Mail className="w-4 h-4" style={{ color: colors.primary }} />
-                    <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a>
+                    <Mail className="w-4 h-4 shrink-0" style={{ color: colors.primary }} />
+                    <a href={`mailto:${contactEmail}`} className="hover:underline break-all">{contactEmail}</a>
                   </div>
                 )}
                 {contactPhone && (
                   <div className="flex items-center gap-2 text-sm font-medium" style={{ color: colors.textMuted }}>
-                    <Phone className="w-4 h-4" style={{ color: colors.primary }} />
+                    <Phone className="w-4 h-4 shrink-0" style={{ color: colors.primary }} />
                     <span>{contactPhone}</span>
+                  </div>
+                )}
+                {resumePdfUrl && (
+                  <div className="flex items-center gap-2 text-sm font-medium">
+                    <FileText className="w-4 h-4 shrink-0" style={{ color: colors.primary }} />
+                    <a
+                      href={formatExternalUrl(resumePdfUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline font-semibold flex items-center gap-1.5 transition-colors"
+                      style={{ color: colors.primary }}
+                      title="Download / View Resume PDF"
+                    >
+                      <span>Resume (PDF)</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 )}
               </div>
 
-              {/* Social Links (Pure Social Profiles - Developer links are in Coding Profiles) */}
-              <div className="flex flex-wrap gap-3 pt-2">
+              {/* Action Buttons & Social Links */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {resumePdfUrl && (
+                  <a
+                    href={formatExternalUrl(resumePdfUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 rounded-xl text-xs font-bold border backdrop-blur-md flex items-center gap-2 hover:opacity-90 hover:scale-105 active:scale-95 transition-all shadow-md cursor-pointer group"
+                    style={{
+                      backgroundColor: colors.primary,
+                      borderColor: colors.primary,
+                      color: colors.buttonText || '#ffffff',
+                    }}
+                    title="Download / View Resume PDF"
+                  >
+                    <Download className="w-4 h-4 shrink-0 group-hover:translate-y-0.5 transition-transform" />
+                    <span>Download Resume (PDF)</span>
+                    <ExternalLink className="w-3 h-3 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                )}
                 {socials.linkedin && (
                   <a
                     href={formatExternalUrl(socials.linkedin)}
@@ -2279,9 +2574,9 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
         {/* SKILLS SECTION */}
         {isSectionVisible('skills') && skills.length > 0 && (
-          <section id="skills" style={{ order: getSectionOrder('skills') }} className="space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-2">
+          <section id="skills" style={{ order: getSectionOrder('skills') }} className="space-y-6 sm:space-y-8">
+            <div className={`flex ${isMobile ? 'flex-col items-start gap-4' : 'flex-col md:flex-row md:items-end justify-between gap-4'}`}>
+              <div className="space-y-1.5 sm:space-y-2">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                     Competencies
@@ -2289,7 +2584,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   {isEditable && (
                     <button
                       onClick={() => handleQuickEdit('skills')}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
                       style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
                       title="Edit Skills in Content Editor"
                     >
@@ -2298,19 +2593,19 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                     </button>
                   )}
                 </div>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
+                <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
                   Skills & Technologies
                 </h2>
               </div>
 
               {/* Category Filter Tabs */}
               {Array.from(new Set(skills.map((s) => s.category || 'General'))).length > 1 && (
-                <div className="flex flex-wrap gap-2">
+                <div className={`flex flex-wrap items-center gap-1.5 sm:gap-2 ${isMobile ? 'w-full' : 'max-w-xl md:justify-end'}`}>
                   {['All', ...Array.from(new Set(skills.map((s) => s.category || 'General')))].map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setSelectedSkillCategory(cat)}
-                      className="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 transform active:scale-95 cursor-pointer"
+                      className={`category-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 transform active:scale-95 cursor-pointer ${selectedSkillCategory === cat ? 'active-tab' : ''}`}
                       style={{
                         backgroundColor: selectedSkillCategory === cat ? colors.primary : colors.card,
                         color: selectedSkillCategory === cat ? colors.buttonText : colors.textMuted,
@@ -2325,36 +2620,37 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className={`grid ${isMobile ? 'grid-cols-1' : isTablet ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'} gap-3 sm:gap-4`}>
               {skills
                 .filter((s) => selectedSkillCategory === 'All' || (s.category || 'General') === selectedSkillCategory)
                 .map((skill, i) => (
                   <div
                     key={i}
-                    className="p-5 rounded-2xl border backdrop-blur-xl transition-all duration-300 ease-out transform hover:-translate-y-1 hover:shadow-xl group relative overflow-hidden flex flex-col justify-between"
+                    className="px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl border backdrop-blur-xl transition-all duration-300 ease-out transform hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-between gap-3"
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className="w-2.5 h-2.5 rounded-full transition-transform duration-300 group-hover:scale-125 shrink-0"
-                          style={{ backgroundColor: colors.primary, boxShadow: `0 0 10px ${colors.glow}` }}
-                        />
-                        <span className="font-semibold text-sm tracking-tight truncate">{skill.name}</span>
-                      </div>
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className="text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider transition-colors duration-300 shrink-0"
-                        style={{ backgroundColor: colors.surface, color: colors.textMuted }}
+                        className="w-2.5 h-2.5 rounded-full transition-transform duration-300 group-hover:scale-125 shrink-0 block"
+                        style={{
+                          backgroundColor: portfolio.theme === 'skeomorphism' ? '#ffd700' : colors.primary,
+                          boxShadow: portfolio.theme === 'skeomorphism' ? '0 0 10px #ffd700' : `0 0 10px ${colors.glow}`,
+                        }}
+                      />
+                      <span className="font-semibold text-sm tracking-tight truncate">{skill.name}</span>
+                    </div>
+                    {skill.category && (
+                      <span
+                        className="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider transition-colors duration-300 shrink-0 border shadow-xs"
+                        style={{
+                          backgroundColor: colors.surface,
+                          borderColor: colors.border,
+                          color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.text,
+                        }}
                       >
                         {skill.category}
                       </span>
-                    </div>
-
-                    {/* Ambient bottom glow line that smoothly expands on hover */}
-                    <div
-                      className="h-0.5 w-0 group-hover:w-full transition-all duration-500 rounded-full mt-4 opacity-80"
-                      style={{ background: `linear-gradient(90deg, ${colors.primary}, ${colors.secondary})` }}
-                    />
+                    )}
                   </div>
                 ))}
             </div>
@@ -2364,34 +2660,34 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* WORK EXPERIENCE */}
         {isSectionVisible('experience') && (
           <section id="experience" style={{ order: getSectionOrder('experience') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                   Track Record
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Work Experience
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('experience')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.primary }}
+                    title="Edit Experience in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Experience</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('experience')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
-                  title="Edit Experience in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Experience</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Work Experience
+              </h2>
             </div>
 
-            <div className="relative border-l-2 pl-6 md:pl-10 space-y-12" style={{ borderColor: colors.border }}>
+            <div className={`relative border-l-2 ${isMobile ? 'pl-4 sm:pl-6 space-y-8 ml-2' : 'pl-6 md:pl-10 space-y-12'}`} style={{ borderColor: colors.border }}>
               {experiences.map((exp) => (
                 <div key={exp.id} className="relative group">
                   {/* Timeline dot */}
                   <div
-                    className="absolute -left-[31px] md:-left-[47px] top-1.5 w-4 h-4 rounded-full border-2 transition transform group-hover:scale-125"
+                    className={`absolute ${isMobile ? '-left-[23px] sm:-left-[31px]' : '-left-[31px] md:-left-[47px]'} top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 transition transform group-hover:scale-125`}
                     style={{
                       backgroundColor: colors.background,
                       borderColor: colors.primary,
@@ -2400,32 +2696,36 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   />
 
                   <div
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-4"
+                    className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-2.5' : isMobile ? 'p-4 sm:p-5 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-3 sm:space-y-4`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <h3 className="text-xl font-bold" style={{ fontFamily: fonts.headingFont }}>
+                        <h3 className="text-lg sm:text-xl font-bold" style={{ fontFamily: fonts.headingFont }}>
                           {exp.role}
                         </h3>
-                        <div className="text-sm font-medium" style={{ color: colors.primary }}>
+                        <div className="text-xs sm:text-sm font-medium" style={{ color: colors.primary }}>
                           {exp.company} {exp.location && `• ${exp.location}`}
                         </div>
                       </div>
                       <span
-                        className="px-3 py-1 rounded-full text-xs font-semibold border"
-                        style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.textMuted }}
+                        className="px-3 py-1 rounded-full text-xs font-semibold border shrink-0 self-start sm:self-auto shadow-xs"
+                        style={{
+                          backgroundColor: colors.surface,
+                          borderColor: colors.border,
+                          color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.text,
+                        }}
                       >
                         {exp.startDate} - {exp.endDate}
                       </span>
                     </div>
 
-                    <p className="text-sm leading-relaxed" style={{ color: colors.textMuted }}>
+                    <p className="text-xs sm:text-sm leading-relaxed" style={{ color: colors.textMuted }}>
                       {exp.description}
                     </p>
 
                     {exp.highlights && exp.highlights.length > 0 && (
-                      <ul className="space-y-2 text-xs md:text-sm pl-4 list-disc" style={{ color: colors.text }}>
+                      <ul className="space-y-1.5 text-xs sm:text-sm pl-4 list-disc" style={{ color: colors.text }}>
                         {exp.highlights.map((h, hIdx) => (
                           <li key={hIdx} className="leading-relaxed">{h}</li>
                         ))}
@@ -2433,12 +2733,16 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                     )}
 
                     {exp.technologies && exp.technologies.length > 0 && (
-                      <div className="flex flex-wrap gap-2 pt-2">
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
                         {exp.technologies.map((t, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium border"
-                            style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.textMuted }}
+                            className="px-2.5 py-1 rounded-lg text-xs font-semibold border shadow-xs"
+                            style={{
+                              backgroundColor: colors.surface,
+                              borderColor: colors.border,
+                              color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.text,
+                            }}
                           >
                             {t}
                           </span>
@@ -2455,37 +2759,37 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* FEATURED PROJECTS */}
         {isSectionVisible('projects') && (
           <section id="projects" style={{ order: getSectionOrder('projects') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                   Case Studies
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Featured Projects
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('projects')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.primary }}
+                    title="Edit Projects in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Projects</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('projects')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
-                  title="Edit Projects in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Projects</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Featured Projects
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className={`grid ${isMobile ? 'grid-cols-1 gap-6' : 'grid-cols-1 md:grid-cols-2 gap-8'}`}>
               {projects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="rounded-3xl border overflow-hidden backdrop-blur-xl shadow-xl flex flex-col group transition transform hover:-translate-y-2 hover:shadow-2xl"
+                  className={`rounded-3xl border overflow-hidden backdrop-blur-xl shadow-xl flex flex-col group transition transform ${isMobile ? '' : 'hover:-translate-y-2'} hover:shadow-2xl`}
                   style={{ backgroundColor: colors.card, borderColor: colors.border }}
                 >
                   {/* Cover Image & Upload Trigger */}
-                  <div className="relative h-60 overflow-hidden bg-slate-900 group">
+                  <div className={`relative ${isMobile ? 'h-48' : 'h-60'} overflow-hidden bg-slate-900 group`}>
                     <img
                       src={proj.imageUrl || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800'}
                       alt={proj.title}
@@ -2560,29 +2864,74 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-6 md:p-8 flex-1 flex flex-col justify-between space-y-5">
+                  <div className={`${isNarrowContainer ? 'p-3.5 space-y-3' : isMobile ? 'p-5 space-y-4' : 'p-6 md:p-8 space-y-5'} flex-1 flex flex-col justify-between`}>
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-xl md:text-2xl font-bold tracking-tight" style={{ fontFamily: fonts.headingFont }}>
-                          {proj.title}
-                        </h3>
+                        <div className="space-y-1">
+                          <h3 className="text-xl md:text-2xl font-bold tracking-tight" style={{ fontFamily: fonts.headingFont }}>
+                            {proj.title}
+                          </h3>
+                          {proj.subtitle && (
+                            <p className="text-sm font-semibold tracking-wide" style={{ color: colors.primary }}>
+                              {proj.subtitle}
+                            </p>
+                          )}
+                        </div>
                       </div>
 
                       {/* Description / Bullet Points */}
-                      <div className="space-y-1.5 text-sm leading-relaxed" style={{ color: colors.textMuted }}>
-                        {proj.description && proj.description.includes('\n') ? (
-                          proj.description.split('\n').map((line, lIdx) =>
-                            line.trim() ? (
-                              <div key={lIdx} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: colors.primary }} />
-                                <span>{line.replace(/^[•\-*]\s*/, '')}</span>
+                      {proj.description && (
+                        <div className="space-y-2 text-sm leading-relaxed" style={{ color: colors.textMuted }}>
+                          {(() => {
+                            const raw = proj.description || '';
+                            const bullets: string[] = [];
+                            const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
+                            for (const line of lines) {
+                              if (/(?:^|\s)[•·\u2022\u25cf\u25cb\u25aa\u25ab]\s+/.test(line)) {
+                                const sub = line.split(/(?:^|\s+)[•·\u2022\u25cf\u25cb\u25aa\u25ab]\s+/).map((s) => s.trim()).filter(Boolean);
+                                bullets.push(...sub);
+                              } else {
+                                const cleaned = line.replace(/^(?:[•\-*·\u2022\u25cf\u25cb\u25aa\u25ab\u2192>]|\d+[\.\)])\s*/, '').trim();
+                                if (cleaned) bullets.push(cleaned);
+                              }
+                            }
+                            if (bullets.length === 1 && bullets[0].length > 70 && bullets[0].includes('. ')) {
+                              const sentences = bullets[0].split(/(?<=[.!?])\s+(?=[A-Z])/).map((s) => s.trim()).filter(Boolean);
+                              if (sentences.length > 1) {
+                                bullets.length = 0;
+                                bullets.push(...sentences);
+                              }
+                            }
+                            const items = bullets.length > 0 ? bullets : [raw];
+                            const bulletDotColor = (() => {
+                              if (portfolio.theme === 'skeomorphism') return '#ffd700';
+                              if (portfolio.theme === 'neomorphism') return '#df8c66';
+                              if (portfolio.theme === 'developer') return '#10b981';
+                              if (portfolio.theme === 'pure-clay') return '#2563eb';
+                              if (portfolio.theme === 'midnight-glass' || portfolio.theme === 'liquid-glass' || portfolio.theme === 'spatial-ui') return '#38bdf8';
+                              if (portfolio.theme === 'obsidian-crystal') return '#a855f7';
+                              if (portfolio.theme === 'royal-violet') return '#c084fc';
+                              if (colors.card && (colors.card === colors.primary || colors.primary === '#1b3b2b' || colors.primary === '#000000')) {
+                                return colors.accent || '#ffd700';
+                              }
+                              return colors.primary || '#3b82f6';
+                            })();
+
+                            return items.map((bullet, bIdx) => (
+                              <div key={bIdx} className="flex items-start gap-2.5">
+                                <span
+                                  className="project-bullet-dot w-2 h-2 rounded-full mt-2 shrink-0"
+                                  style={{
+                                    backgroundColor: bulletDotColor,
+                                    boxShadow: `0 0 6px ${bulletDotColor}aa`,
+                                  }}
+                                />
+                                <span className="leading-relaxed">{bullet.replace(/^[•\-*·\u2022]\s*/, '')}</span>
                               </div>
-                            ) : null
-                          )
-                        ) : (
-                          <p>{proj.description}</p>
-                        )}
-                      </div>
+                            ));
+                          })()}
+                        </div>
+                      )}
 
                       {/* Key Impact Metrics */}
                       {proj.metrics && (
@@ -2601,8 +2950,12 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                           {proj.technologies.map((t, idx) => (
                             <span
                               key={idx}
-                              className="px-2.5 py-1 rounded-lg text-xs font-medium border"
-                              style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.textMuted }}
+                              className="px-2.5 py-1 rounded-lg text-xs font-semibold border shadow-xs"
+                              style={{
+                                backgroundColor: colors.surface,
+                                borderColor: colors.border,
+                                color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.text,
+                              }}
                             >
                               {t}
                             </span>
@@ -2665,60 +3018,60 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* CODING PROFILES (GitHub & LeetCode) */}
         {isSectionVisible('codingStats') && (
           <section id="codingStats" style={{ order: getSectionOrder('codingStats') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                   Metrics & Open Source
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Coding Profiles & Activity
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('codingStats')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.primary }}
+                    title="Edit Profiles in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Profiles</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('codingStats')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
-                  title="Edit Profiles in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Profiles</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Coding Profiles & Activity
+              </h2>
             </div>
 
             {(codingStats?.github || codingStats?.leetcode || codingStats?.codeforces || (codingStats?.customProfiles && codingStats.customProfiles.length > 0)) ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className={`grid ${isMobile ? 'grid-cols-1 gap-4' : 'grid-cols-1 md:grid-cols-2 gap-6'}`}>
                 {codingStats.github && (
                   <div
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-4"
+                    className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-3.5' : isMobile ? 'p-5 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-4`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <Github className="w-6 h-6" style={{ color: colors.primary }} />
+                        <Github className="w-6 h-6 shrink-0" style={{ color: colors.primary }} />
                         <div>
                           <h4 className="font-bold text-lg">GitHub Statistics</h4>
                           <p className="text-xs" style={{ color: colors.textMuted }}>@{codingStats.github.username}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
                         Active
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3 pt-2 text-center">
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                        <div className="text-xl font-bold">{codingStats.github.totalRepos}</div>
-                        <div className="text-[11px]" style={{ color: colors.textMuted }}>Repositories</div>
+                    <div className={`grid grid-cols-3 ${isNarrowContainer ? 'gap-1.5' : 'gap-2 sm:gap-3'} pt-2 text-center`}>
+                      <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-3'} rounded-xl bg-white/5 border border-white/5 min-w-0 overflow-hidden`}>
+                        <div className={`${isNarrowContainer ? 'text-base' : 'text-xl'} font-bold`}>{codingStats.github.totalRepos}</div>
+                        <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[11px]'} truncate`} style={{ color: colors.textMuted }}>{isNarrowContainer ? 'Repos' : 'Repositories'}</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                        <div className="text-xl font-bold">{codingStats.github.totalStars}</div>
-                        <div className="text-[11px]" style={{ color: colors.textMuted }}>Stars Earned</div>
+                      <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-3'} rounded-xl bg-white/5 border border-white/5 min-w-0 overflow-hidden`}>
+                        <div className={`${isNarrowContainer ? 'text-base' : 'text-xl'} font-bold`}>{codingStats.github.totalStars}</div>
+                        <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[11px]'} truncate`} style={{ color: colors.textMuted }}>{isNarrowContainer ? 'Stars' : 'Stars Earned'}</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                        <div className="text-xl font-bold">{codingStats.github.contributions}</div>
-                        <div className="text-[11px]" style={{ color: colors.textMuted }}>Contributions</div>
+                      <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-3'} rounded-xl bg-white/5 border border-white/5 min-w-0 overflow-hidden`}>
+                        <div className={`${isNarrowContainer ? 'text-base' : 'text-xl'} font-bold`}>{codingStats.github.contributions}</div>
+                        <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[11px]'} truncate`} style={{ color: colors.textMuted }}>{isNarrowContainer ? 'Contribs' : 'Contributions'}</div>
                       </div>
                     </div>
                   </div>
@@ -2726,34 +3079,34 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
                 {codingStats.leetcode && (
                   <div
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-4"
+                    className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-3.5' : isMobile ? 'p-5 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-4`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <Code2 className="w-6 h-6" style={{ color: colors.secondary }} />
+                        <Code2 className="w-6 h-6 shrink-0" style={{ color: colors.secondary }} />
                         <div>
                           <h4 className="font-bold text-lg">LeetCode Performance</h4>
                           <p className="text-xs" style={{ color: colors.textMuted }}>@{codingStats.leetcode.username}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400 shrink-0">
                         Rank #{codingStats.leetcode.ranking.toLocaleString()}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3 pt-2 text-center">
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                        <div className="text-xl font-bold text-emerald-400">{codingStats.leetcode.easySolved}</div>
-                        <div className="text-[11px]" style={{ color: colors.textMuted }}>Easy Solved</div>
+                    <div className={`grid grid-cols-3 ${isNarrowContainer ? 'gap-1.5' : 'gap-2 sm:gap-3'} pt-2 text-center`}>
+                      <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-3'} rounded-xl bg-white/5 border border-white/5 min-w-0 overflow-hidden`}>
+                        <div className={`${isNarrowContainer ? 'text-base' : 'text-xl'} font-bold text-emerald-400`}>{codingStats.leetcode.easySolved}</div>
+                        <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[11px]'} truncate`} style={{ color: colors.textMuted }}>Easy</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                        <div className="text-xl font-bold text-amber-400">{codingStats.leetcode.mediumSolved}</div>
-                        <div className="text-[11px]" style={{ color: colors.textMuted }}>Medium Solved</div>
+                      <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-3'} rounded-xl bg-white/5 border border-white/5 min-w-0 overflow-hidden`}>
+                        <div className={`${isNarrowContainer ? 'text-base' : 'text-xl'} font-bold text-amber-400`}>{codingStats.leetcode.mediumSolved}</div>
+                        <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[11px]'} truncate`} style={{ color: colors.textMuted }}>Medium</div>
                       </div>
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                        <div className="text-xl font-bold text-rose-400">{codingStats.leetcode.hardSolved}</div>
-                        <div className="text-[11px]" style={{ color: colors.textMuted }}>Hard Solved</div>
+                      <div className={`${isNarrowContainer ? 'p-1.5 py-2' : 'p-3'} rounded-xl bg-white/5 border border-white/5 min-w-0 overflow-hidden`}>
+                        <div className={`${isNarrowContainer ? 'text-base' : 'text-xl'} font-bold text-rose-400`}>{codingStats.leetcode.hardSolved}</div>
+                        <div className={`${isNarrowContainer ? 'text-[9px]' : 'text-[11px]'} truncate`} style={{ color: colors.textMuted }}>Hard</div>
                       </div>
                     </div>
                   </div>
@@ -2761,7 +3114,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
                 {codingStats.codeforces && (
                   <div
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-4"
+                    className={`${isMobile ? 'p-5 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-4`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
                     <div className="flex items-center justify-between">
@@ -2793,7 +3146,7 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
                 {codingStats.customProfiles?.map((cp) => (
                   <div
                     key={cp.id}
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-4"
+                    className={`${isMobile ? 'p-5 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-4`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
                     <div className="flex items-center justify-between">
@@ -2857,43 +3210,47 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* EDUCATION */}
         {isSectionVisible('education') && (
           <section id="education" style={{ order: getSectionOrder('education') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                   Academics
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Education
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('education')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.primary }}
+                    title="Edit Education in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Education</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('education')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
-                  title="Edit Education in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Education</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Education
+              </h2>
             </div>
 
             {educations.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className={`grid ${isMobile ? 'grid-cols-1 gap-4' : 'grid-cols-1 md:grid-cols-2 gap-6'}`}>
                 {educations.map((edu) => (
                   <div
                     key={edu.id}
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-3"
+                    className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-2.5' : isMobile ? 'p-4 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-3`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
-                    <div className="flex justify-between items-start gap-2">
-                      <h4 className="font-bold text-lg" style={{ fontFamily: fonts.headingFont }}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <h4 className="font-bold text-base sm:text-lg" style={{ fontFamily: fonts.headingFont }}>
                         {edu.degree}{edu.field ? ` in ${edu.field}` : ''}
                       </h4>
                       <span
-                        className="px-2.5 py-1 rounded-full text-xs font-medium border shrink-0"
-                        style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.textMuted }}
+                        className="px-2.5 py-1 rounded-full text-xs font-semibold border shrink-0 self-start sm:self-auto shadow-xs"
+                        style={{
+                          backgroundColor: colors.surface,
+                          borderColor: colors.border,
+                          color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.text,
+                        }}
                       >
                         {edu.startDate} - {edu.endDate}
                       </span>
@@ -2944,39 +3301,42 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* CERTIFICATIONS */}
         {isSectionVisible('certifications') && (
           <section id="certifications" style={{ order: getSectionOrder('certifications') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.secondary }}>
                   Credentials
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Certifications & Licensures
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('certifications')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.secondary }}
+                    title="Edit Certifications in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Certifications</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('certifications')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.secondary }}
-                  title="Edit Certifications in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Certifications</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Certifications & Licensures
+              </h2>
             </div>
 
             {certifications.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className={`grid ${isMobile ? 'grid-cols-1 gap-4' : 'grid-cols-1 md:grid-cols-2 gap-6'}`}>
                 {certifications.map((cert) => (
                   <div
                     key={cert.id}
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-3 flex justify-between items-center gap-4"
+                    className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-2' : isMobile ? 'p-4 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-3 flex justify-between items-center gap-3 sm:gap-4`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
-                    <div className="space-y-1">
-                      <h4 className="font-bold text-lg" style={{ fontFamily: fonts.headingFont }}>{cert.name}</h4>
-                      <p className="text-sm" style={{ color: colors.textMuted }}>{cert.issuer} • {cert.issueDate}</p>
+                    <div className="space-y-1 min-w-0">
+                      <h4 className="font-bold text-base sm:text-lg truncate" style={{ fontFamily: fonts.headingFont }}>{cert.name}</h4>
+                      <p className="text-xs sm:text-sm truncate" style={{ color: colors.textMuted }}>{cert.issuer} • {cert.issueDate}</p>
+                      {cert.description && (
+                        <p className="text-xs line-clamp-2 leading-relaxed mt-1" style={{ color: colors.text }}>{cert.description}</p>
+                      )}
                     </div>
                     {cert.credentialUrl && (
                       <a
@@ -3028,34 +3388,34 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* ACHIEVEMENTS & HONORS */}
         {isSectionVisible('achievements') && (
           <section id="achievements" style={{ order: getSectionOrder('achievements') }} className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.accent }}>
                   Honors & Recognition
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Key Achievements & Awards
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('achievements')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.accent }}
+                    title="Edit Achievements in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Achievements</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('achievements')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.accent }}
-                  title="Edit Achievements in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Achievements</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Key Achievements & Awards
+              </h2>
             </div>
 
             {achievements.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className={`grid ${isMobile ? 'grid-cols-1 gap-4' : isTablet ? 'grid-cols-2 gap-4' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'}`}>
                 {achievements.map((ach) => (
                   <div
                     key={ach.id}
-                    className="p-6 md:p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-4 transition transform hover:-translate-y-1.5 hover:shadow-2xl group flex flex-col justify-between"
+                    className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-3' : isMobile ? 'p-4 sm:p-5 rounded-2xl' : 'p-6 md:p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-4 transition transform ${isMobile ? '' : 'hover:-translate-y-1.5'} hover:shadow-2xl group flex flex-col justify-between`}
                     style={{ backgroundColor: colors.card, borderColor: colors.border }}
                   >
                     <div className="space-y-3">
@@ -3138,31 +3498,31 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         {/* CONTACT SECTION */}
         {isSectionVisible('contact') && (
           <section id="contact" style={{ order: getSectionOrder('contact') }} className="space-y-8 pb-12">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: colors.primary }}>
                   Communication
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold" style={{ fontFamily: fonts.headingFont }}>
-                  Let's Build Something Exceptional
-                </h2>
+                {isEditable && (
+                  <button
+                    onClick={() => handleQuickEdit('contact')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer shrink-0"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border, color: portfolio.theme === 'skeomorphism' ? '#ffffff' : colors.primary }}
+                    title="Edit Contact & Socials in Content Editor"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Edit Contact</span>
+                  </button>
+                )}
               </div>
-              {isEditable && (
-                <button
-                  onClick={() => handleQuickEdit('contact')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs border transition hover:opacity-80 cursor-pointer"
-                  style={{ backgroundColor: colors.surface, borderColor: colors.border, color: colors.primary }}
-                  title="Edit Contact & Socials in Content Editor"
-                >
-                  <Pencil className="w-3 h-3" />
-                  <span>Edit Contact</span>
-                </button>
-              )}
+              <h2 className={`${isMobile ? 'text-2xl sm:text-3xl' : 'text-3xl md:text-4xl'} font-extrabold`} style={{ fontFamily: fonts.headingFont }}>
+                Let's Build Something Exceptional
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div className={`grid ${isMobile ? 'grid-cols-1 gap-6' : 'grid-cols-1 md:grid-cols-12 gap-8'}`}>
               <div
-                className="md:col-span-5 p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-6"
+                className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-4' : isMobile ? 'p-5 rounded-2xl' : 'md:col-span-5 p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-6`}
                 style={{ backgroundColor: colors.card, borderColor: colors.border }}
               >
                 <h3 className="text-2xl font-bold" style={{ fontFamily: fonts.headingFont }}>
@@ -3174,30 +3534,59 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
 
                 <div className="space-y-4 text-sm font-medium">
                   <div className="flex items-center gap-3">
-                    <Mail className="w-5 h-5" style={{ color: colors.primary }} />
-                    <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a>
+                    <Mail className="w-5 h-5 shrink-0" style={{ color: colors.primary }} />
+                    <a href={`mailto:${contactEmail}`} className="hover:underline break-all sm:break-normal">{contactEmail}</a>
                   </div>
                   {contactPhone && (
                     <div className="flex items-center gap-3">
-                      <Phone className="w-5 h-5" style={{ color: colors.primary }} />
+                      <Phone className="w-5 h-5 shrink-0" style={{ color: colors.primary }} />
                       <span>{contactPhone}</span>
                     </div>
                   )}
                   {location && (
                     <div className="flex items-center gap-3">
-                      <MapPin className="w-5 h-5" style={{ color: colors.primary }} />
+                      <MapPin className="w-5 h-5 shrink-0" style={{ color: colors.primary }} />
                       <span>{location}</span>
+                    </div>
+                  )}
+                  {resumePdfUrl && (
+                    <div className="flex items-center gap-3">
+                      <FileText className="w-5 h-5 shrink-0" style={{ color: colors.primary }} />
+                      <a
+                        href={formatExternalUrl(resumePdfUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline font-semibold flex items-center gap-1.5 transition-colors"
+                        style={{ color: colors.primary }}
+                        title="Download / View Resume PDF"
+                      >
+                        <span>Resume (PDF)</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
                     </div>
                   )}
                 </div>
 
                 {/* Direct Social Profiles */}
-                {(socials.linkedin || socials.twitter || socials.instagram || socials.youtube || socials.discord || socials.portfolio) && (
+                {(resumePdfUrl || socials.linkedin || socials.twitter || socials.instagram || socials.youtube || socials.discord || socials.portfolio) && (
                   <div className="pt-5 border-t space-y-3" style={{ borderColor: colors.border }}>
                     <span className="text-[11px] font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.primary }}>
                       Social Profiles & Channels
                     </span>
                     <div className="flex flex-wrap gap-2">
+                      {resumePdfUrl && (
+                        <a
+                          href={formatExternalUrl(resumePdfUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-xl text-xs font-bold border backdrop-blur-md flex items-center gap-1.5 transition hover:opacity-90 cursor-pointer shadow-xs"
+                          style={{ backgroundColor: colors.primary, borderColor: colors.primary, color: colors.buttonText || '#ffffff' }}
+                          title="Download Resume PDF"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Resume PDF</span>
+                        </a>
+                      )}
                       {socials.linkedin && (
                         <a
                           href={formatExternalUrl(socials.linkedin)}
@@ -3276,14 +3665,14 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
               </div>
 
               <form
-                className="md:col-span-7 p-8 rounded-3xl border backdrop-blur-xl shadow-lg space-y-5"
+                className={`${isNarrowContainer ? 'p-3.5 rounded-xl space-y-4' : isMobile ? 'p-5 rounded-2xl' : 'md:col-span-7 p-8 rounded-3xl'} border backdrop-blur-xl shadow-lg space-y-5`}
                 style={{ backgroundColor: colors.card, borderColor: colors.border }}
                 onSubmit={(e) => {
                   e.preventDefault();
                   alert('Thank you! Your message has been recorded.');
                 }}
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className={`grid ${isMobile ? 'grid-cols-1 gap-3' : 'grid-cols-1 sm:grid-cols-2 gap-4'}`}>
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold">Your Name</label>
                     <input
@@ -3340,11 +3729,18 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
         className="portfolio-footer relative z-10 border-t py-8 transition-colors"
         style={{ backgroundColor: colors.surface, borderColor: colors.border }}
       >
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium" style={{ color: colors.textMuted }}>
+        <div
+          className={`max-w-6xl mx-auto px-6 flex ${
+            isMobile
+              ? 'flex-col items-center text-center gap-4'
+              : 'flex-col sm:flex-row items-center justify-between gap-4'
+          } text-xs font-medium`}
+          style={{ color: portfolio.theme === 'skeomorphism' ? '#f1f5f9' : colors.textMuted }}
+        >
           <p>© {new Date().getFullYear()} {fullName}. All rights reserved.</p>
           
           {(socials.linkedin || socials.twitter || socials.instagram || socials.youtube || socials.discord || socials.portfolio) && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-4">
               {socials.linkedin && (
                 <a href={formatExternalUrl(socials.linkedin)} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" title="LinkedIn">
                   <Linkedin className="w-4 h-4 text-blue-500" />
@@ -3378,10 +3774,24 @@ export const PortfolioRenderer: React.FC<PortfolioRendererProps> = ({
             </div>
           )}
 
-          <p>
-            Generated with <a href="https://folioverse.ai" target="_blank" rel="noreferrer" className="underline font-bold" style={{ color: colors.primary }}>FolioVerse AI</a>
-          </p>
-          <a href="#hero" className="hover:underline">Back to top ↑</a>
+          <div className="flex items-center justify-center gap-3">
+            <p>
+              Generated with{' '}
+              <a
+                href="https://folioverse.ai"
+                target="_blank"
+                rel="noreferrer"
+                className="underline font-bold"
+                style={{ color: portfolio.theme === 'skeomorphism' ? '#ffd700' : colors.primary }}
+              >
+                FolioVerse AI
+              </a>
+            </p>
+            <span>•</span>
+            <a href="#hero" className="hover:underline font-semibold" style={{ color: portfolio.theme === 'skeomorphism' ? '#ffd700' : colors.text }}>
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </footer>
         </div>

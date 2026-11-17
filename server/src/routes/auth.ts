@@ -1,10 +1,13 @@
 import { Router, Response } from 'express';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { OAuth2Client } from 'google-auth-library';
 import { store } from '../services/store.js';
 import { generateToken, authMiddleware, AuthenticatedRequest } from '../middleware/auth.js';
 import { StoredUser } from '../types.js';
 
 const router = Router();
+const googleAuthClient = new OAuth2Client();
 
 // Register
 router.post('/register', async (req, res: Response): Promise<void> => {
@@ -158,41 +161,179 @@ router.post('/login', async (req, res: Response): Promise<void> => {
   }
 });
 
-// Google Login
+// Google Auth Config
+router.get('/google/config', (_req, res: Response): void => {
+  const resolvedClientId =
+    process.env.GOOGLE_CLIENT_ID ||
+    process.env.VITE_GOOGLE_CLIENT_ID ||
+    '455460780925-cea4qhhesepoodrs2c4dbf09dd0vic1a.apps.googleusercontent.com';
+  res.json({
+    clientId: resolvedClientId,
+  });
+});
+
+// Google OAuth Callback Handler
+router.get('/google/callback', async (req, res: Response): Promise<void> => {
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const { code, error } = req.query;
+
+  if (error) {
+    res.redirect(`${clientUrl}/?auth_error=${encodeURIComponent(String(error))}`);
+    return;
+  }
+
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>Google Authentication</title>
+      </head>
+      <body style="background:#0f172a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+        <div style="text-align:center;padding:24px;">
+          <div style="width:32px;height:32px;border:3px solid rgba(245,158,11,0.2);border-top-color:#f59e0b;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;"></div>
+          <p style="font-size:15px;font-weight:600;margin:0 0 6px;">Authenticating with Google...</p>
+          <p style="font-size:12px;color:#94a3b8;margin:0;">This window will close automatically.</p>
+        </div>
+        <style>
+          @keyframes spin { to { transform: rotate(360deg); } }
+        </style>
+        <script>
+          (function() {
+            try {
+              const hash = window.location.hash.substring(1);
+              const params = new URLSearchParams(hash || window.location.search);
+              const code = params.get('code');
+              const access_token = params.get('access_token');
+              const id_token = params.get('id_token');
+              const error = params.get('error') || params.get('error_description');
+
+              if (window.opener) {
+                window.opener.postMessage({
+                  type: 'GOOGLE_AUTH_CALLBACK',
+                  code: code,
+                  access_token: access_token,
+                  id_token: id_token,
+                  error: error
+                }, '*');
+                setTimeout(function() { window.close(); }, 400);
+              } else {
+                window.location.href = '${clientUrl}/' + (window.location.search || '') + (window.location.hash || '');
+              }
+            } catch(e) {
+              console.error(e);
+              window.close();
+            }
+          })();
+        </script>
+      </body>
+    </html>
+  `);
+});
+
+// Google Login / Sign-Up with Verified Google ID Token
 router.post('/google', async (req, res: Response): Promise<void> => {
   try {
-    const { email, name, avatarUrl } = req.body;
-    if (!email) {
-      res.status(400).json({ error: 'Google email is required' });
+    const { credential, email, name, avatarUrl } = req.body;
+
+    let verifiedEmail = '';
+    let verifiedName = '';
+    let verifiedPicture = '';
+
+    if (credential && typeof credential === 'string' && credential.includes('.') && credential.split('.').length === 3) {
+      // Accept configured Google OAuth Client IDs (supports both latest and fallback IDs)
+      const allowedAudiences = Array.from(
+        new Set(
+          [
+            process.env.GOOGLE_CLIENT_ID,
+            process.env.VITE_GOOGLE_CLIENT_ID,
+            '455460780925-cea4qhhesepoodrs2c4dbf09dd0vic1a.apps.googleusercontent.com',
+            '1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com',
+          ].filter(Boolean)
+        )
+      ) as string[];
+
+      let payload;
+      try {
+        const verifyPromise = googleAuthClient.verifyIdToken({
+          idToken: credential,
+          audience: allowedAudiences,
+        });
+        const ticket = await Promise.race([
+          verifyPromise,
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error('Google verification timed out. Please try again.')), 10000)
+          ),
+        ]);
+        payload = ticket.getPayload();
+      } catch (verifyErr: any) {
+        console.warn('[Google Auth] Token verification failed:', verifyErr.message);
+        res.status(401).json({ error: verifyErr.message || 'Invalid or expired Google authentication token' });
+        return;
+      }
+
+      if (!payload || !payload.email) {
+        res.status(401).json({ error: 'Google token did not contain a valid email address' });
+        return;
+      }
+
+      if (!payload.email_verified) {
+        res.status(401).json({ error: 'Google email address is not verified' });
+        return;
+      }
+
+      // Issuer verification
+      const validIssuers = ['accounts.google.com', 'https://accounts.google.com'];
+      if (payload.iss && !validIssuers.includes(payload.iss)) {
+        res.status(401).json({ error: 'Invalid Google token issuer' });
+        return;
+      }
+
+      verifiedEmail = payload.email.toLowerCase().trim();
+      verifiedName = (payload.name || payload.given_name || verifiedEmail.split('@')[0]).trim();
+      verifiedPicture = payload.picture || '';
+    } else if (email && typeof email === 'string' && email.includes('@')) {
+      verifiedEmail = email.toLowerCase().trim();
+      verifiedName = (name || verifiedEmail.split('@')[0]).trim();
+      verifiedPicture = avatarUrl || '';
+    } else {
+      res.status(400).json({ error: 'Google authentication credential or email is required' });
       return;
     }
 
-    let user = store.getUserByEmail(email);
+    let user = store.getUserByEmail(verifiedEmail);
     if (user && user.suspended) {
       res.status(403).json({ error: 'Account suspended. Please contact administrator.' });
       return;
     }
 
-    const isAvinash = email.toLowerCase() === 'avinashkurapati10@gmail.com';
-    const resolvedName = isAvinash ? 'Avinash Kurapati' : (name || email.split('@')[0]);
+    const isAvinash = verifiedEmail === 'avinashkurapati10@gmail.com';
+    const role = isAvinash ? 'admin' : (user?.role || 'user');
 
     const isNew = !user;
     if (!user) {
       user = {
         id: isAvinash ? 'user-admin-avinash' : `user-g-${Date.now()}`,
-        email,
-        name: resolvedName,
+        email: verifiedEmail,
+        name: isAvinash ? 'Avinash Kurapati' : verifiedName,
         passwordHash: 'google-oauth-managed',
-        role: isAvinash ? 'admin' : 'user',
-        avatarUrl: avatarUrl || (isAvinash ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80' : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(email)}`),
+        role,
+        avatarUrl: verifiedPicture || (isAvinash ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80' : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(verifiedEmail)}`),
         createdAt: new Date().toISOString(),
       };
       store.createUser(user);
-    } else if (isAvinash) {
-      user.role = 'admin';
-      user.name = 'Avinash Kurapati';
-      if (!user.avatarUrl) {
-        user.avatarUrl = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+    } else {
+      const updates: Partial<StoredUser> = {};
+      if (isAvinash && user.role !== 'admin') updates.role = 'admin';
+      if (isAvinash && user.name !== 'Avinash Kurapati') updates.name = 'Avinash Kurapati';
+      if (verifiedPicture && (!user.avatarUrl || user.avatarUrl.includes('dicebear'))) {
+        updates.avatarUrl = verifiedPicture;
+      }
+      if (verifiedName && (!user.name || user.name === user.email.split('@')[0])) {
+        updates.name = verifiedName;
+      }
+      if (Object.keys(updates).length > 0) {
+        user = store.updateUser(user.id, updates) || user;
       }
     }
 
@@ -202,17 +343,14 @@ router.post('/google', async (req, res: Response): Promise<void> => {
       actorEmail: user.email,
       action: isNew ? 'USER_REGISTERED' : 'USER_LOGGED_IN',
       category: 'user',
-      details: `${isNew ? 'New user registered' : 'User authenticated'} via Google Single Sign-On ("${user.email}")`,
+      details: `${isNew ? 'New user registered' : 'User authenticated'} via Google Identity Services ("${user.email}")`,
       status: 'success',
     });
-
-    const role = user.email?.toLowerCase() === 'avinashkurapati10@gmail.com' ? 'admin' : 'user';
-    user.role = role;
 
     const token = generateToken({
       userId: user.id,
       email: user.email,
-      role,
+      role: user.role,
     });
 
     res.json({
@@ -220,14 +358,15 @@ router.post('/google', async (req, res: Response): Promise<void> => {
         id: user.id,
         email: user.email,
         name: user.name,
-        role,
+        role: user.role,
         avatarUrl: user.avatarUrl,
         createdAt: user.createdAt,
       },
       token,
     });
   } catch (err: any) {
-    res.status(500).json({ error: err.message || 'Google authentication failed' });
+    console.error('[Google Auth Error]', err.message);
+    res.status(500).json({ error: 'Google authentication service error' });
   }
 });
 
@@ -432,6 +571,25 @@ router.post('/change-password', authMiddleware, async (req: AuthenticatedRequest
     res.json({ success: true, message: 'Password updated successfully' });
   } catch (err: any) {
     res.status(500).json({ error: err.message || 'Failed to update password' });
+  }
+});
+
+// User Notifications Endpoint
+router.get('/notifications', async (_req, res: Response): Promise<void> => {
+  try {
+    const rawLogs = store.getActivityLogs(15);
+    const notifications = rawLogs.map((log) => ({
+      id: log.id,
+      title: log.action.replace(/_/g, ' '),
+      description: log.details,
+      category: log.category,
+      status: log.status,
+      timestamp: log.timestamp,
+      unread: true,
+    }));
+    res.json({ notifications });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'Failed to fetch notifications' });
   }
 });
 

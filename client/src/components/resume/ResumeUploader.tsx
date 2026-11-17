@@ -13,15 +13,15 @@ import { useAuthStore } from '../../store/authStore';
 import { api } from '../../services/api';
 
 const SAMPLE_RESUME_TEXT = `AVINASH KURAPATI
-Bengaluru, Karnataka, India • avinash@folioverse.in • +91 98765 43210
-GitHub: github.com/avinash-kurapati • LinkedIn: linkedin.com/in/avinash-kurapati
+Bengaluru, India • avinash@gmail.com • +91 98xxxxxxx
+• GitHub: github.com/your_account • LinkedIn: linkedin.com/in/your_id
 
 SUMMARY
 Accomplished Senior AI / ML Engineer with 4+ years designing high-throughput multimodal neural architectures, WebGL 3D interactive graphics, and generative AI microservices.
 
 EDUCATION
 Indian Institute of Technology (IIT)
-Bachelor of Technology in Computer Science (2017 - 2021)
+Bachelor of Technology in Computer Science (2023 - 2027)
 CGPA: 9.4/10
 
 TECHNICAL SKILLS
@@ -35,15 +35,15 @@ NeuroRender 3D: Real-Time Neural Radiance Field Browser Renderer
 - Built a WebGL NeRF synthesis engine delivering photorealistic 3D asset generation at 60 FPS.
 - Implemented streaming spatial radiance fields over WebSockets with <80ms latency.
 - Tech: Python, PyTorch, WebGL, Three.js, WebAssembly
-- GitHub: https://github.com/avinash-kurapati/neurorender-3d
+- GitHub: https://github.com/Your_Repo
 
 VisionPulse Edge: Ultra-Low Latency Video Analytics Framework
 - Engineered real-time perception pipeline with multi-object tracking at 120 FPS.
 - Tech: PyTorch, TensorRT, CUDA, C++, FastAPI
-- GitHub: https://github.com/avinash-kurapati/visionpulse
+- GitHub: https://github.com/Your_Repo
 
 EXPERIENCE
-Senior AI / ML Engineer | NeuralFlow Labs (2023 - Present)
+Senior AI / ML Engineer | NeuralFlow Labs (2026 - Present)
 - Architected real-time multimodal inference pipelines serving 2M+ daily requests with <80ms P99 latency.
 - Engineered distributed GPU training clusters for custom LLM fine-tuning on PyTorch and Triton.
 - Pioneered WebGL-accelerated 3D neural visualization engines.
@@ -82,7 +82,7 @@ export const ResumeUploader: React.FC<{
       const result = await api.uploadResume(file);
       setPortfolio(result.portfolio);
       setHasUploadedResume(true);
-      setActiveEditorTab('themes');
+      setActiveEditorTab('sections');
       setActiveSectionId(null);
       setProviderUsed(result.providerUsed);
       setProgressStatus('3D Portfolio generated successfully!');
@@ -112,7 +112,7 @@ export const ResumeUploader: React.FC<{
       const result = await api.parseText(SAMPLE_RESUME_TEXT);
       setPortfolio(result.portfolio);
       setHasUploadedResume(true);
-      setActiveEditorTab('themes');
+      setActiveEditorTab('sections');
       setActiveSectionId(null);
       setProviderUsed(result.providerUsed);
       setProgressStatus('3D Portfolio generated successfully!');
@@ -179,7 +179,7 @@ export const ResumeUploader: React.FC<{
 
       {/* Header section matching Reference Image exactly */}
       <div className="text-center space-y-2.5 flex flex-col items-center">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight max-w-2xl">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight max-w-2xl">
           Turn Your Resume Into a 3D Portfolio
         </h2>
 
@@ -199,7 +199,7 @@ export const ResumeUploader: React.FC<{
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`relative rounded-3xl p-10 md:p-14 text-center transition-all duration-300 bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] ${
+        className={`relative rounded-3xl p-6 sm:p-10 md:p-14 text-center transition-all duration-300 bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] ${
           isDragging
             ? 'scale-[0.99] ring-2 ring-amber-400/50'
             : 'hover:scale-[1.005]'

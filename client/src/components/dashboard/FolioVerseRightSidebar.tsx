@@ -7,8 +7,6 @@ import {
   Sparkles,
   Globe,
   ChevronRight,
-  Crown,
-  ArrowRight,
 } from 'lucide-react';
 
 import { useAuthStore } from '../../store/authStore';
@@ -238,39 +236,6 @@ export const FolioVerseRightSidebar: React.FC<FolioVerseRightSidebarProps> = ({
               </div>
             </div>
             <ChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-          </button>
-        </div>
-      </div>
-
-      {/* ==================================================================== */}
-      {/* 3. PREMIUM BANNER CARD (Reference Image bottom right)                 */}
-      {/* ==================================================================== */}
-      <div className="relative rounded-3xl overflow-hidden p-4 shadow-[0_16px_36px_-10px_rgba(180,80,20,0.25)] border-[1.5px] border-white/80 dark:border-white/10 text-white space-y-2 group min-h-[140px] flex flex-col justify-end">
-        {/* Mountain Sunset Graphic Background Image */}
-        <img
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop&q=80"
-          alt="Premium Mountain Sunset"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        {/* Warm Golden Sunset Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-amber-950/30" />
-
-        <div className="relative z-10 space-y-1.5">
-          <div className="flex items-center gap-1.5">
-            <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-            <h4 className="font-black text-xs tracking-wide text-white">Premium</h4>
-          </div>
-
-          <p className="text-[10px] text-slate-200 leading-snug font-medium">
-            Unlock all templates, advanced AI features, and get a custom domain.
-          </p>
-
-          <button
-            onClick={onCustomDomain}
-            className="w-full mt-1 py-2 px-3 rounded-full bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fcd34d] text-amber-950 font-bold text-[11px] shadow-sm transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5"
-          >
-            <span>Upgrade Now</span>
-            <ArrowRight className="w-3 h-3 text-amber-900" />
           </button>
         </div>
       </div>

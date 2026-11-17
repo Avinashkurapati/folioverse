@@ -136,11 +136,11 @@ export const TemplatesView: React.FC<TemplatesViewProps> = ({ onOpenEditor, onRe
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 select-none scrollbar-none">
+    <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 select-none scrollbar-none">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             Popular 3D Portfolio Templates
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">

@@ -12,10 +12,38 @@ import {
   ModerationReport,
   SystemSettingsConfig,
 } from '../types.js';
+import { isMongoConnected, getMongoStatus } from '../config/database.js';
+import {
+  UserModel,
+  PortfolioModel,
+  ResumeModel,
+  RevisionModel,
+  AnnouncementModel,
+  ActivityLogModel,
+  ModerationReportModel,
+  SystemSettingsModel,
+  AILogModel,
+} from '../models/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DB_PATH = path.resolve(__dirname, '../../../database/store.json');
+
+function getDbPath(): string {
+  if (process.env.DB_PATH) {
+    return path.resolve(process.env.DB_PATH);
+  }
+  const candidates = [
+    path.resolve(process.cwd(), 'database/store.json'),
+    path.resolve(__dirname, '../../database/store.json'),
+    path.resolve(__dirname, '../../../database/store.json'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return candidates[0];
+}
+
+const DB_PATH = getDbPath();
 
 interface DatabaseSchema {
   users: StoredUser[];
@@ -38,6 +66,17 @@ interface DatabaseSchema {
 
 class ResilientStore {
   private data: DatabaseSchema;
+  public models = {
+    User: UserModel,
+    Portfolio: PortfolioModel,
+    Resume: ResumeModel,
+    Revision: RevisionModel,
+    Announcement: AnnouncementModel,
+    ActivityLog: ActivityLogModel,
+    ModerationReport: ModerationReportModel,
+    SystemSettings: SystemSettingsModel,
+    AILog: AILogModel,
+  };
 
   constructor() {
     this.data = {
@@ -152,6 +191,86 @@ class ResilientStore {
     }
   }
 
+  /**
+   * Sync memory/JSON store with MongoDB on connection.
+   * If MongoDB is empty, seeds it from local data.
+   * If MongoDB already has records, hydrates local store from MongoDB.
+   */
+  public async syncWithMongoDB(): Promise<void> {
+    if (!isMongoConnected()) return;
+
+    try {
+      const userCount = await UserModel.countDocuments();
+
+      if (userCount === 0) {
+        console.log('🌱 [MongoDB] Empty database detected. Seeding initial data from local store...');
+
+        if (this.data.users.length > 0) {
+          await UserModel.insertMany(this.data.users, { ordered: false }).catch(() => {});
+        }
+        if (this.data.portfolios.length > 0) {
+          await PortfolioModel.insertMany(this.data.portfolios, { ordered: false }).catch(() => {});
+        }
+        if (this.data.resumes.length > 0) {
+          await ResumeModel.insertMany(this.data.resumes, { ordered: false }).catch(() => {});
+        }
+        if (this.data.revisions.length > 0) {
+          await RevisionModel.insertMany(this.data.revisions, { ordered: false }).catch(() => {});
+        }
+        if (this.data.announcements.length > 0) {
+          await AnnouncementModel.insertMany(this.data.announcements, { ordered: false }).catch(() => {});
+        }
+        if (this.data.activityLogs.length > 0) {
+          await ActivityLogModel.insertMany(this.data.activityLogs, { ordered: false }).catch(() => {});
+        }
+        if (this.data.moderationReports.length > 0) {
+          await ModerationReportModel.insertMany(this.data.moderationReports, { ordered: false }).catch(() => {});
+        }
+        if (this.data.settings) {
+          await SystemSettingsModel.findOneAndUpdate({}, this.data.settings, { upsert: true });
+        }
+        if (this.data.aiLogs && this.data.aiLogs.length > 0) {
+          await AILogModel.insertMany(this.data.aiLogs, { ordered: false }).catch(() => {});
+        }
+
+        console.log(`✅ [MongoDB] Seeding completed: ${this.data.users.length} users, ${this.data.portfolios.length} portfolios.`);
+      } else {
+        // Hydrate from MongoDB
+        console.log('📥 [MongoDB] Hydrating application store from MongoDB...');
+        const [mongoUsers, mongoPortfolios, mongoResumes, mongoRevisions, mongoAnnouncements, mongoLogs, mongoReports, mongoSettings, mongoAILogs] =
+          await Promise.all([
+            UserModel.find().lean(),
+            PortfolioModel.find().lean(),
+            ResumeModel.find().lean(),
+            RevisionModel.find().lean(),
+            AnnouncementModel.find().lean(),
+            ActivityLogModel.find().sort({ timestamp: -1 }).limit(500).lean(),
+            ModerationReportModel.find().lean(),
+            SystemSettingsModel.findOne().lean(),
+            AILogModel.find().sort({ timestamp: -1 }).limit(200).lean(),
+          ]);
+
+        if (mongoUsers.length > 0) this.data.users = mongoUsers as any;
+        if (mongoPortfolios.length > 0) this.data.portfolios = mongoPortfolios as any;
+        if (mongoResumes.length > 0) this.data.resumes = mongoResumes as any;
+        if (mongoRevisions.length > 0) this.data.revisions = mongoRevisions as any;
+        if (mongoAnnouncements.length > 0) this.data.announcements = mongoAnnouncements as any;
+        if (mongoLogs.length > 0) this.data.activityLogs = mongoLogs as any;
+        if (mongoReports.length > 0) this.data.moderationReports = mongoReports as any;
+        if (mongoSettings) {
+          const { _id, __v, extraSettings, ...rest } = mongoSettings as any;
+          this.data.settings = { ...this.data.settings, ...rest, ...(extraSettings || {}) };
+        }
+        if (mongoAILogs.length > 0) this.data.aiLogs = mongoAILogs as any;
+
+        this.persist();
+        console.log(`✅ [MongoDB] Hydrated store: ${this.data.users.length} users, ${this.data.portfolios.length} portfolios loaded.`);
+      }
+    } catch (err: any) {
+      console.warn('[MongoDB] Sync error:', err.message);
+    }
+  }
+
   // Users
   getUserByEmail(email: string): StoredUser | undefined {
     return this.data.users.find((u) => u.email.toLowerCase() === email.toLowerCase());
@@ -168,6 +287,13 @@ class ResilientStore {
   createUser(user: StoredUser): StoredUser {
     this.data.users.push(user);
     this.persist();
+
+    if (isMongoConnected()) {
+      UserModel.findOneAndUpdate({ id: user.id }, user, { upsert: true, new: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to persist user:', err.message)
+      );
+    }
+
     return user;
   }
 
@@ -176,6 +302,13 @@ class ResilientStore {
     if (idx === -1) return null;
     this.data.users[idx] = { ...this.data.users[idx], ...updates };
     this.persist();
+
+    if (isMongoConnected()) {
+      UserModel.findOneAndUpdate({ id }, { $set: updates }, { new: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to update user:', err.message)
+      );
+    }
+
     return this.data.users[idx];
   }
 
@@ -184,6 +317,11 @@ class ResilientStore {
     this.data.users = this.data.users.filter((u) => u.id !== id);
     if (this.data.users.length !== initialLen) {
       this.persist();
+
+      if (isMongoConnected()) {
+        UserModel.deleteOne({ id }).catch((err) => console.warn('[MongoDB] Failed to delete user:', err.message));
+      }
+
       return true;
     }
     return false;
@@ -210,6 +348,13 @@ class ResilientStore {
       this.data.portfolios.unshift(portfolio);
     }
     this.persist();
+
+    if (isMongoConnected()) {
+      PortfolioModel.findOneAndUpdate({ id: portfolio.id }, portfolio, { upsert: true, new: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to persist portfolio:', err.message)
+      );
+    }
+
     return portfolio;
   }
 
@@ -218,6 +363,11 @@ class ResilientStore {
     this.data.portfolios = this.data.portfolios.filter((p) => p.id !== id);
     if (this.data.portfolios.length !== initialLen) {
       this.persist();
+
+      if (isMongoConnected()) {
+        PortfolioModel.deleteOne({ id }).catch((err) => console.warn('[MongoDB] Failed to delete portfolio:', err.message));
+      }
+
       return true;
     }
     return false;
@@ -227,11 +377,52 @@ class ResilientStore {
   saveResume(record: ResumeRecord): ResumeRecord {
     this.data.resumes.unshift(record);
     this.persist();
+
+    if (isMongoConnected()) {
+      ResumeModel.findOneAndUpdate({ id: record.id }, record, { upsert: true, new: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to persist resume:', err.message)
+      );
+    }
+
     return record;
   }
 
   getAllResumes(): ResumeRecord[] {
     return this.data.resumes;
+  }
+
+  getResumeById(id: string): ResumeRecord | undefined {
+    return this.data.resumes.find((r) => r.id === id);
+  }
+
+  updateResume(id: string, updates: Partial<ResumeRecord>): ResumeRecord | null {
+    const idx = this.data.resumes.findIndex((r) => r.id === id);
+    if (idx === -1) return null;
+    this.data.resumes[idx] = { ...this.data.resumes[idx], ...updates };
+    this.persist();
+
+    if (isMongoConnected()) {
+      ResumeModel.findOneAndUpdate({ id }, { $set: updates }, { new: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to update resume:', err.message)
+      );
+    }
+
+    return this.data.resumes[idx];
+  }
+
+  deleteResume(id: string): boolean {
+    const initial = this.data.resumes.length;
+    this.data.resumes = this.data.resumes.filter((r) => r.id !== id);
+    if (this.data.resumes.length !== initial) {
+      this.persist();
+
+      if (isMongoConnected()) {
+        ResumeModel.deleteOne({ id }).catch((err) => console.warn('[MongoDB] Failed to delete resume:', err.message));
+      }
+
+      return true;
+    }
+    return false;
   }
 
   // Revisions
@@ -242,8 +433,18 @@ class ResilientStore {
     if (portfolioRevs.length > 50) {
       const toRemove = portfolioRevs.slice(50).map((r) => r.id);
       this.data.revisions = this.data.revisions.filter((r) => !toRemove.includes(r.id));
+      if (isMongoConnected()) {
+        RevisionModel.deleteMany({ id: { $in: toRemove } }).catch(() => {});
+      }
     }
     this.persist();
+
+    if (isMongoConnected()) {
+      RevisionModel.findOneAndUpdate({ id: revision.id }, revision, { upsert: true, new: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to persist revision:', err.message)
+      );
+    }
+
     return revision;
   }
 
@@ -255,42 +456,24 @@ class ResilientStore {
 
   // AI Logs
   addAILog(entry: { provider: string; latencyMs: number; success: boolean; error?: string }) {
-    this.data.aiLogs.unshift({
+    const entryObj = {
       id: `log-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
       timestamp: new Date().toISOString(),
       ...entry,
-    });
+    };
+    this.data.aiLogs.unshift(entryObj);
     if (this.data.aiLogs.length > 200) {
       this.data.aiLogs = this.data.aiLogs.slice(0, 200);
     }
     this.persist();
+
+    if (isMongoConnected()) {
+      AILogModel.create(entryObj).catch((err) => console.warn('[MongoDB] Failed to persist AI log:', err.message));
+    }
   }
 
   getAILogs(limit = 50) {
     return this.data.aiLogs.slice(0, limit);
-  }
-
-  // Resumes extended
-  getResumeById(id: string): ResumeRecord | undefined {
-    return this.data.resumes.find((r) => r.id === id);
-  }
-
-  updateResume(id: string, updates: Partial<ResumeRecord>): ResumeRecord | null {
-    const idx = this.data.resumes.findIndex((r) => r.id === id);
-    if (idx === -1) return null;
-    this.data.resumes[idx] = { ...this.data.resumes[idx], ...updates };
-    this.persist();
-    return this.data.resumes[idx];
-  }
-
-  deleteResume(id: string): boolean {
-    const initial = this.data.resumes.length;
-    this.data.resumes = this.data.resumes.filter((r) => r.id !== id);
-    if (this.data.resumes.length !== initial) {
-      this.persist();
-      return true;
-    }
-    return false;
   }
 
   // Announcements
@@ -307,6 +490,13 @@ class ResilientStore {
     if (!this.data.announcements) this.data.announcements = [];
     this.data.announcements.unshift(newAnn);
     this.persist();
+
+    if (isMongoConnected()) {
+      AnnouncementModel.create(newAnn).catch((err) =>
+        console.warn('[MongoDB] Failed to persist announcement:', err.message)
+      );
+    }
+
     return newAnn;
   }
 
@@ -316,6 +506,13 @@ class ResilientStore {
     if (!item) return null;
     item.active = !item.active;
     this.persist();
+
+    if (isMongoConnected()) {
+      AnnouncementModel.findOneAndUpdate({ id }, { $set: { active: item.active } }).catch((err) =>
+        console.warn('[MongoDB] Failed to toggle announcement:', err.message)
+      );
+    }
+
     return item;
   }
 
@@ -325,6 +522,13 @@ class ResilientStore {
     this.data.announcements = this.data.announcements.filter((a) => a.id !== id);
     if (this.data.announcements.length !== initial) {
       this.persist();
+
+      if (isMongoConnected()) {
+        AnnouncementModel.deleteOne({ id }).catch((err) =>
+          console.warn('[MongoDB] Failed to delete announcement:', err.message)
+        );
+      }
+
       return true;
     }
     return false;
@@ -351,6 +555,13 @@ class ResilientStore {
       this.data.activityLogs = this.data.activityLogs.slice(0, 500);
     }
     this.persist();
+
+    if (isMongoConnected()) {
+      ActivityLogModel.create(log).catch((err) =>
+        console.warn('[MongoDB] Failed to persist activity log:', err.message)
+      );
+    }
+
     return log;
   }
 
@@ -365,6 +576,13 @@ class ResilientStore {
     if (idx === -1) return null;
     this.data.moderationReports[idx] = { ...this.data.moderationReports[idx], ...updates };
     this.persist();
+
+    if (isMongoConnected()) {
+      ModerationReportModel.findOneAndUpdate({ id }, { $set: updates }).catch((err) =>
+        console.warn('[MongoDB] Failed to update moderation report:', err.message)
+      );
+    }
+
     return this.data.moderationReports[idx];
   }
 
@@ -376,6 +594,13 @@ class ResilientStore {
   updateSystemSettings(updates: Partial<SystemSettingsConfig>): SystemSettingsConfig {
     this.data.settings = { ...this.data.settings, ...updates };
     this.persist();
+
+    if (isMongoConnected()) {
+      SystemSettingsModel.findOneAndUpdate({}, { $set: updates }, { upsert: true }).catch((err) =>
+        console.warn('[MongoDB] Failed to persist settings:', err.message)
+      );
+    }
+
     return this.data.settings;
   }
 
@@ -386,6 +611,39 @@ class ResilientStore {
   setSetting(key: string, value: any) {
     (this.data.settings as any)[key] = value;
     this.persist();
+
+    if (isMongoConnected()) {
+      SystemSettingsModel.findOneAndUpdate({}, { $set: { [`extraSettings.${key}`]: value } }, { upsert: true }).catch(
+        (err) => console.warn('[MongoDB] Failed to persist single setting:', err.message)
+      );
+    }
+  }
+
+  // System Database Info
+  getDatabaseInfo() {
+    const mongoStatus = getMongoStatus();
+    const totalRecords =
+      this.data.users.length +
+      this.data.portfolios.length +
+      this.data.resumes.length +
+      this.data.revisions.length +
+      this.data.announcements.length +
+      this.data.activityLogs.length;
+
+    return {
+      connected: mongoStatus.connected,
+      storageType: mongoStatus.storageType,
+      recordCount: totalRecords,
+      details: {
+        users: this.data.users.length,
+        portfolios: this.data.portfolios.length,
+        resumes: this.data.resumes.length,
+        revisions: this.data.revisions.length,
+        announcements: this.data.announcements.length,
+        activityLogs: this.data.activityLogs.length,
+      },
+      mongoStatus,
+    };
   }
 }
 

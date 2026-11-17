@@ -41,7 +41,13 @@ export const App: React.FC = () => {
   const { user, isAuthenticated, initAuth } = useAuthStore();
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('home');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+  const [mobileEditorTab, setMobileEditorTab] = useState<'editor' | 'preview'>('preview');
   const prevTabRef = useRef<SidebarTab>(activeTab);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
@@ -54,18 +60,28 @@ export const App: React.FC = () => {
     setShowAuthModal(true);
   };
 
-  // Resizable & Minimizable Customizer Sidebar States
+  // Resizable & Minimizable Customizer Sidebar States (Fluid & Fully Responsive)
   const [editorSidebarWidth, setEditorSidebarWidth] = useState<number>(() => {
     const saved = localStorage.getItem('folioverse_editor_sidebar_width');
-    return saved ? Math.max(300, Math.min(850, parseInt(saved, 10))) : 460;
+    const parsed = saved ? parseInt(saved, 10) : 500;
+    return Math.max(380, Math.min(850, isNaN(parsed) ? 500 : Math.max(380, parsed)));
   });
-  const [isEditorSidebarMinimized, setIsEditorSidebarMinimized] = useState<boolean>(() => {
-    return localStorage.getItem('folioverse_editor_sidebar_minimized') === 'true';
-  });
+  const [isEditorSidebarMinimized, setIsEditorSidebarMinimized] = useState<boolean>(false);
   const [isDraggingSplitter, setIsDraggingSplitter] = useState<boolean>(false);
   const editorContainerRef = useRef<HTMLDivElement>(null);
   const dragStartXRef = useRef<number>(0);
-  const dragStartWidthRef = useRef<number>(460);
+  const dragStartWidthRef = useRef<number>(500);
+
+  const activeSectionId = usePortfolioStore((s) => s.activeSectionId);
+  useEffect(() => {
+    if (activeSectionId) {
+      if (isEditorSidebarMinimized) {
+        setIsEditorSidebarMinimized(false);
+        localStorage.setItem('folioverse_editor_sidebar_minimized', 'false');
+      }
+      setMobileEditorTab('editor');
+    }
+  }, [activeSectionId, isEditorSidebarMinimized]);
 
   const toggleEditorSidebar = () => {
     setIsEditorSidebarMinimized((prev) => {
@@ -84,8 +100,8 @@ export const App: React.FC = () => {
     const handleMouseMove = (moveEvent: MouseEvent) => {
       const delta = moveEvent.clientX - dragStartXRef.current;
       const container = editorContainerRef.current;
-      const maxAvailable = container ? container.offsetWidth - 360 : 850;
-      const newWidth = Math.max(300, Math.min(maxAvailable, dragStartWidthRef.current + delta));
+      const maxAvailable = container ? Math.max(380, container.offsetWidth - 320) : 850;
+      const newWidth = Math.max(380, Math.min(maxAvailable, dragStartWidthRef.current + delta));
       setEditorSidebarWidth(newWidth);
     };
 
@@ -103,6 +119,27 @@ export const App: React.FC = () => {
     window.addEventListener('mouseup', handleMouseUp);
   };
 
+  // Dynamically clamp editor sidebar width when window resizes or global sidebar opens
+  useEffect(() => {
+    const handleClampEditorWidth = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+      const container = editorContainerRef.current;
+      if (!container) return;
+      const maxAllowed = Math.max(380, container.offsetWidth - 320);
+      setEditorSidebarWidth((prev) => {
+        if (prev > maxAllowed) {
+          localStorage.setItem('folioverse_editor_sidebar_width', maxAllowed.toString());
+          return maxAllowed;
+        }
+        return prev;
+      });
+    };
+
+    handleClampEditorWidth();
+    window.addEventListener('resize', handleClampEditorWidth);
+    return () => window.removeEventListener('resize', handleClampEditorWidth);
+  }, [isSidebarOpen, activeTab]);
+
   useEffect(() => {
     initAuth();
   }, [initAuth]);
@@ -111,6 +148,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (activeTab === 'editor') {
       setIsSidebarOpen(false);
+      usePortfolioStore.getState().setActiveEditorTab('sections');
     } else if (prevTabRef.current === 'editor') {
       setIsSidebarOpen(true);
     }
@@ -186,6 +224,9 @@ export const App: React.FC = () => {
       setActiveTab('ai-builder');
       return;
     }
+    setIsEditorSidebarMinimized(false);
+    localStorage.setItem('folioverse_editor_sidebar_minimized', 'false');
+    usePortfolioStore.getState().setActiveEditorTab('sections');
     setActiveTab('editor');
   };
 
@@ -200,6 +241,9 @@ export const App: React.FC = () => {
       setActiveTab('ai-builder');
       return;
     }
+    setIsEditorSidebarMinimized(false);
+    localStorage.setItem('folioverse_editor_sidebar_minimized', 'false');
+    usePortfolioStore.getState().setActiveEditorTab('sections');
     setActiveTab('editor');
   };
 
@@ -242,7 +286,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`flex h-screen w-screen overflow-hidden font-sans foliov-bg p-2.5 sm:p-3 lg:p-4 gap-2.5 sm:gap-3 lg:gap-4 selection:bg-amber-500 selection:text-white transition-colors duration-300 ${
+      className={`flex h-screen w-screen overflow-hidden font-sans foliov-bg p-1.5 sm:p-2.5 lg:p-4 gap-1.5 sm:gap-2.5 lg:gap-4 selection:bg-amber-500 selection:text-white transition-colors duration-300 ${
         isDark ? 'dark text-slate-100' : 'text-slate-800'
       }`}
     >
@@ -274,6 +318,15 @@ export const App: React.FC = () => {
           setActiveTab('ai-builder');
         }}
       />
+
+      {/* Mobile Backdrop Overlay for Sidebar Drawer on screens < lg */}
+      {isSidebarOpen && (
+        <div
+          onClick={() => setIsSidebarOpen(false)}
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
+          aria-hidden="true"
+        />
+      )}
 
       {/* ==================================================================== */}
       {/* 2. MAIN APPLICATION CONTENT AREA                                     */}
@@ -328,27 +381,29 @@ export const App: React.FC = () => {
                 }}
               />
 
-              {/* Right Sidebar: Portfolio Progress (82%), Quick Actions, Premium Banner */}
-              <FolioVerseRightSidebar
-                onUploadResume={() => {
-                  if (!isAuthenticated) {
-                    requireAuth('Please sign in to upload your resume and generate your 3D portfolio.');
-                    return;
-                  }
-                  setActiveTab('ai-builder');
-                }}
-                onBrowseTemplates={() => setActiveTab('templates')}
-                onAIBuilder={() => {
-                  if (!isAuthenticated) {
-                    requireAuth('Please sign in to upload your resume and generate your 3D portfolio.');
-                    return;
-                  }
-                  setActiveTab('ai-builder');
-                }}
-                onCustomDomain={() => setActiveTab('hosting')}
-                onPublishWebsite={() => setShowExportModal(true)}
-                onRequireAuth={requireAuth}
-              />
+              {/* Right Sidebar: Portfolio Progress (82%), Quick Actions, Premium Banner (Visible on xl+ screens) */}
+              <div className="hidden xl:flex flex-shrink-0">
+                <FolioVerseRightSidebar
+                  onUploadResume={() => {
+                    if (!isAuthenticated) {
+                      requireAuth('Please sign in to upload your resume and generate your 3D portfolio.');
+                      return;
+                    }
+                    setActiveTab('ai-builder');
+                  }}
+                  onBrowseTemplates={() => setActiveTab('templates')}
+                  onAIBuilder={() => {
+                    if (!isAuthenticated) {
+                      requireAuth('Please sign in to upload your resume and generate your 3D portfolio.');
+                      return;
+                    }
+                    setActiveTab('ai-builder');
+                  }}
+                  onCustomDomain={() => setActiveTab('hosting')}
+                  onPublishWebsite={() => setShowExportModal(true)}
+                  onRequireAuth={requireAuth}
+                />
+              </div>
             </div>
           )}
 
@@ -379,6 +434,7 @@ export const App: React.FC = () => {
               <ResumeUploader
                 onComplete={() => {
                   setResumeNotice(null);
+                  usePortfolioStore.getState().setActiveEditorTab('sections');
                   setActiveTab('editor');
                 }}
                 onRequireAuth={requireAuth}
@@ -390,58 +446,103 @@ export const App: React.FC = () => {
 
           {/* TAB 5: 3D VISUAL EDITOR & LIVE PREVIEW */}
           {activeTab === 'editor' && isAuthenticated && hasUploadedResume && (
-            <div
-              ref={editorContainerRef}
-              className="flex-1 flex overflow-hidden rounded-3xl bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-[0_16px_36px_-10px_rgba(120,90,50,0.08)] relative"
-            >
-              {/* Left Column: Visual Customizer */}
-              <div
-                style={{
-                  width: isEditorSidebarMinimized ? 0 : `${editorSidebarWidth}px`,
-                  display: isEditorSidebarMinimized ? 'none' : 'block',
-                }}
-                className={`flex-shrink-0 h-full overflow-hidden border-r border-white/60 dark:border-white/10 ${
-                  isDraggingSplitter ? '' : 'transition-[width] duration-200 ease-out'
-                }`}
-              >
-                <VisualEditor onMinimize={toggleEditorSidebar} />
-              </div>
-
-              {/* Interactive Draggable Splitter Divider */}
-              {!isEditorSidebarMinimized && (
-                <div
-                  onMouseDown={handleStartSplitterDrag}
-                  onDoubleClick={toggleEditorSidebar}
-                  className={`w-3.5 -mx-1.5 relative z-20 flex items-center justify-center cursor-col-resize group select-none transition-colors ${
-                    isDraggingSplitter ? 'bg-amber-500/20' : 'hover:bg-amber-500/10'
-                  }`}
-                  title="Drag to resize customizer sidebar • Double-click to collapse"
-                >
-                  <div
-                    className={`w-[2px] h-full transition-colors ${
-                      isDraggingSplitter
-                        ? 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]'
-                        : 'bg-white/60 dark:bg-white/10 group-hover:bg-amber-500/70'
-                    }`}
-                  />
-                  <div
-                    className={`absolute top-1/2 -translate-y-1/2 w-4 h-11 rounded-full border flex items-center justify-center transition-all ${
-                      isDraggingSplitter
-                        ? 'bg-amber-500 border-amber-300 text-slate-950 shadow-[0_0_12px_rgba(245,158,11,0.5)] scale-110'
-                        : 'bg-white/90 dark:bg-slate-800/90 border-slate-300/60 dark:border-slate-700/60 text-slate-400 group-hover:text-amber-500 group-hover:border-amber-400/60 shadow-sm'
+            <div className="flex-1 flex flex-col overflow-hidden min-h-0 w-full">
+              {/* Mobile / Tablet View Switcher Tab (hidden on lg+ screens) */}
+              <div className="lg:hidden flex items-center justify-center p-1 sm:p-1.5 mb-1.5 sm:mb-2 rounded-2xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-xs flex-shrink-0">
+                <div className="flex items-center gap-1 p-0.5 sm:p-1 rounded-full liquid-glass-inset w-full max-w-sm justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setMobileEditorTab('preview')}
+                    className={`flex-1 py-1 sm:py-1.5 px-2.5 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center truncate ${
+                      mobileEditorTab === 'preview'
+                        ? 'bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black shadow-md border border-amber-300'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-amber-500'
                     }`}
                   >
-                    <GripVertical className="w-3 h-3" />
-                  </div>
+                    👁️ 3D Website
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileEditorTab('editor')}
+                    className={`flex-1 py-1 sm:py-1.5 px-2.5 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center truncate ${
+                      mobileEditorTab === 'editor'
+                        ? 'bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black shadow-md border border-amber-300'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-amber-500'
+                    }`}
+                  >
+                    ✏️ Customizer Controls
+                  </button>
                 </div>
-              )}
+              </div>
 
-              {/* Right Column: Live 3D Responsive Preview */}
-              <div className="flex-1 h-full overflow-hidden min-w-0">
-                <LivePreview
-                  isSidebarMinimized={isEditorSidebarMinimized}
-                  onToggleMinimizeSidebar={toggleEditorSidebar}
-                />
+              {/* Editor + Live Preview Container */}
+              <div
+                ref={editorContainerRef}
+                className="flex-1 flex overflow-hidden rounded-2xl sm:rounded-3xl bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-[0_16px_36px_-10px_rgba(120,90,50,0.08)] relative min-h-0 w-full"
+              >
+                {/* Left Column: Visual Customizer */}
+                <div
+                  style={
+                    isDesktop
+                      ? {
+                          width: isEditorSidebarMinimized ? 0 : `${editorSidebarWidth}px`,
+                        }
+                      : {
+                          width: '100%',
+                        }
+                  }
+                  className={`flex-shrink-0 h-full overflow-hidden border-r border-white/60 dark:border-white/10 ${
+                    mobileEditorTab === 'editor' ? 'w-full block lg:block' : 'hidden lg:block'
+                  } ${
+                    isEditorSidebarMinimized && isDesktop ? 'lg:hidden' : ''
+                  } ${
+                    isDraggingSplitter ? '' : 'transition-[width] duration-200 ease-out'
+                  }`}
+                >
+                  <VisualEditor onMinimize={toggleEditorSidebar} />
+                </div>
+
+                {/* Interactive Draggable Splitter Divider (Desktop only) */}
+                {!isEditorSidebarMinimized && (
+                  <div
+                    onMouseDown={handleStartSplitterDrag}
+                    onDoubleClick={toggleEditorSidebar}
+                    className={`hidden lg:flex w-3.5 -mx-1.5 relative z-20 items-center justify-center cursor-col-resize group select-none transition-colors ${
+                      isDraggingSplitter ? 'bg-amber-500/20' : 'hover:bg-amber-500/10'
+                    }`}
+                    title="Drag to resize customizer sidebar • Double-click to collapse"
+                  >
+                    <div
+                      className={`w-[2px] h-full transition-colors ${
+                        isDraggingSplitter
+                          ? 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]'
+                          : 'bg-white/60 dark:bg-white/10 group-hover:bg-amber-500/70'
+                      }`}
+                    />
+                    <div
+                      className={`absolute top-1/2 -translate-y-1/2 w-4 h-11 rounded-full border flex items-center justify-center transition-all ${
+                        isDraggingSplitter
+                          ? 'bg-amber-500 border-amber-300 text-slate-950 shadow-[0_0_12px_rgba(245,158,11,0.5)] scale-110'
+                          : 'bg-white/90 dark:bg-slate-800/90 border-slate-300/60 dark:border-slate-700/60 text-slate-400 group-hover:text-amber-500 group-hover:border-amber-400/60 shadow-sm'
+                      }`}
+                    >
+                      <GripVertical className="w-3 h-3" />
+                    </div>
+                  </div>
+                )}
+
+                {/* Right Column: Live 3D Responsive Preview */}
+                <div
+                  className={`flex-1 h-full overflow-hidden min-w-0 ${
+                    mobileEditorTab === 'preview' ? 'block' : 'hidden lg:block'
+                  }`}
+                >
+                  <LivePreview
+                    isSidebarMinimized={isEditorSidebarMinimized}
+                    onToggleMinimizeSidebar={toggleEditorSidebar}
+                    optionsDrawerContent={<VisualEditor onMinimize={toggleEditorSidebar} />}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -558,6 +659,7 @@ export const App: React.FC = () => {
               setResumeNotice('Please upload your resume first to open and customize your live 3D portfolio.');
               setActiveTab('ai-builder');
             } else {
+              usePortfolioStore.getState().setActiveEditorTab('sections');
               setActiveTab('editor');
             }
           } else if (authModalReason?.includes('upload') || authModalReason?.includes('resume')) {

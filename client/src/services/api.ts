@@ -1,6 +1,8 @@
 import { PortfolioData, AIGatewayStatus, AIRoutingMode, AIProviderId, RevisionSnapshot } from '../types';
 
-const API_BASE = `${import.meta.env.VITE_API_URL}/api`;
+const envApiUrl = (((import.meta as any).env?.VITE_API_URL as string) || '').trim();
+export const BASE_URL = envApiUrl ? envApiUrl.replace(/\/+$/, '') : '';
+export const API_BASE = BASE_URL ? `${BASE_URL}/api` : '/api';
 
 function getAuthHeader(): Record<string, string> {
   const token = localStorage.getItem('folioverse_token');
@@ -136,6 +138,76 @@ export const api = {
       body: JSON.stringify({ section, content, profession }),
     });
     if (!res.ok) throw new Error('AI Enhancement failed');
+    return res.json();
+  },
+
+  async aiEnhanceField(params: {
+    field: string;
+    content: string;
+    tone?: 'professional' | 'concise' | 'recruiter' | 'ats';
+    context?: Record<string, any>;
+  }): Promise<{
+    enhancedText: string;
+    originalText: string;
+    field: string;
+    tone: string;
+    providerUsed: string;
+    isFallback: boolean;
+  }> {
+    const res = await fetch(`${API_BASE}/ai/field-enhance`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Field AI generation failed');
+    }
+    return res.json();
+  },
+
+  async aiSuggestSkills(context: {
+    profession?: string;
+    bio?: string;
+    experiences?: any[];
+    projects?: any[];
+    currentSkills?: any[];
+  }): Promise<{
+    suggestedSkills: Array<{ name: string; category: any; level: number }>;
+    providerUsed: string;
+    isFallback: boolean;
+  }> {
+    const res = await fetch(`${API_BASE}/ai/suggest-skills`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(context),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Skill suggestion failed');
+    }
+    return res.json();
+  },
+
+  async aiSuggestProjectTech(context: {
+    projectTitle?: string;
+    projectSubtitle?: string;
+    projectDescription?: string;
+    currentTech?: string[];
+  }): Promise<{
+    suggestedTechnologies: string[];
+    providerUsed: string;
+    isFallback: boolean;
+  }> {
+    const res = await fetch(`${API_BASE}/ai/suggest-project-tech`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(context),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Project tech suggestion failed');
+    }
     return res.json();
   },
 

@@ -83,9 +83,9 @@ export const UserDashboard: React.FC<{
   const userSlug = (portfolio?.fullName || user?.name || 'yourname').toLowerCase().replace(/[^a-z0-9]/g, '') || 'yourname';
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 space-y-7 foliov-bg text-slate-800 dark:text-slate-100 transition-colors duration-200 scrollbar-none no-scrollbar select-none">
+    <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 md:p-6 lg:p-8 space-y-5 sm:space-y-7 foliov-bg text-slate-800 dark:text-slate-100 transition-colors duration-200 scrollbar-none no-scrollbar select-none">
       {/* User Header in Frosted Liquid Glass Slab */}
-      <div className="bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/90 dark:border-white/20 shadow-md flex-shrink-0 bg-slate-200 flex items-center justify-center">
             {avatarUrl ? (
@@ -148,24 +148,24 @@ export const UserDashboard: React.FC<{
               myPortfolios.map((p) => (
                 <div
                   key={p.id}
-                  className="p-4 rounded-3xl bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] flex items-center justify-between gap-4 transition hover:scale-[1.01]"
+                  className="p-4 rounded-3xl bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition hover:scale-[1.01]"
                 >
-                  <div className="space-y-1">
-                    <h4 className="font-bold text-sm text-slate-900 dark:text-white">{p.title || p.fullName}</h4>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">{p.title || p.fullName}</h4>
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                       <span className="capitalize px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900/40 text-amber-700 dark:text-amber-300 font-bold text-[10px] font-mono">
                         {p.theme} theme
                       </span>
                       {p.profession && (
                         <>
                           <span>•</span>
-                          <span>{p.profession}</span>
+                          <span className="truncate">{p.profession}</span>
                         </>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
                     <button
                       onClick={() => {
                         if (!isAuthenticated) {
@@ -191,7 +191,7 @@ export const UserDashboard: React.FC<{
                 </div>
               ))
             ) : portfolio?.fullName ? (
-              <div className="p-4 rounded-3xl bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] flex items-center justify-between gap-4 transition hover:scale-[1.01]">
+              <div className="p-4 rounded-3xl bg-white/65 dark:bg-slate-900/65 backdrop-blur-2xl border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(120,90,50,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition hover:scale-[1.01]">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <h4 className="font-bold text-sm text-slate-900 dark:text-white">

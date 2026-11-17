@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import {
   AIProviderId,
   AIRoutingMode,
@@ -7,12 +10,82 @@ import {
 } from '../types.js';
 import { store } from './store.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Explicitly load root and server .env files with override
+dotenv.config({ path: path.resolve(__dirname, '../../.env'), override: true });
+dotenv.config({ path: path.resolve(__dirname, '../../../.env'), override: true });
+dotenv.config({ override: true });
+
 interface ProviderConfig {
   id: AIProviderId;
   name: string;
   defaultModel: string;
   keys: string[];
   endpoint: string;
+}
+
+export interface AIRequestOptions {
+  systemInstruction?: string;
+  jsonMode?: boolean;
+  fallbackGenerator?: () => string;
+  maxTokens?: number;
+  temperature?: number;
+  timeoutMs?: number;
+}
+
+export function extractAndParseJSON<T>(rawText: string): T {
+  let text = (rawText || '').trim();
+
+  // 1. Direct parse attempt
+  try {
+    return JSON.parse(text);
+  } catch (_) {}
+
+  // 2. Extract from markdown code fence
+  const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  if (fenceMatch && fenceMatch[1]) {
+    const fenceContent = fenceMatch[1].trim();
+    try {
+      return JSON.parse(fenceContent);
+    } catch (_) {
+      text = fenceContent;
+    }
+  }
+
+  // 3. Extract outermost object { ... }
+  const firstBrace = text.indexOf('{');
+  const lastBrace = text.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    const candidate = text.slice(firstBrace, lastBrace + 1);
+    try {
+      return JSON.parse(candidate);
+    } catch (_) {
+      // Try stripping trailing commas before } or ]
+      const repaired = candidate.replace(/,\s*([}\]])/g, '$1');
+      try {
+        return JSON.parse(repaired);
+      } catch (_) {}
+    }
+  }
+
+  // 4. Extract outermost array [ ... ]
+  const firstBracket = text.indexOf('[');
+  const lastBracket = text.lastIndexOf(']');
+  if (firstBracket !== -1 && lastBracket !== -1 && lastBracket > firstBracket) {
+    const candidate = text.slice(firstBracket, lastBracket + 1);
+    try {
+      return JSON.parse(candidate);
+    } catch (_) {
+      const repaired = candidate.replace(/,\s*([}\]])/g, '$1');
+      try {
+        return JSON.parse(repaired);
+      } catch (_) {}
+    }
+  }
+
+  throw new Error(`Could not parse valid JSON from AI response: ${text.slice(0, 120)}...`);
 }
 
 export class MultiAIGateway {
@@ -42,44 +115,44 @@ export class MultiAIGateway {
         config: {
           id: 'gemini',
           name: 'Google Gemini',
-          defaultModel: 'gemini-1.5-flash',
+          defaultModel: 'gemini-2.5-flash',
           keys: this.loadKeysFromEnv('GEMINI_KEY', 'GEMINI_KEYS', 'GOOGLE_API_KEY'),
           endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
         },
-        health: this.createInitialHealth('gemini', 'Google Gemini', 'gemini-1.5-flash'),
+        health: this.createInitialHealth('gemini', 'Google Gemini', 'gemini-2.5-flash'),
         activeKeyIndex: 0,
       },
       groq: {
         config: {
           id: 'groq',
           name: 'Groq',
-          defaultModel: 'llama-3.3-70b-versatile',
+          defaultModel: 'openai/gpt-oss-120b',
           keys: this.loadKeysFromEnv('GROQ_KEY', 'GROQ_KEYS', 'GROQ_API_KEY'),
           endpoint: 'https://api.groq.com/openai/v1/chat/completions',
         },
-        health: this.createInitialHealth('groq', 'Groq', 'llama-3.3-70b-versatile'),
+        health: this.createInitialHealth('groq', 'Groq', 'openai/gpt-oss-120b'),
         activeKeyIndex: 0,
       },
       openrouter: {
         config: {
           id: 'openrouter',
           name: 'OpenRouter',
-          defaultModel: 'meta-llama/llama-3.1-8b-instruct:free',
+          defaultModel: 'meta-llama/llama-3.3-70b-instruct',
           keys: this.loadKeysFromEnv('OPENROUTER_KEY', 'OPENROUTER_KEYS', 'OPENROUTER_API_KEY'),
           endpoint: 'https://openrouter.ai/api/v1/chat/completions',
         },
-        health: this.createInitialHealth('openrouter', 'OpenRouter', 'meta-llama/llama-3.1-8b-instruct:free'),
+        health: this.createInitialHealth('openrouter', 'OpenRouter', 'meta-llama/llama-3.3-70b-instruct'),
         activeKeyIndex: 0,
       },
       cerebras: {
         config: {
           id: 'cerebras',
           name: 'Cerebras',
-          defaultModel: 'llama3.1-70b',
+          defaultModel: 'llama-3.3-70b',
           keys: this.loadKeysFromEnv('CEREBRAS_KEY', 'CEREBRAS_KEYS', 'CEREBRAS_API_KEY'),
           endpoint: 'https://api.cerebras.ai/v1/chat/completions',
         },
-        health: this.createInitialHealth('cerebras', 'Cerebras', 'llama3.1-70b'),
+        health: this.createInitialHealth('cerebras', 'Cerebras', 'llama-3.3-70b'),
         activeKeyIndex: 0,
       },
     };
@@ -90,6 +163,26 @@ export class MultiAIGateway {
     const savedManual = store.getSetting('manualProviderId');
     if (savedManual) this.manualProviderId = savedManual;
 
+    this.initKeyStatuses();
+  }
+
+  public reloadKeys(): void {
+    dotenv.config({ path: path.resolve(__dirname, '../../.env'), override: true });
+    dotenv.config({ path: path.resolve(__dirname, '../../../.env'), override: true });
+    dotenv.config({ override: true });
+
+    if (this.providers.gemini) {
+      this.providers.gemini.config.keys = this.loadKeysFromEnv('GEMINI_KEY', 'GEMINI_KEYS', 'GOOGLE_API_KEY');
+    }
+    if (this.providers.groq) {
+      this.providers.groq.config.keys = this.loadKeysFromEnv('GROQ_KEY', 'GROQ_KEYS', 'GROQ_API_KEY');
+    }
+    if (this.providers.openrouter) {
+      this.providers.openrouter.config.keys = this.loadKeysFromEnv('OPENROUTER_KEY', 'OPENROUTER_KEYS', 'OPENROUTER_API_KEY');
+    }
+    if (this.providers.cerebras) {
+      this.providers.cerebras.config.keys = this.loadKeysFromEnv('CEREBRAS_KEY', 'CEREBRAS_KEYS', 'CEREBRAS_API_KEY');
+    }
     this.initKeyStatuses();
   }
 
@@ -335,12 +428,22 @@ export class MultiAIGateway {
     apiKey: string,
     prompt: string,
     systemInstruction?: string,
-    jsonMode = false
+    jsonMode = false,
+    options?: {
+      maxTokens?: number;
+      temperature?: number;
+      timeoutMs?: number;
+    }
   ): Promise<{ text: string; tokens: number }> {
     const startTime = Date.now();
+    const temperature = options?.temperature ?? (jsonMode ? 0.1 : 0.7);
+    const maxTokens = options?.maxTokens ?? (jsonMode ? 4096 : 2048);
+    const timeoutMs = options?.timeoutMs ?? 60000;
 
     if (providerId === 'gemini') {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+      const p = this.providers.gemini;
+      const model = p?.health?.model || p?.config?.defaultModel || 'gemini-2.5-flash';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
       const body: any = {
         contents: [
           {
@@ -349,7 +452,8 @@ export class MultiAIGateway {
           },
         ],
         generationConfig: {
-          temperature: 0.7,
+          temperature,
+          maxOutputTokens: maxTokens,
           topK: 40,
           topP: 0.95,
         },
@@ -362,7 +466,7 @@ export class MultiAIGateway {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(timeoutMs),
       });
 
       if (!res.ok) {
@@ -372,6 +476,9 @@ export class MultiAIGateway {
 
       const data: any = await res.json();
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (!text.trim()) {
+        throw new Error('Gemini returned empty text');
+      }
       const tokens = data.usageMetadata?.totalTokenCount || 200;
       return { text, tokens };
     }
@@ -387,7 +494,8 @@ export class MultiAIGateway {
     const payload: any = {
       model: p.health.model || p.config.defaultModel,
       messages,
-      temperature: 0.7,
+      temperature,
+      max_tokens: maxTokens,
     };
     if (jsonMode && providerId !== 'cerebras') {
       payload.response_format = { type: 'json_object' };
@@ -406,7 +514,7 @@ export class MultiAIGateway {
       method: 'POST',
       headers,
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
     if (!res.ok) {
@@ -416,6 +524,9 @@ export class MultiAIGateway {
 
     const data: any = await res.json();
     const text = data.choices?.[0]?.message?.content || '';
+    if (!text.trim()) {
+      throw new Error(`${p.config.name} returned empty text`);
+    }
     const tokens = data.usage?.total_tokens || 150;
     return { text, tokens };
   }
@@ -423,13 +534,16 @@ export class MultiAIGateway {
   // Central execute with multi-key rotation and multi-provider failover
   public async executeAIRequest(
     prompt: string,
-    options: {
-      systemInstruction?: string;
-      jsonMode?: boolean;
-      fallbackGenerator?: () => string;
-    } = {}
+    options: AIRequestOptions = {}
   ): Promise<{ text: string; providerUsed: string; isFallback: boolean }> {
     this.totalGatewayRequests += 1;
+    
+    // Automatically reload keys from environment if currently empty
+    const totalKeys = Object.values(this.providers).reduce((sum, p) => sum + p.config.keys.length, 0);
+    if (totalKeys === 0) {
+      this.reloadKeys();
+    }
+
     const providerOrder = this.getOrderedProviders();
     let lastError: Error | null = null;
 
@@ -449,7 +563,12 @@ export class MultiAIGateway {
             keyInfo.key,
             prompt,
             options.systemInstruction,
-            options.jsonMode
+            options.jsonMode,
+            {
+              maxTokens: options.maxTokens,
+              temperature: options.temperature,
+              timeoutMs: options.timeoutMs,
+            }
           );
           const latency = Date.now() - startTime;
           this.recordSuccess(providerId, latency, result.tokens);
@@ -500,29 +619,25 @@ export class MultiAIGateway {
   public async generateStructuredJSON<T>(
     prompt: string,
     systemInstruction: string,
-    fallbackGenerator?: () => T
+    fallbackGenerator?: () => T,
+    options?: {
+      maxTokens?: number;
+      temperature?: number;
+      timeoutMs?: number;
+    }
   ): Promise<{ data: T; providerUsed: string; isFallback: boolean }> {
     const wrappedPrompt = `${prompt}\n\nIMPORTANT: Return ONLY a valid JSON object matching the requested schema. No markdown backticks, no markdown text outside the JSON.`;
     const res = await this.executeAIRequest(wrappedPrompt, {
       systemInstruction,
       jsonMode: true,
+      maxTokens: options?.maxTokens ?? 4096,
+      temperature: options?.temperature ?? 0.1,
+      timeoutMs: options?.timeoutMs ?? 60000,
       fallbackGenerator: fallbackGenerator ? () => JSON.stringify(fallbackGenerator()) : undefined,
     });
 
     try {
-      // Clean possible markdown code fences
-      let cleaned = res.text.trim();
-      if (cleaned.startsWith('```json')) {
-        cleaned = cleaned.slice(7);
-      } else if (cleaned.startsWith('```')) {
-        cleaned = cleaned.slice(3);
-      }
-      if (cleaned.endsWith('```')) {
-        cleaned = cleaned.slice(0, -3);
-      }
-      cleaned = cleaned.trim();
-
-      const parsed: T = JSON.parse(cleaned);
+      const parsed: T = extractAndParseJSON<T>(res.text);
       return { data: parsed, providerUsed: res.providerUsed, isFallback: res.isFallback };
     } catch (parseErr) {
       if (fallbackGenerator) {

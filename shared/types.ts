@@ -97,6 +97,7 @@ export interface ExperienceItem {
 export interface ProjectItem {
   id: string;
   title: string;
+  subtitle?: string;
   description: string;
   longDescription?: string;
   technologies: string[];
@@ -188,6 +189,7 @@ export interface PortfolioData {
   fullName: string;
   tagline: string;
   bio: string;
+  aboutMe?: string;
   avatarUrl?: string;
   logoUrl?: string;
   resumePdfUrl?: string;

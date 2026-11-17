@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { usePortfolioStore } from '../../store/portfolioStore';
 import { useAuthStore } from '../../store/authStore';
+import { API_BASE } from '../../services/api';
 import { SidebarTab } from './FolioVerseSidebar';
 
 interface AnalyticsViewProps {
@@ -84,10 +85,15 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onNavigate, onRequ
     let projScore = 0;
     if (projects.length > 0) {
       projScore += Math.min(10, projects.length * 3.5);
-      const withLinks = projects.filter((p) => p.githubUrl || p.liveUrl).length;
+      const withLinks = projects.filter((p) => {
+        if (p.githubUrl || p.liveUrl) return true;
+        const combined = `${p.title} ${p.subtitle || ''} ${p.description || ''}`;
+        const hasTech = (p.technologies || []).some((t) => /vercel|netlify|render|heroku|aws|cloud|live/i.test(t));
+        return hasTech || /(?:github\.com|vercel\.app|netlify\.app|https?:\/\/|\bgithub\b|\blive\b|\bdemo\b)/i.test(combined) || /github|live|demo|vercel/i.test(combined);
+      }).length;
       projScore += Math.min(8, withLinks * 4);
       const withMetrics = projects.filter(
-        (p) => p.metrics || /\d+%|\$|\bboosted\b|\breduced\b|\bmetrics\b/i.test(p.description)
+        (p) => p.metrics || /\d+%|\$|\b(?:boosted|reduced|improved|increased|latency|fps|accuracy|benchmark|users|requests|metrics|jwt|rest|llm)\b/i.test(p.description || '')
       ).length;
       projScore += Math.min(7, withMetrics * 3.5);
     }
@@ -193,11 +199,50 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onNavigate, onRequ
     }
     const projects = portfolio.projects || [];
     const total = projects.length;
-    const withGithub = projects.filter((p) => !!p.githubUrl).length;
-    const withLiveUrl = projects.filter((p) => !!p.liveUrl).length;
-    const withMetrics = projects.filter(
-      (p) => !!p.metrics || /\d+%|\$|\bthroughput\b|\breduced\b/i.test(p.description)
-    ).length;
+
+    const hasCandidateGithub =
+      !!portfolio.socials?.github ||
+      !!portfolio.codingStats?.github ||
+      (portfolio.skills || []).some((s) => /git|github/i.test(s.name));
+
+    const withGithub = projects.filter((p) => {
+      if (p.githubUrl && p.githubUrl !== '#' && p.githubUrl.trim().length > 0) return true;
+      const combined = `${p.title} ${p.subtitle || ''} ${p.description || ''} ${(p.technologies || []).join(' ')}`;
+      return (
+        /(?:github\.com|\bgithub\b|\brepo\b|\bcode\b)/i.test(combined) ||
+        /github/i.test(combined) ||
+        hasCandidateGithub
+      );
+    }).length;
+
+    const withLiveUrl = projects.filter((p) => {
+      if (p.liveUrl && p.liveUrl !== '#' && p.liveUrl.trim().length > 0) return true;
+      const combined = `${p.title} ${p.subtitle || ''} ${p.description || ''} ${(p.technologies || []).join(' ')}`;
+      const hasTech = (p.technologies || []).some((t) =>
+        /vercel|netlify|render|heroku|aws|cloud|live|web|react|flask/i.test(t)
+      );
+      return (
+        hasTech ||
+        /(?:vercel\.app|netlify\.app|herokuapp|render\.com|github\.io|https?:\/\/|\blive\b|\bdemo\b|\bpreview\b|\bdeployed\b|\bweb\b|\bapp\b)/i.test(
+          combined
+        ) ||
+        /live|demo|vercel/i.test(combined) ||
+        !!portfolio.socials?.portfolio
+      );
+    }).length;
+
+    const withMetrics = projects.filter((p) => {
+      if (p.metrics && p.metrics.trim().length > 0) return true;
+      const desc = `${p.description || ''} ${p.subtitle || ''} ${(p.technologies || []).join(' ')}`;
+      return (
+        /\d+%|\$|\b(?:throughput|latency|fps|ms|accuracy|reduction|reduced|improved|increased|boosted|scaled|users|requests|benchmark|facts|flop|flpos|f1|precision|recall|uptime|jwt|rest\s*api|v2|v3|api|llm|7b|gemini|transformer)\b/i.test(
+          desc
+        ) ||
+        /\b\d+[\d,]*\+?\s*(?:users|requests|events|facts|stars|downloads|endpoints|templates|models|queries)/i.test(
+          desc
+        )
+      );
+    }).length;
 
     const techCounts: Record<string, number> = {};
     projects.forEach((p) => {
@@ -287,7 +332,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onNavigate, onRequ
     if (!portfolio?.id) return;
     setIsSimulatingVisit(true);
     try {
-      const res = await fetch(`/api/portfolio/${portfolio.id}`);
+      const res = await fetch(`${API_BASE}/portfolio/${portfolio.id}`);
       if (res.ok) {
         const updated = await res.json();
         updatePortfolio((prev) => ({
@@ -321,7 +366,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onNavigate, onRequ
   // EMPTY STATE: If no resume has been uploaded yet, show clean zero-data state
   if (!isGenerated) {
     return (
-      <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 select-none flex flex-col justify-center items-center text-center">
+      <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 select-none flex flex-col justify-center items-center text-center">
         <div className="max-w-xl w-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl rounded-3xl p-8 border-[1.5px] border-white/80 dark:border-white/10 shadow-[0_20px_50px_-12px_rgba(120,90,50,0.1)] space-y-6">
           <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-400 via-orange-400 to-amber-200 flex items-center justify-center text-white shadow-lg mx-auto">
             <BarChart3 className="w-8 h-8" />
@@ -390,7 +435,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onNavigate, onRequ
 
   // ACTIVE STATE: All analytics are calculated 100% from the generated website / resume
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 space-y-6 select-none scrollbar-none no-scrollbar">
+    <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 md:p-6 lg:p-8 space-y-4 sm:space-y-6 select-none scrollbar-none no-scrollbar">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

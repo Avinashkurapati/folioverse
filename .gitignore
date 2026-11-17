@@ -1,34 +1,88 @@
+# ==============================================================================
+# FolioVerse AI - Comprehensive Git Ignore
+# ==============================================================================
 
 # Dependencies
 node_modules/
-*/node_modules/
+**/node_modules/
+.pnpm-store/
+.npm/
 
-# Environment variables
+# Environment and Secret Files (CRITICAL: Never commit real credentials)
 .env
 .env.*
-!.env.example
-!.env.sample
+*.env
+server/.env
+client/.env
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
 
-# Production builds
+# Preserve example environment configuration files
+!.env.example
+!**/.env.example
+
+# Production Builds and Compilations
 dist/
 build/
+out/
 client/dist/
 server/dist/
+**/dist/
+**/build/
+.tsbuildinfo
+*.tsbuildinfo
 
-# Logs
+# Uploads and User-Generated Files
+uploads/*
+!uploads/.gitkeep
+generated-portfolios/*
+!generated-portfolios/.gitkeep
+
+# Temporary and Scratch Directories
+scratch/
+tmp/
+temp/
+.tmp/
+
+# Logs and Debugging
 logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Temporary / OS
+# Testing & Coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Operating System Files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+desktop.ini
+
+# Editor & IDE specific files
+.idea/
+*.sublime-project
+*.sublime-workspace
 *.swp
+*.swo
+*~
 *.bak
 
-# Uploads & User generated data
-uploads/*
-!uploads/.gitkeep
-generated-portfolios/*
+# VS Code specific (allow team settings/launch, ignore local workspace state)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

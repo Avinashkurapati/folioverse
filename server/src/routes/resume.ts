@@ -9,8 +9,23 @@ import { authMiddleware, AuthenticatedRequest } from '../middleware/auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const uploadsDir = path.resolve(__dirname, '../../../uploads');
 
+function getUploadsDirectory(): string {
+  if (process.env.UPLOADS_DIR) {
+    return path.resolve(process.env.UPLOADS_DIR);
+  }
+  const candidates = [
+    path.resolve(process.cwd(), 'uploads'),
+    path.resolve(__dirname, '../../uploads'),
+    path.resolve(__dirname, '../../../uploads'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return candidates[0];
+}
+
+const uploadsDir = getUploadsDirectory();
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
