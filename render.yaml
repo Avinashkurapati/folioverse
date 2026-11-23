@@ -1,0 +1,34 @@
+# Render Blueprint Configuration for FolioVerse AI Backend
+# Documentation: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: folioverse-backend
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_KEY
+        sync: false
+      - key: GROQ_KEY
+        sync: false
+      - key: OPENROUTER_KEY
+        sync: false
+      - key: CEREBRAS_KEY
+        sync: false

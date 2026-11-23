@@ -1,7 +1,8 @@
 import { PortfolioData, AIGatewayStatus, AIRoutingMode, AIProviderId, RevisionSnapshot } from '../types';
 
-const envApiUrl = (((import.meta as any).env?.VITE_API_URL as string) || '').trim();
-export const BASE_URL = envApiUrl ? envApiUrl.replace(/\/+$/, '') : '';
+const rawEnvApiUrl = (((import.meta as any).env?.VITE_API_URL as string) || '').trim().replace(/\/+$/, '');
+const envApiUrl = rawEnvApiUrl.endsWith('/api') ? rawEnvApiUrl.slice(0, -4) : rawEnvApiUrl;
+export const BASE_URL = envApiUrl;
 export const API_BASE = BASE_URL ? `${BASE_URL}/api` : '/api';
 
 function getAuthHeader(): Record<string, string> {

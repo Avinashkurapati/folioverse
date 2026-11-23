@@ -51,7 +51,8 @@ app.use(cors({
         configuredOrigins.includes(normalizedOrigin) ||
         /^https?:\/\/localhost(:\d+)?$/.test(normalizedOrigin) ||
         /^https?:\/\/127\.0\.0\.1(:\d+)?$/.test(normalizedOrigin) ||
-        originHost.endsWith('.vercel.app')
+        originHost.endsWith('.vercel.app') ||
+        originHost.endsWith('.onrender.com')
       ) {
         return callback(null, true);
       }
